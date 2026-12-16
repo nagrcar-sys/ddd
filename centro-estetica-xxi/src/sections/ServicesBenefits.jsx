@@ -1,7 +1,7 @@
-import { ArrowRight, Check, Sparkles, Wrench, Home, Building, Truck, Leaf, Paintbrush, Hammer, Shield, Award, Users, Clock, Heart, TrendingUp, CheckCircle, MessageCircle, Star, UserRound, HelpCircle } from "lucide-react";
-import { Container, Section, SectionHeader } from "../components/ui/Container";
-import Card, { CardBody } from "../components/ui/Card";
-import Button from "../components/ui/Button";
+﻿import { ArrowRight, Check, Sparkles, Wrench, Home, Building, Truck, Leaf, Paintbrush, Hammer, Shield, Award, Users, Clock, Heart, TrendingUp, CheckCircle, MessageCircle, Star, UserRound, HelpCircle, Eye, Flower2, Hand, Gem, HeartHandshake, ShieldCheck, UserCheck } from 'lucide-react';
+import { Container, Section, SectionHeader } from '../components/ui/Container';
+import Card, { CardBody } from '../components/ui/Card';
+import Button from '../components/ui/Button';
 
 // Icon mapping for services
 const serviceIcons = {
@@ -13,6 +13,12 @@ const serviceIcons = {
   leaf: Leaf,
   paintbrush: Paintbrush,
   tool: Hammer,
+  eye: Eye,
+  'flower-2': Flower2,
+  hand: Hand,
+  gem: Gem,
+  heart: Heart,
+  star: Star,
 };
 
 const benefitIcons = {
@@ -25,17 +31,23 @@ const benefitIcons = {
   CheckCircle,
   MessageCircle,
   Star,
+  Sparkles,
+  HeartHandshake,
+  ShieldCheck,
+  UserCheck,
+  Eye,
+  Flower2,
 };
 
 export function ServicesSection({ config }) {
-  const { title, subtitle, variant = "grid", items, sectionId = "servicios" } = config;
+  const { title, subtitle, variant = 'grid', items, sectionId = 'servicios' } = config;
 
   const IconComponent = (iconName) => {
     const Icon = serviceIcons[iconName] || Sparkles;
     return <Icon className="w-7 h-7" aria-hidden="true" />;
   };
 
-  if (variant === "list") {
+  if (variant === 'list') {
     return (
       <Section id={sectionId} aria-labelledby={`${sectionId}-heading`}>
         <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
@@ -59,8 +71,8 @@ export function ServicesSection({ config }) {
                   </ul>
                 </div>
                 <div className="flex items-center justify-end sm:justify-start">
-                  <Button variant="ghost" size="sm" href={`#servicio-${service.id}`}>
-                    Más detalles <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <Button variant="ghost" size="sm" href="#contacto">
+                    Pedir cita <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Button>
                 </div>
               </Card>
@@ -77,23 +89,23 @@ export function ServicesSection({ config }) {
       <Container>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((service) => (
-            <Card key={service.id} className="group">
-              <CardBody className="p-6">
+            <Card key={service.id} className="group h-full">
+              <CardBody className="p-6 h-full flex flex-col">
                 <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                   {IconComponent(service.icon)}
                 </div>
                 <h3 className="text-xl font-heading font-bold text-text mb-3">{service.title}</h3>
                 <p className="text-text-muted mb-5">{service.description}</p>
-                <ul className="space-y-2 mb-6">
+                <ul className="space-y-2 mb-6 flex-1">
                   {service.features?.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 text-sm text-text-muted">
-                      <Check className="w-4 h-4 text-accent flex-shrink-0" aria-hidden="true" />
-                      {feature}
+                    <li key={feature} className="flex items-start gap-2 text-sm text-text-muted">
+                      <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-                <Button variant="ghost" size="sm" href={`#servicio-${service.id}`}>
-                  Ver más <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <Button variant="ghost" size="sm" href="#contacto" className="self-start mt-auto">
+                  Reservar cita <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Button>
               </CardBody>
             </Card>
@@ -105,27 +117,27 @@ export function ServicesSection({ config }) {
 }
 
 export function BenefitsSection({ config }) {
-  const { title, subtitle, items, differentiators, sectionId = "beneficios", differentiatorsTitle = "Nuestros diferenciadores", differentiatorsSubtitle = "Detalles que marcan la diferencia entre un trabajo bien hecho y una experiencia excepcional." } = config;
+  const { title, subtitle, items, differentiators, sectionId = 'beneficios', differentiatorsTitle = 'Lo que nos hace diferentes', differentiatorsSubtitle = 'Detalles que marcan la diferencia en tu experiencia y en tus resultados.' } = config;
 
   return (
     <>
       <Section id={sectionId} aria-labelledby={`${sectionId}-heading`}>
         <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
         <Container>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {items.map((benefit, index) => {
-              const Icon = benefitIcons[benefit.icon];
+              const Icon = benefitIcons[benefit.icon] || Star;
               return (
                 <div
                   key={benefit.title}
-                  className="group p-6 rounded-2xl bg-white border border-gray-100 hover:border-primary/50 hover:shadow-lg transition-all duration-300 animate-slide-up"
+                  className="group p-6 rounded-2xl bg-white border border-gray-100 hover:border-primary/30 hover:shadow-lg transition-all duration-300 animate-slide-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                    {Icon && <Icon className="w-7 h-7" aria-hidden="true" />}
+                    <Icon className="w-7 h-7" aria-hidden="true" />
                   </div>
                   <h3 className="text-xl font-heading font-bold text-text mb-3">{benefit.title}</h3>
-                  <p className="text-text-muted">{benefit.description}</p>
+                  <p className="text-text-muted leading-relaxed">{benefit.description}</p>
                 </div>
               );
             })}
@@ -142,18 +154,18 @@ export function BenefitsSection({ config }) {
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {differentiators.map((diff, index) => {
-              const Icon = benefitIcons[diff.icon];
+              const Icon = benefitIcons[diff.icon] || Star;
               return (
                 <div
                   key={diff.title}
                   className="text-center p-6 rounded-2xl bg-white border border-gray-100 animate-slide-up"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-accent/10 flex items-center justify-center text-accent">
-                    {Icon && <Icon className="w-8 h-8" aria-hidden="true" />}
+                  <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-accent/15 flex items-center justify-center text-primary">
+                    <Icon className="w-8 h-8" aria-hidden="true" />
                   </div>
                   <h3 className="text-lg font-heading font-semibold text-text mb-2">{diff.title}</h3>
-                  <p className="text-text-muted text-sm">{diff.description}</p>
+                  <p className="text-text-muted text-sm leading-relaxed">{diff.description}</p>
                 </div>
               );
             })}
@@ -165,7 +177,7 @@ export function BenefitsSection({ config }) {
 }
 
 export function TeamSection({ config }) {
-  const { title, subtitle, members = [], sectionId = "equipo" } = config;
+  const { title, subtitle, members = [], sectionId = 'equipo' } = config;
 
   return (
     <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-surface">
@@ -188,15 +200,6 @@ export function TeamSection({ config }) {
               <h3 className="text-lg font-heading font-bold text-text mb-1">{member.name}</h3>
               <p className="text-primary font-medium text-sm mb-2">{member.role}</p>
               <p className="text-text-muted text-sm">{member.specialty}</p>
-              {member.social && (
-                <div className="flex items-center justify-center gap-3 mt-3">
-                  {member.social.linkedin && (
-                    <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-primary transition-colors" aria-label={`LinkedIn de ${member.name}`}>
-                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    </a>
-                  )}
-                </div>
-              )}
             </article>
           ))}
         </div>
@@ -206,7 +209,7 @@ export function TeamSection({ config }) {
 }
 
 export function FAQSection({ config }) {
-  const { title, subtitle, faqs = [], sectionId = "faq" } = config;
+  const { title, subtitle, faqs = [], sectionId = 'faq' } = config;
 
   return (
     <Section id={sectionId} aria-labelledby={`${sectionId}-heading`}>

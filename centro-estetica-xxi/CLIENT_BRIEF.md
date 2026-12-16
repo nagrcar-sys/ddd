@@ -1,10 +1,10 @@
-# CLIENT_BRIEF.md - Centro de Estética XXI (centro-estetica-xxi)
+﻿# CLIENT_BRIEF.md - Centro de Estética XXI (centro-estetica-xxi)
 
-> **Estado**: ✅ RELLENO CON DATOS REALES DEL CLIENTE
+> **Estado**: ✅ RELLENO Y VALIDADO PARA GENERAR CONFIGURACIÓN
 >
 > - Proyecto: `centro-estetica-xxi`
 > - Sector/preset: `estetica` (Estética/Belleza)
-> - Siguiente paso: generar `src/data/businessConfig.js` con la skill `client-brief-to-config`.
+> - Ubicación: Cáceres
 
 ---
 
@@ -15,7 +15,7 @@
 - **Sector**: estetica
 - **Eslogan/Tagline**: Belleza real, cuidado personalizado
 - **Logo**: generar inicial
-- **Favicon**: usar default
+- **Favicon**: /favicon.svg
 
 ### Contacto
 - **Teléfono**: +34 667 68 16 23
@@ -47,6 +47,7 @@
 - **Subtítulo**: Centro de estética avanzada en Cáceres liderado por Marisa. Tratamientos faciales, micropigmentación y cuidado personal con asesoramiento personalizado, puntualidad y un ambiente acogedor.
 - **CTA principal**: { texto: "Reservar por WhatsApp", href: "https://wa.me/34667681623" }
 - **CTA secundario**: { texto: "Llamar ahora", href: "tel:+34667681623" }
+- **Badge hero**: Cita previa · Atención personalizada
 - **Stats (4)**:
   1. { value: "4,9", label: "Valoración en Google" }
   2. { value: "156", label: "Reseñas verificadas" }

@@ -1,5 +1,5 @@
-// Business data configuration - ALL client-specific content goes here
-// Generated for Centro de Estética XXI
+﻿// Business data configuration - ALL client-specific content goes here
+// Generated for Centro de Estética XXI (Cáceres)
 
 export const businessConfig = {
   // Basic identity
@@ -8,7 +8,7 @@ export const businessConfig = {
     tagline: 'Belleza real, cuidado personalizado',
     sector: 'estetica',
     logo: null, // Initial-based logo
-    favicon: '/vite.svg',
+    favicon: '/favicon.svg',
   },
 
   // Contact information
@@ -52,6 +52,7 @@ export const businessConfig = {
     primaryCTA: { text: 'Reservar por WhatsApp', href: 'https://wa.me/34667681623' },
     secondaryCTA: { text: 'Llamar ahora', href: 'tel:+34667681623' },
     backgroundImage: null,
+    badgeText: 'Cita previa · Atención personalizada',
     stats: [
       { value: '4,9', label: 'Valoración en Google' },
       { value: '156', label: 'Reseñas verificadas' },

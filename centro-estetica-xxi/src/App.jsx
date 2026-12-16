@@ -1,23 +1,23 @@
-import { BrowserRouter as Router } from "react-router-dom";
-import Header from "./components/layout/Header";
-import Footer from "./components/layout/Footer";
-import { HeroSection } from "./sections/Hero";
-import { ServicesSection, BenefitsSection } from "./sections/ServicesBenefits";
-import { GallerySection } from "./sections/Gallery";
-import { TestimonialsSection } from "./sections/Testimonials";
-import { ContactSection } from "./sections/Contact";
-import { businessConfig } from "./data/businessConfig";
-import { cssVariables } from "./config";
-import { useEffect } from "react";
+﻿import { BrowserRouter as Router } from 'react-router-dom';
+import Header from './components/layout/Header';
+import Footer from './components/layout/Footer';
+import { HeroSection } from './sections/Hero';
+import { ServicesSection, BenefitsSection } from './sections/ServicesBenefits';
+import { GallerySection } from './sections/Gallery';
+import { TestimonialsSection } from './sections/Testimonials';
+import { ContactSection } from './sections/Contact';
+import { businessConfig } from './data/businessConfig';
+import { cssVariables } from './config';
+import { useEffect } from 'react';
 
 function App() {
   // Inject CSS variables into document root
   useEffect(() => {
-    const style = document.createElement("style");
+    const style = document.createElement('style');
     style.textContent = cssVariables;
     document.documentElement.appendChild(style);
     return () => document.documentElement.removeChild(style);
-  }, [cssVariables]);
+  }, []);
 
   return (
     <Router>
@@ -31,7 +31,7 @@ function App() {
           phone={businessConfig.contact.phone}
           address={businessConfig.contact.address}
           navigation={businessConfig.navigation}
-          ctaText="Presupuesto gratis"
+          ctaText="Pedir cita"
           ctaHref="#contacto"
         />
 
@@ -39,26 +39,19 @@ function App() {
           <HeroSection config={businessConfig.hero} />
           <ServicesSection config={businessConfig.services} />
           <BenefitsSection config={businessConfig.benefits} />
-          <GallerySection config={{ ...businessConfig.gallery, sectionId: "galeria" }} />
+          <GallerySection config={{ ...businessConfig.gallery, sectionId: 'galeria' }} />
           <TestimonialsSection config={businessConfig.testimonials} />
-          <ContactSection config={{
-            ...businessConfig.contactForm,
-            contactInfo: businessConfig.contact,
-            mapEmbedUrl: businessConfig.contact.mapEmbedUrl,
-            sectionId: "contacto",
-          }} />
+          <ContactSection
+            config={{
+              ...businessConfig.contactForm,
+              contactInfo: businessConfig.contact,
+              mapEmbedUrl: businessConfig.contact.mapEmbedUrl,
+              sectionId: 'contacto',
+            }}
+          />
         </main>
 
-        <Footer
-          businessName={businessConfig.identity.name}
-          tagline={businessConfig.identity.tagline}
-          address={businessConfig.contact.address}
-          phone={businessConfig.contact.phone}
-          email={businessConfig.contact.email}
-          hours={businessConfig.contact.hours}
-          socialLinks={businessConfig.socialLinks}
-          legalLinks={businessConfig.legalLinks}
-        />
+        <Footer config={businessConfig} />
       </div>
     </Router>
   );
