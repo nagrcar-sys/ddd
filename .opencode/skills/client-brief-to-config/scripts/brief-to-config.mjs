@@ -22,7 +22,8 @@ const KNOWN_ICONS = new Set([
   'Shield','Truck','Clock','Star','CheckCircle','Award','Users','Heart','TrendingUp','UserCheck','Target','Zap','Leaf','Wine','Home',
   'MessageCircle','Gift','CreditCard','Calendar','Sparkles','Wrench','Building','Paintbrush','Hammer','Dumbbell','Apple','Activity','Utensils',
   'ChefHat','IceCream','BookOpen','Key','TrendingDown','PieChart','Scale','Building2','Stethoscope','Smile','Scissors','Brush','Flower','Coffee',
-  'Bed','ShoppingBag','Laptop','MapPin','Phone','Mail','Menu','X','ChevronLeft','ChevronRight','Quote','Send','Loader2','AlertCircle','Check'
+  'Bed','ShoppingBag','Laptop','MapPin','Phone','Mail','Menu','X','ChevronLeft','ChevronRight','Quote','Send','Loader2','AlertCircle','Check',
+  'GraduationCap','Languages','Calculator','ClipboardCheck','UserCheck','HeartHandshake','Lightbulb','Expand','HelpCircle','UserRound','BookOpenCheck'
 ]);
 
 function read(file) { return fs.readFileSync(file, 'utf8'); }
@@ -46,14 +47,20 @@ function lineValue(label, text = brief) {
   const m = text.match(re);
   return m ? m[1].trim() : '';
 }
+function escapeRegex(value) {
+  // Titles may contain regex metacharacters such as (, ), * or +.
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function sectionBlock(title) {
-  // captures from "## ..." or "### ..." until next same-or-higher level heading
-  const re = new RegExp(`^##\\s+${title}\\s*$([\\s\\S]*?)(?=^##\\s+|\\Z)`, 'mi');
+  // Captures from "## ..." until the next "## ..." heading or end of input.
+  // Note: JS has no \Z anchor; (?![\s\S]) is a real end-of-input assertion.
+  const re = new RegExp(`^##\\s+${escapeRegex(title)}\\s*$([\\s\\S]*?)(?=^##\\s+|(?![\\s\\S]))`, 'mi');
   const m = brief.match(re);
   return m ? m[1] : '';
 }
 function subSectionBlock(block, title) {
-  const re = new RegExp(`^###\\s+${title}\\s*$([\\s\\S]*?)(?=^###\\s+|^##\\s+|\\Z)`, 'mi');
+  const re = new RegExp(`^###\\s+${escapeRegex(title)}\\s*$([\\s\\S]*?)(?=^###\\s+|^##\\s+|(?![\\s\\S]))`, 'mi');
   const m = block.match(re);
   return m ? m[1] : '';
 }
@@ -210,7 +217,8 @@ function parseTestimonials(block) {
     // Better parse key:value pairs by labels
     const labeled = raw;
     function pick(label) {
-      const re = new RegExp(`${label}\\s*:\\s*([^|]+)`, 'i');
+      // Brief labels are written as "**Campo**: valor"; allow the closing "**".
+      const re = new RegExp(`${escapeRegex(label)}\\s*\\*{0,2}\\s*:\\s*([^|]+)`, 'i');
       const mm = labeled.match(re);
       return mm ? mm[1].trim() : '';
     }

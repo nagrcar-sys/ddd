@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Preparación de oposiciones">
+  <rect width="800" height="600" fill="#eff6ff"/>
+  <circle cx="130" cy="120" r="150" fill="#dbeafe"/>
+  <rect x="110" y="110" width="580" height="380" rx="28" fill="#ffffff" opacity="0.96"/>
+  <path d="M270 180h260v230H270z" fill="#f8fbff" stroke="#1e5a8a" stroke-width="10"/>
+  <path d="M330 250h140M330 300h140M330 350h90" stroke="#93b8d6" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="470" cy="355" r="42" fill="#f0b35b"/>
+  <path d="m450 355 14 14 28-30" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#123c5e">Preparación de oposiciones</text>
+  <text x="400" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#526b80">Método, constancia y acompañamiento</text>
+</svg>

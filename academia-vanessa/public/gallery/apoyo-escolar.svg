@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Apoyo escolar y Bachillerato">
+  <rect width="800" height="600" fill="#f4f9fd"/>
+  <circle cx="680" cy="500" r="170" fill="#dbeafe"/>
+  <rect x="110" y="110" width="580" height="380" rx="28" fill="#ffffff" opacity="0.96"/>
+  <rect x="190" y="200" width="180" height="180" rx="18" fill="#dbeafe"/>
+  <text x="280" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="84" font-weight="700" fill="#1e5a8a">√</text>
+  <rect x="420" y="200" width="180" height="180" rx="18" fill="#fef3c7"/>
+  <text x="510" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="70" font-weight="700" fill="#a56a12">ABC</text>
+  <text x="400" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#123c5e">Matemáticas e inglés</text>
+  <text x="400" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#526b80">Refuerzo y Bachillerato</text>
+</svg>

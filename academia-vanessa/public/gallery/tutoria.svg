@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Tutoría y seguimiento personalizado">
+  <rect width="800" height="600" fill="#f4f9fd"/>
+  <circle cx="660" cy="480" r="180" fill="#fef3c7" opacity="0.75"/>
+  <rect x="110" y="110" width="580" height="380" rx="28" fill="#ffffff" opacity="0.96"/>
+  <circle cx="310" cy="270" r="58" fill="#1e5a8a"/>
+  <circle cx="490" cy="270" r="58" fill="#f0b35b"/>
+  <path d="M225 390c0-48 38-78 85-78s85 30 85 78" fill="#dbeafe"/>
+  <path d="M405 390c0-48 38-78 85-78s85 30 85 78" fill="#fde9c4"/>
+  <text x="400" y="445" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#123c5e">Tutoría uno a uno</text>
+  <text x="400" y="483" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#526b80">Tu ritmo, tus objetivos</text>
+</svg>

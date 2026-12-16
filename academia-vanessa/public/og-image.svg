@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Academia Vanessa en Jerez de la Frontera">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e5a8a"/>
+      <stop offset="1" stop-color="#123c5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1010" cy="120" r="190" fill="#ffffff" opacity="0.06"/>
+  <circle cx="140" cy="540" r="240" fill="#f0b35b" opacity="0.10"/>
+  <text x="80" y="170" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#f0b35b">ACADEMIA VANESSA</text>
+  <text x="80" y="275" font-family="Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff">Apoyo académico cercano,</text>
+  <text x="80" y="360" font-family="Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff">claro y a tu ritmo</text>
+  <text x="80" y="450" font-family="Arial, sans-serif" font-size="32" fill="#d8e9f6">Inglés y Aptis · Bachillerato · Oposiciones · Tutoría</text>
+  <text x="80" y="520" font-family="Arial, sans-serif" font-size="28" fill="#d8e9f6">Jerez de la Frontera · WhatsApp 609 72 79 17</text>
+</svg>
