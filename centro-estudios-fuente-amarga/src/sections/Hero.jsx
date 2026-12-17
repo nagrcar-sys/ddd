@@ -190,10 +190,16 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
   if (layout === 'minimal') {
     return (
       <section id="inicio" className={`relative overflow-hidden bg-[#F8FAFC] ${className}`} aria-labelledby="hero-title">
-        {/* Fondo minimalista: base suave, puntos tipo papel de estudio, halos y transición a métricas */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9]" aria-hidden="true" />
+        {/* Fondo minimalista: imagen local suave + overlay legible + textura sutil y halos */}
+        <img
+          src="/images/hero-estudio.svg"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35 blur-[1.5px]"
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-slate-50/70" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute inset-0 opacity-40"
+          className="pointer-events-none absolute inset-0 opacity-25"
           style={{ backgroundImage: 'radial-gradient(circle, #CBD5E1 0.85px, transparent 0.85px)', backgroundSize: '22px 22px' }}
           aria-hidden="true"
         />
