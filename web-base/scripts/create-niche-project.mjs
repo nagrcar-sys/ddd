@@ -21,36 +21,38 @@ const DEFAULT_TARGET_DIR = path.resolve(WEB_BASE_DIR, '..');
 
 // Presets válidos (deben coincidir con src/config/themePresets.js)
 const VALID_PRESETS = [
-  'reformas', 'clinica', 'estetica', 'restaurante', 'academia',
-  'gimnasio', 'inmobiliaria', 'despacho', 'peluqueria', 'taller',
-  'centrounas', 'cafeteria', 'hotel', 'ecommerce', 'startup'
+  'reformas','clinica','dental','fisioterapia','veterinaria','estetica','peluqueria','centrounas',
+  'academia','restaurante','cafeteria','hotel','inmobiliaria','despacho','psicologia','fotografia','ecommerce','startup'
 ];
 
 const PRESET_LABELS = {
   reformas: 'Reformas/Construcción',
-  clinica: 'Clínicas dentales/médicas',
+  clinica: 'Clínica médica/salud',
+  dental: 'Clínica dental',
+  fisioterapia: 'Fisioterapia/rehabilitación',
+  veterinaria: 'Veterinaria/mascotas',
   estetica: 'Estética/Belleza',
-  restaurante: 'Restaurantes/Gastronomía',
-  academia: 'Academias/Educación',
-  gimnasio: 'Gimnasios/Fitness',
-  inmobiliaria: 'Inmobiliarias',
-  despacho: 'Abogados/Consultoría',
-  peluqueria: 'Peluquerías/Barberías',
-  taller: 'Talleres/Automotor',
-  centrounas: 'Centros de uñas',
-  cafeteria: 'Cafeterías/Bakery',
-  hotel: 'Hoteles/Turismo',
+  peluqueria: 'Peluquería/Barbería',
+  centrounas: 'Centro de uñas',
+  academia: 'Academia/Educación',
+  restaurante: 'Restaurante/Gastronomía',
+  cafeteria: 'Cafetería/Panadería',
+  hotel: 'Hotel/Alojamiento',
+  inmobiliaria: 'Inmobiliaria',
+  despacho: 'Despacho/Asesoría legal',
+  psicologia: 'Psicología/Terapia',
+  fotografia: 'Fotografía/Estudio creativo',
   ecommerce: 'E-commerce/Marcas',
-  startup: 'Startups Tech/SaaS'
+  startup: 'Startup Tech/SaaS'
 };
 
 // Utilidades
 const log = {
-  info: (msg) => console.log(`\x1b[36mℹ\x1b[0m  ${msg}`),
-  success: (msg) => console.log(`\x1b[32m✓\x1b[0m  ${msg}`),
-  warn: (msg) => console.log(`\x1b[33m⚠\x1b[0m  ${msg}`),
-  error: (msg) => console.log(`\x1b[31m✗\x1b[0m  ${msg}`),
-  step: (msg) => console.log(`\x1b[35m▶\x1b[0m  ${msg}`),
+  info: (msg) => console.log(`\x1b[36mâ„¹\x1b[0m  ${msg}`),
+  success: (msg) => console.log(`\x1b[32mâœ“\x1b[0m  ${msg}`),
+  warn: (msg) => console.log(`\x1b[33mâš \x1b[0m  ${msg}`),
+  error: (msg) => console.log(`\x1b[31mâœ—\x1b[0m  ${msg}`),
+  step: (msg) => console.log(`\x1b[35mâ–¶\x1b[0m  ${msg}`),
 };
 
 function runCmd(cmd, cwd, silent = false) {
@@ -75,34 +77,34 @@ function askQuestion(rl, question) {
 async function interactiveMode() {
   const rl = createInterface({ input: process.stdin, output: process.stdout });
 
-  console.log('\n\x1b[1m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\x1b[0m');
-  console.log('\x1b[1m🔧  niche-template-generator  (modo interactivo)\x1b[0m');
-  console.log('\x1b[1m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\x1b[0m\n');
+  console.log('\n\x1b[1mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\x1b[0m');
+  console.log('\x1b[1mðŸ”§  niche-template-generator  (modo interactivo)\x1b[0m');
+  console.log('\x1b[1mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\x1b[0m\n');
 
   // Nombre carpeta
   let projectName;
   while (true) {
-    projectName = await askQuestion(rl, 'Nombre de la carpeta del proyecto (kebab-case, ej: clínica-dental-centro): ');
+    projectName = await askQuestion(rl, 'Nombre de la carpeta del proyecto (kebab-case, ej: clÃ­nica-dental-centro): ');
     if (!projectName) { log.error('Requerido'); continue; }
-    if (!validateKebabCase(projectName)) { log.error('Usa solo minúsculas, números y guiones (kebab-case)'); continue; }
+    if (!validateKebabCase(projectName)) { log.error('Usa solo minÃºsculas, nÃºmeros y guiones (kebab-case)'); continue; }
     break;
   }
 
   // Nombre negocio
   let businessName;
   while (true) {
-    businessName = await askQuestion(rl, 'Nombre del negocio (para display, ej: Clínica Dental Centro): ');
+    businessName = await askQuestion(rl, 'Nombre del negocio (para display, ej: ClÃ­nica Dental Centro): ');
     if (!businessName) { log.error('Requerido'); continue; }
     break;
   }
 
   // Sector
   console.log('\nSectores disponibles:');
-  VALID_PRESETS.forEach((p, i) => console.log(`  ${i + 1}. ${p.padEnd(14)} — ${PRESET_LABELS[p]}`));
+  VALID_PRESETS.forEach((p, i) => console.log(`  ${i + 1}. ${p.padEnd(14)} â€” ${PRESET_LABELS[p]}`));
 
   let sector;
   while (true) {
-    const input = await askQuestion(rl, '\nSector / Preset visual (nombre o número): ');
+    const input = await askQuestion(rl, '\nSector / Preset visual (nombre o nÃºmero): ');
     if (!input) { log.error('Requerido'); continue; }
     const num = parseInt(input, 10);
     if (!isNaN(num) && num >= 1 && num <= VALID_PRESETS.length) {
@@ -113,7 +115,7 @@ async function interactiveMode() {
       sector = input.toLowerCase();
       break;
     }
-    log.error('Sector inválido. Usa el nombre exacto o el número de la lista.');
+    log.error('Sector invÃ¡lido. Usa el nombre exacto o el nÃºmero de la lista.');
   }
 
   // Directorio destino
@@ -141,7 +143,7 @@ function parseArgs() {
 }
 
 async function main() {
-  console.log('\n\x1b[1m🔧  niche-template-generator\x1b[0m\n');
+  console.log('\n\x1b[1mðŸ”§  niche-template-generator\x1b[0m\n');
 
   let { name, business, sector, targetDir } = parseArgs();
 
@@ -156,13 +158,13 @@ async function main() {
 
   // Validaciones
   if (!validateKebabCase(name)) {
-    log.error(`Nombre inválido: "${name}". Usa kebab-case (ej: mi-proyecto-nuevo)`);
+    log.error(`Nombre invÃ¡lido: "${name}". Usa kebab-case (ej: mi-proyecto-nuevo)`);
     process.exit(1);
   }
 
   sector = sector.toLowerCase();
   if (!VALID_PRESETS.includes(sector)) {
-    log.error(`Sector inválido: "${sector}". Opciones: ${VALID_PRESETS.join(', ')}`);
+    log.error(`Sector invÃ¡lido: "${sector}". Opciones: ${VALID_PRESETS.join(', ')}`);
     process.exit(1);
   }
 
@@ -220,7 +222,7 @@ async function main() {
     const briefPath = path.join(projectDir, 'CLIENT_BRIEF.md');
     let briefContent = fs.readFileSync(briefPath, 'utf-8');
 
-    // Actualizar la línea del sector en el brief
+    // Actualizar la lÃ­nea del sector en el brief
     briefContent = briefContent.replace(
       /- \*\*Sector\*\*: \(.*\)/,
       `- **Sector**: ${sector}`
@@ -233,7 +235,7 @@ async function main() {
     // Actualizar estado
     briefContent = briefContent.replace(
       /\*\*Estado\*\*: .*/,
-      `**Estado**: 🟡 Briefing pendiente de completar`
+      `**Estado**: ðŸŸ¡ Briefing pendiente de completar`
     );
     // Actualizar proyecto
     briefContent = briefContent.replace(
@@ -252,7 +254,7 @@ async function main() {
       if (content.includes('{{BUSINESS_NAME}}')) {
         log.success('businessConfig.js ya tiene placeholders {{...}} listos');
       } else {
-        log.warn('businessConfig.js no parece tener placeholders — revisar manualmente');
+        log.warn('businessConfig.js no parece tener placeholders â€” revisar manualmente');
       }
     }
 
@@ -260,37 +262,37 @@ async function main() {
     log.step('Instalando dependencias (npm install)...');
     const installResult = runCmd('npm install', projectDir, true);
     if (!installResult.ok) {
-      log.error(`npm install falló: ${installResult.error}`);
+      log.error(`npm install fallÃ³: ${installResult.error}`);
       log.info('Intenta ejecutar manualmente: cd ' + projectDir + ' && npm install');
       process.exit(1);
     }
     log.success('Dependencias instaladas');
 
-    // 8. npm run build (verificación)
+    // 8. npm run build (verificaciÃ³n)
     log.step('Verificando build (npm run build)...');
     const buildResult = runCmd('npm run build', projectDir, true);
     if (!buildResult.ok) {
-      log.error(`Build falló: ${buildResult.error}`);
+      log.error(`Build fallÃ³: ${buildResult.error}`);
       log.info('Revisa los errores arriba. Puede que falte configurar algo en businessConfig.js');
       process.exit(1);
     }
-    log.success('Build exitoso ✓');
+    log.success('Build exitoso âœ“');
 
     // Resumen final
-    console.log('\n\x1b[1m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\x1b[0m');
-    console.log('\x1b[1m✅  PROYECTO CREADO CON ÉXITO\x1b[0m');
-    console.log('\x1b[1m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\x1b[0m\n');
-    console.log(`📁 Ubicación: ${projectDir}`);
-    console.log(`🏢 Negocio: ${business}`);
-    console.log(`🎨 Sector: ${sector} (${PRESET_LABELS[sector]})`);
-    console.log(`📦 Preset: ACTIVE_PRESET = '${sector}'`);
-    console.log('\n📋 PRÓXIMOS PASOS:');
+    console.log('\n\x1b[1mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\x1b[0m');
+    console.log('\x1b[1mâœ…  PROYECTO CREADO CON Ã‰XITO\x1b[0m');
+    console.log('\x1b[1mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\x1b[0m\n');
+    console.log(`ðŸ“ UbicaciÃ³n: ${projectDir}`);
+    console.log(`ðŸ¢ Negocio: ${business}`);
+    console.log(`ðŸŽ¨ Sector: ${sector} (${PRESET_LABELS[sector]})`);
+    console.log(`ðŸ“¦ Preset: ACTIVE_PRESET = '${sector}'`);
+    console.log('\nðŸ“‹ PRÃ“XIMOS PASOS:');
     console.log(`  1. cd "${name}"`);
     console.log(`  2. Rellena CLIENT_BRIEF.md con datos reales del cliente`);
     console.log(`  3. Ejecuta: /client-brief-to-config  (genera businessConfig.js)`);
     console.log(`  4. Ejecuta: /netlify-deploy-setup     (configura deploy)`);
     console.log(`  5. npm run dev                      (desarrollo local)`);
-    console.log('\n\x1b[1m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\x1b[0m\n');
+    console.log('\n\x1b[1mâ”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”\x1b[0m\n');
 
   } catch (err) {
     log.error(`Error inesperado: ${err.message}`);

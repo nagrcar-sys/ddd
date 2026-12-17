@@ -1,4 +1,4 @@
-﻿---
+---
 name: client-brief-to-config
 description: Convierte un CLIENT_BRIEF.md relleno en businessConfig.js válido. Parsea el markdown estructurado, valida datos clave (contacto, iconos, enlaces/imágenes) y genera/actualiza src/data/businessConfig.js y ACTIVE_PRESET en src/config/index.js.
 ---

@@ -1,189 +1,178 @@
-// Business data configuration - ALL client-specific content goes here
-// This file is the ONLY place you need to edit to customize a client's website
-// PLACEHOLDERS: Replace all {{PLACEHOLDER}} values with actual client data
-
+// Business data configuration - SINGLE source of truth for client content.
+// Replace {{PLACEHOLDER}} values with real data. Keep keys stable (used by sections/components).
 export const businessConfig = {
-  // Basic identity
   identity: {
     name: '{{BUSINESS_NAME}}',
     tagline: '{{BUSINESS_TAGLINE}}',
-    sector: '{{SECTOR_PRESET}}', // Must match one of: reformas, clinica, estetica, restaurante, academia, gimnasio, inmobiliaria, despacho, peluqueria, taller, centrounas, cafeteria, hotel, ecommerce, startup
+    sector: '{{SECTOR_PRESET}}', // reformas, clinica, dental, fisioterapia, veterinaria, estetica, peluqueria, centrounas, academia, restaurante, cafeteria, hotel, inmobiliaria, despacho, psicologia, fotografia, ecommerce, startup
     logo: null, // URL or null for initial-based logo
     favicon: '/vite.svg',
   },
 
-  // Header CTA (configurable from businessConfig)
-  headerCTA: {
-    text: '{{HEADER_CTA_TEXT}}',     // e.g. "Presupuesto gratis", "Reservar cita", "Contactar"
-    href: '{{HEADER_CTA_HREF}}',     // e.g. "#contacto", "#servicios", "tel:+34..."
+  seo: {
+    title: '{{SEO_TITLE}}',
+    description: '{{SEO_DESCRIPTION}}',
+    ogImage: '/og-image.jpg',
+    themeColor: '#1e3a5f',
   },
 
-  // Contact information
+  headerCTA: {
+    text: '{{HEADER_CTA_TEXT}}', // e.g. "Pedir cita", "Reservar mesa", "Solicitar información"
+    href: '{{HEADER_CTA_HREF}}', // e.g. "#contacto", "tel:+34..."
+  },
+
   contact: {
     phone: '{{PHONE}}',
     email: '{{EMAIL}}',
     address: '{{ADDRESS}}',
     hours: '{{HOURS}}',
-    mapEmbedUrl: '{{MAP_EMBED_URL}}', // Generate from address: https://www.google.com/maps/embed/v1/place?key=YOUR_KEY&q=ADDRESS
+    whatsappUrl: '{{WHATSAPP_URL}}',
+    mapEmbedUrl: '{{MAP_EMBED_URL}}',
   },
 
-  // Navigation structure (optional - defaults provided if omitted)
   navigation: [
     { label: 'Inicio', href: '#inicio' },
     { label: 'Servicios', href: '#servicios' },
-    { label: 'Beneficios', href: '#beneficios' },
+    { label: 'Por qué elegirnos', href: '#beneficios' },
     { label: 'Galería', href: '#galeria' },
-    { label: 'Testimonios', href: '#testimonios' },
+    { label: 'Opiniones', href: '#testimonios' },
     { label: 'Contacto', href: '#contacto' },
   ],
 
-  // Social media links (use empty string '' for unused platforms)
-  socialLinks: {
-    facebook: '{{FACEBOOK_URL}}',
-    instagram: '{{INSTAGRAM_URL}}',
-    twitter: '{{TWITTER_URL}}',
-    linkedin: '{{LINKEDIN_URL}}',
-  },
-
-  // Legal links
-  legalLinks: [
-    { label: 'Aviso legal', href: '#aviso-legal' },
-    { label: 'Política de privacidad', href: '#privacidad' },
-    { label: 'Política de cookies', href: '#cookies' },
-  ],
-
-  // Hero section
   hero: {
+    layout: null, // null = use preset layout (split|centered|editorial|minimal)
     title: '{{HERO_TITLE}}',
     subtitle: '{{HERO_SUBTITLE}}',
-    primaryCTA: { text: '{{HERO_PRIMARY_CTA_TEXT}}', href: '{{HERO_PRIMARY_CTA_HREF}}' },
-    secondaryCTA: { text: '{{HERO_SECONDARY_CTA_TEXT}}', href: '{{HERO_SECONDARY_CTA_HREF}}' },
-    backgroundImage: null, // URL or null for gradient fallback
+    badge: '{{HERO_BADGE}}',
+    backgroundImage: '{{HERO_IMAGE_URL}}',
+    primaryCTA: { text: '{{HERO_CTA_PRIMARY_TEXT}}', href: '{{HERO_CTA_PRIMARY_HREF}}' },
+    secondaryCTA: { text: '{{HERO_CTA_SECONDARY_TEXT}}', href: '{{HERO_CTA_SECONDARY_HREF}}' },
     stats: [
-      { value: '{{HERO_STAT_1_VALUE}}', label: '{{HERO_STAT_1_LABEL}}' },
-      { value: '{{HERO_STAT_2_VALUE}}', label: '{{HERO_STAT_2_LABEL}}' },
-      { value: '{{HERO_STAT_3_VALUE}}', label: '{{HERO_STAT_3_LABEL}}' },
-      { value: '{{HERO_STAT_4_VALUE}}', label: '{{HERO_STAT_4_LABEL}}' },
+      { value: '{{STAT_1_VALUE}}', label: '{{STAT_1_LABEL}}' },
+      { value: '{{STAT_2_VALUE}}', label: '{{STAT_2_LABEL}}' },
+      { value: '{{STAT_3_VALUE}}', label: '{{STAT_3_LABEL}}' },
+      { value: '{{STAT_4_VALUE}}', label: '{{STAT_4_LABEL}}' },
     ],
     trustIndicators: [
-      { icon: '{{HERO_TRUST_1_ICON}}', label: '{{HERO_TRUST_1_LABEL}}' },
-      { icon: '{{HERO_TRUST_2_ICON}}', label: '{{HERO_TRUST_2_LABEL}}' },
-      { icon: '{{HERO_TRUST_3_ICON}}', label: '{{HERO_TRUST_3_LABEL}}' },
-      { icon: '{{HERO_TRUST_4_ICON}}', label: '{{HERO_TRUST_4_LABEL}}' },
+      { icon: 'Shield', label: '{{TRUST_1}}' },
+      { icon: 'Clock', label: '{{TRUST_2}}' },
+      { icon: 'Award', label: '{{TRUST_3}}' },
+      { icon: 'HeartHandshake', label: '{{TRUST_4}}' },
     ],
+    contactCard: {
+      eyebrow: '{{HERO_CARD_EYEBROW}}',
+      title: '{{HERO_CARD_TITLE}}',
+      text: '{{HERO_CARD_TEXT}}',
+      whatsappText: '{{HERO_CARD_WHATSAPP_TEXT}}',
+      phoneText: '{{HERO_CARD_PHONE_TEXT}}',
+      href: '#contacto',
+      linkText: 'O escríbenos desde el formulario',
+    },
   },
 
-  // Services section (3-6 items)
   services: {
     title: '{{SERVICES_TITLE}}',
     subtitle: '{{SERVICES_SUBTITLE}}',
-    variant: 'grid', // 'grid' or 'list'
+    variant: null, // null = use preset (cards|featured|list)
     items: [
-      {
-        id: 'servicio-1',
-        icon: '{{SERVICE_1_ICON}}', // Lucide icon name: sparkles, wrench, home, building, truck, leaf, paintbrush, hammer, dumbbell, users, zap, apple, activity, target, utensils, chef-hat, ice-cream, wine, book-open, key, trending-up, pie-chart, scale, building-2, etc.
-        title: '{{SERVICE_1_TITLE}}',
-        description: '{{SERVICE_1_DESCRIPTION}}',
-        features: ['{{SERVICE_1_FEATURE_1}}', '{{SERVICE_1_FEATURE_2}}', '{{SERVICE_1_FEATURE_3}}', '{{SERVICE_1_FEATURE_4}}'],
-      },
-      {
-        id: 'servicio-2',
-        icon: '{{SERVICE_2_ICON}}',
-        title: '{{SERVICE_2_TITLE}}',
-        description: '{{SERVICE_2_DESCRIPTION}}',
-        features: ['{{SERVICE_2_FEATURE_1}}', '{{SERVICE_2_FEATURE_2}}', '{{SERVICE_2_FEATURE_3}}', '{{SERVICE_2_FEATURE_4}}'],
-      },
-      {
-        id: 'servicio-3',
-        icon: '{{SERVICE_3_ICON}}',
-        title: '{{SERVICE_3_TITLE}}',
-        description: '{{SERVICE_3_DESCRIPTION}}',
-        features: ['{{SERVICE_3_FEATURE_1}}', '{{SERVICE_3_FEATURE_2}}', '{{SERVICE_3_FEATURE_3}}', '{{SERVICE_3_FEATURE_4}}'],
-      },
-      // Add up to 3 more services following the same pattern (servicio-4, servicio-5, servicio-6)
+      { id: 1, icon: 'Sparkles', title: '{{SERVICE_1_TITLE}}', description: '{{SERVICE_1_DESC}}', features: ['{{SERVICE_1_FEATURE_1}}', '{{SERVICE_1_FEATURE_2}}', '{{SERVICE_1_FEATURE_3}}'] },
+      { id: 2, icon: 'Heart', title: '{{SERVICE_2_TITLE}}', description: '{{SERVICE_2_DESC}}', features: ['{{SERVICE_2_FEATURE_1}}', '{{SERVICE_2_FEATURE_2}}', '{{SERVICE_2_FEATURE_3}}'] },
+      { id: 3, icon: 'Star', title: '{{SERVICE_3_TITLE}}', description: '{{SERVICE_3_DESC}}', features: ['{{SERVICE_3_FEATURE_1}}', '{{SERVICE_3_FEATURE_2}}', '{{SERVICE_3_FEATURE_3}}'] },
+      { id: 4, icon: 'Shield', title: '{{SERVICE_4_TITLE}}', description: '{{SERVICE_4_DESC}}', features: ['{{SERVICE_4_FEATURE_1}}', '{{SERVICE_4_FEATURE_2}}', '{{SERVICE_4_FEATURE_3}}'] },
     ],
   },
 
-  // Benefits section
   benefits: {
     title: '{{BENEFITS_TITLE}}',
     subtitle: '{{BENEFITS_SUBTITLE}}',
     items: [
-      { icon: '{{BENEFIT_1_ICON}}', title: '{{BENEFIT_1_TITLE}}', description: '{{BENEFIT_1_DESCRIPTION}}' },
-      { icon: '{{BENEFIT_2_ICON}}', title: '{{BENEFIT_2_TITLE}}', description: '{{BENEFIT_2_DESCRIPTION}}' },
-      { icon: '{{BENEFIT_3_ICON}}', title: '{{BENEFIT_3_TITLE}}', description: '{{BENEFIT_3_DESCRIPTION}}' },
-      { icon: '{{BENEFIT_4_ICON}}', title: '{{BENEFIT_4_TITLE}}', description: '{{BENEFIT_4_DESCRIPTION}}' },
-      { icon: '{{BENEFIT_5_ICON}}', title: '{{BENEFIT_5_TITLE}}', description: '{{BENEFIT_5_DESCRIPTION}}' },
-      { icon: '{{BENEFIT_6_ICON}}', title: '{{BENEFIT_6_TITLE}}', description: '{{BENEFIT_6_DESCRIPTION}}' },
+      { icon: 'BadgeCheck', title: '{{BENEFIT_1_TITLE}}', description: '{{BENEFIT_1_DESC}}' },
+      { icon: 'Users', title: '{{BENEFIT_2_TITLE}}', description: '{{BENEFIT_2_DESC}}' },
+      { icon: 'Clock', title: '{{BENEFIT_3_TITLE}}', description: '{{BENEFIT_3_DESC}}' },
+      { icon: 'HeartHandshake', title: '{{BENEFIT_4_TITLE}}', description: '{{BENEFIT_4_DESC}}' },
+      { icon: 'Sparkles', title: '{{BENEFIT_5_TITLE}}', description: '{{BENEFIT_5_DESC}}' },
+      { icon: 'MapPin', title: '{{BENEFIT_6_TITLE}}', description: '{{BENEFIT_6_DESC}}' },
     ],
+    differentiatorsTitle: '{{DIFFERENTIATORS_TITLE}}',
+    differentiatorsSubtitle: '{{DIFFERENTIATORS_SUBTITLE}}',
     differentiators: [
-      { icon: '{{DIFF_1_ICON}}', title: '{{DIFF_1_TITLE}}', description: '{{DIFF_1_DESCRIPTION}}' },
-      { icon: '{{DIFF_2_ICON}}', title: '{{DIFF_2_TITLE}}', description: '{{DIFF_2_DESCRIPTION}}' },
-      { icon: '{{DIFF_3_ICON}}', title: '{{DIFF_3_TITLE}}', description: '{{DIFF_3_DESCRIPTION}}' },
-      { icon: '{{DIFF_4_ICON}}', title: '{{DIFF_4_TITLE}}', description: '{{DIFF_4_DESCRIPTION}}' },
+      { icon: 'Award', title: '{{DIFF_1_TITLE}}', description: '{{DIFF_1_DESC}}' },
+      { icon: 'Target', title: '{{DIFF_2_TITLE}}', description: '{{DIFF_2_DESC}}' },
+      { icon: 'Shield', title: '{{DIFF_3_TITLE}}', description: '{{DIFF_3_DESC}}' },
+      { icon: 'MessageCircle', title: '{{DIFF_4_TITLE}}', description: '{{DIFF_4_DESC}}' },
     ],
   },
 
-  // Gallery section (6-12 images)
   gallery: {
     title: '{{GALLERY_TITLE}}',
     subtitle: '{{GALLERY_SUBTITLE}}',
+    layout: null, // null = use preset (grid|masonry)
+    cta: { text: '', href: '' },
     items: [
-      { id: 1, src: '{{GALLERY_1_SRC}}', alt: '{{GALLERY_1_ALT}}', category: '{{GALLERY_1_CATEGORY}}', title: '{{GALLERY_1_TITLE}}' },
-      { id: 2, src: '{{GALLERY_2_SRC}}', alt: '{{GALLERY_2_ALT}}', category: '{{GALLERY_2_CATEGORY}}', title: '{{GALLERY_2_TITLE}}' },
-      { id: 3, src: '{{GALLERY_3_SRC}}', alt: '{{GALLERY_3_ALT}}', category: '{{GALLERY_3_CATEGORY}}', title: '{{GALLERY_3_TITLE}}' },
-      { id: 4, src: '{{GALLERY_4_SRC}}', alt: '{{GALLERY_4_ALT}}', category: '{{GALLERY_4_CATEGORY}}', title: '{{GALLERY_4_TITLE}}' },
-      { id: 5, src: '{{GALLERY_5_SRC}}', alt: '{{GALLERY_5_ALT}}', category: '{{GALLERY_5_CATEGORY}}', title: '{{GALLERY_5_TITLE}}' },
-      { id: 6, src: '{{GALLERY_6_SRC}}', alt: '{{GALLERY_6_ALT}}', category: '{{GALLERY_6_CATEGORY}}', title: '{{GALLERY_6_TITLE}}' },
-      // Add up to 6 more items (id: 7-12) following the same pattern
+      { id: 1, src: '{{GALLERY_1_URL}}', alt: '{{GALLERY_1_ALT}}', category: '{{GALLERY_1_CATEGORY}}', title: '{{GALLERY_1_TITLE}}' },
+      { id: 2, src: '{{GALLERY_2_URL}}', alt: '{{GALLERY_2_ALT}}', category: '{{GALLERY_2_CATEGORY}}', title: '{{GALLERY_2_TITLE}}' },
+      { id: 3, src: '{{GALLERY_3_URL}}', alt: '{{GALLERY_3_ALT}}', category: '{{GALLERY_3_CATEGORY}}', title: '{{GALLERY_3_TITLE}}' },
+      { id: 4, src: '{{GALLERY_4_URL}}', alt: '{{GALLERY_4_ALT}}', category: '{{GALLERY_4_CATEGORY}}', title: '{{GALLERY_4_TITLE}}' },
+      { id: 5, src: '{{GALLERY_5_URL}}', alt: '{{GALLERY_5_ALT}}', category: '{{GALLERY_5_CATEGORY}}', title: '{{GALLERY_5_TITLE}}' },
+      { id: 6, src: '{{GALLERY_6_URL}}', alt: '{{GALLERY_6_ALT}}', category: '{{GALLERY_6_CATEGORY}}', title: '{{GALLERY_6_TITLE}}' },
     ],
   },
 
-  // Testimonials section (4-6 items, mark fictitious with "fictitious: true")
   testimonials: {
     title: '{{TESTIMONIALS_TITLE}}',
     subtitle: '{{TESTIMONIALS_SUBTITLE}}',
-    items: [
-      { id: 1, name: '{{TESTIMONIAL_1_NAME}}', role: '{{TESTIMONIAL_1_ROLE}}', avatar: '{{TESTIMONIAL_1_AVATAR}}', rating: 5, text: '{{TESTIMONIAL_1_TEXT}}', project: '{{TESTIMONIAL_1_PROJECT}}', location: '{{TESTIMONIAL_1_LOCATION}}', fictitious: false },
-      { id: 2, name: '{{TESTIMONIAL_2_NAME}}', role: '{{TESTIMONIAL_2_ROLE}}', avatar: '{{TESTIMONIAL_2_AVATAR}}', rating: 5, text: '{{TESTIMONIAL_2_TEXT}}', project: '{{TESTIMONIAL_2_PROJECT}}', location: '{{TESTIMONIAL_2_LOCATION}}', fictitious: false },
-      { id: 3, name: '{{TESTIMONIAL_3_NAME}}', role: '{{TESTIMONIAL_3_ROLE}}', avatar: '{{TESTIMONIAL_3_AVATAR}}', rating: 5, text: '{{TESTIMONIAL_3_TEXT}}', project: '{{TESTIMONIAL_3_PROJECT}}', location: '{{TESTIMONIAL_3_LOCATION}}', fictitious: false },
-      { id: 4, name: '{{TESTIMONIAL_4_NAME}}', role: '{{TESTIMONIAL_4_ROLE}}', avatar: '{{TESTIMONIAL_4_AVATAR}}', rating: 5, text: '{{TESTIMONIAL_4_TEXT}}', project: '{{TESTIMONIAL_4_PROJECT}}', location: '{{TESTIMONIAL_4_LOCATION}}', fictitious: false },
-      // Add up to 2 more (id: 5, 6) following the same pattern
+    layout: null, // null = use preset (carousel|cards)
+    cta: { label: '{{TESTIMONIALS_CTA_LABEL}}', text: '{{TESTIMONIALS_CTA_TEXT}}', href: '#contacto' },
+    testimonials: [
+      { id: 1, name: '{{TESTIMONIAL_1_NAME}}', role: '{{TESTIMONIAL_1_ROLE}}', rating: 5, text: '{{TESTIMONIAL_1_TEXT}}', avatar: null, date: '{{TESTIMONIAL_1_DATE}}', project: '{{TESTIMONIAL_1_PROJECT}}' },
+      { id: 2, name: '{{TESTIMONIAL_2_NAME}}', role: '{{TESTIMONIAL_2_ROLE}}', rating: 5, text: '{{TESTIMONIAL_2_TEXT}}', avatar: null, date: '{{TESTIMONIAL_2_DATE}}', project: '{{TESTIMONIAL_2_PROJECT}}' },
+      { id: 3, name: '{{TESTIMONIAL_3_NAME}}', role: '{{TESTIMONIAL_3_ROLE}}', rating: 5, text: '{{TESTIMONIAL_3_TEXT}}', avatar: null, date: '{{TESTIMONIAL_3_DATE}}', project: '{{TESTIMONIAL_3_PROJECT}}' },
     ],
-    autoPlay: true,
-    autoPlayInterval: 5000,
   },
 
-  // Contact section
   contactForm: {
     title: '{{CONTACT_TITLE}}',
     subtitle: '{{CONTACT_SUBTITLE}}',
-    submitEndpoint: '/api/contact',
+    submitLabel: '{{CONTACT_SUBMIT_LABEL}}',
+    successMessage: '{{CONTACT_SUCCESS_MESSAGE}}',
+    privacyNote: 'Al enviar este formulario aceptas nuestra política de privacidad.',
+    privacyHref: '#privacidad',
     fields: [
-      { name: 'name', label: 'Nombre completo', type: 'text', required: true, placeholder: 'Juan Pérez' },
-      { name: 'email', label: 'Email', type: 'email', required: true, placeholder: 'juan@ejemplo.com' },
-      { name: 'phone', label: 'Teléfono', type: 'tel', required: false, placeholder: '+34 600 000 000' },
-      { name: 'service', label: 'Servicio de interés', type: 'select', required: false, options: [
-          { value: '', label: 'Selecciona un servicio' },
-          { value: '{{SERVICE_OPTION_1_VALUE}}', label: '{{SERVICE_OPTION_1_LABEL}}' },
-          { value: '{{SERVICE_OPTION_2_VALUE}}', label: '{{SERVICE_OPTION_2_LABEL}}' },
-          { value: '{{SERVICE_OPTION_3_VALUE}}', label: '{{SERVICE_OPTION_3_LABEL}}' },
-          { value: '{{SERVICE_OPTION_4_VALUE}}', label: '{{SERVICE_OPTION_4_LABEL}}' },
-          { value: '{{SERVICE_OPTION_5_VALUE}}', label: '{{SERVICE_OPTION_5_LABEL}}' },
-          { value: '{{SERVICE_OPTION_6_VALUE}}', label: '{{SERVICE_OPTION_6_LABEL}}' },
-          { value: 'otro', label: 'Otro / Asesoramiento' },
-        ]},
-      { name: 'message', label: 'Mensaje', type: 'textarea', required: true, placeholder: 'Cuéntanos los detalles de tu proyecto...', rows: 5 },
+      { name: 'name', label: 'Nombre completo', type: 'text', required: true, placeholder: 'Tu nombre' },
+      { name: 'phone', label: 'Teléfono', type: 'tel', required: true, placeholder: '600 000 000' },
+      { name: 'email', label: 'Email', type: 'email', required: true, placeholder: 'tu@email.com' },
+      { name: 'message', label: 'Cuéntanos qué necesitas', type: 'textarea', required: true, placeholder: 'Escribe aquí tu consulta...', rows: 5 },
+    ],
+    submitEndpoint: '/api/contact',
+  },
+
+  socialLinks: {
+    instagram: '{{INSTAGRAM_URL}}',
+    facebook: '{{FACEBOOK_URL}}',
+    google: '{{GOOGLE_REVIEWS_URL}}',
+  },
+
+  team: {
+    title: '{{TEAM_TITLE}}',
+    subtitle: '{{TEAM_SUBTITLE}}',
+    members: [],
+  },
+
+  faq: {
+    title: 'Preguntas frecuentes',
+    subtitle: 'Resolvemos las dudas más habituales antes de tu visita o reserva.',
+    faqs: [
+      { question: '{{FAQ_1_QUESTION}}', answer: '{{FAQ_1_ANSWER}}' },
+      { question: '{{FAQ_2_QUESTION}}', answer: '{{FAQ_2_ANSWER}}' },
+      { question: '{{FAQ_3_QUESTION}}', answer: '{{FAQ_3_ANSWER}}' },
+      { question: '{{FAQ_4_QUESTION}}', answer: '{{FAQ_4_ANSWER}}' },
     ],
   },
 
-  // SEO metadata
-  seo: {
-    title: '{{SEO_TITLE}}',
-    description: '{{SEO_DESCRIPTION}}',
-    ogImage: '/og-image.jpg',
-    twitterCard: 'summary_large_image',
-  },
+  legal: { privacy: null, terms: null, cookies: null },
+  legalLinks: [
+    { label: 'Privacidad', href: '#privacidad' },
+    { label: 'Términos', href: '#terminos' },
+    { label: 'Cookies', href: '#cookies' },
+  ],
 };
-
-export default businessConfig;

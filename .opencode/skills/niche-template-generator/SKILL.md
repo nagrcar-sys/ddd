@@ -1,6 +1,6 @@
-﻿---
+---
 name: niche-template-generator
-description: Genera un nuevo proyecto de nicho clonando web-base, configurando el preset, package.json y preparando CLIENT_BRIEF.md y businessConfig.js con placeholders según el sector elegido.
+description: Genera un nuevo proyecto de nicho clonando web-base, configurando el preset, package.json y preparando CLIENT_BRIEF.md y businessConfig.js con placeholders y metadatos por sector.
 ---
 
 # Niche Template Generator

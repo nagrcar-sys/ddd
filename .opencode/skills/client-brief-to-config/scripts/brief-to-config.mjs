@@ -15,15 +15,15 @@ const briefPath = path.resolve(projectDir, getArg('brief') || 'CLIENT_BRIEF.md')
 const dryRun = hasFlag('dry-run');
 const strict = hasFlag('strict');
 
-const VALID_PRESETS = ['reformas','clinica','estetica','restaurante','academia','gimnasio','inmobiliaria','despacho','peluqueria','taller','centrounas','cafeteria','hotel','ecommerce','startup'];
+const VALID_PRESETS = ['reformas','clinica','dental','fisioterapia','veterinaria','estetica','restaurante','academia','inmobiliaria','despacho','peluqueria','centrounas','cafeteria','hotel','psicologia','fotografia','ecommerce','startup'];
 
 // Lucide icon names used in this codebase (superset; validation is warning-oriented for unknowns except obvious typos)
 const KNOWN_ICONS = new Set([
-  'Shield','Truck','Clock','Star','CheckCircle','Award','Users','Heart','TrendingUp','UserCheck','Target','Zap','Leaf','Wine','Home',
-  'MessageCircle','Gift','CreditCard','Calendar','Sparkles','Wrench','Building','Paintbrush','Hammer','Dumbbell','Apple','Activity','Utensils',
-  'ChefHat','IceCream','BookOpen','Key','TrendingDown','PieChart','Scale','Building2','Stethoscope','Smile','Scissors','Brush','Flower','Coffee',
-  'Bed','ShoppingBag','Laptop','MapPin','Phone','Mail','Menu','X','ChevronLeft','ChevronRight','Quote','Send','Loader2','AlertCircle','Check',
-  'GraduationCap','Languages','Calculator','ClipboardCheck','UserCheck','HeartHandshake','Lightbulb','Expand','HelpCircle','UserRound','BookOpenCheck'
+  'Shield','Truck','Clock','Star','CheckCircle','Award','Users','Heart','HeartHandshake','TrendingUp','TrendingDown','UserCheck','Target','Zap','Leaf','Wine','Home',
+  'MessageCircle','Gift','CreditCard','Calendar','Sparkles','Wrench','Building','Building2','Paintbrush','Hammer','Dumbbell','Apple','Activity',
+  'Utensils','ChefHat','IceCream','Coffee','Smile','Scissors','Brush','Flower','GraduationCap','BookOpen','BookOpenCheck','Calculator',
+  'ClipboardCheck','Lightbulb','Languages','Stethoscope','ShoppingBag','Laptop','Bed','Key','UserRound','PieChart','Phone','Mail','MapPin','Hand','HelpCircle',
+  'Camera','Image','BadgeCheck','Handshake','Briefcase','Landmark','Baby','PawPrint','Bone','Microscope','Syringe','Pill','Bike','Car','Plane','Wifi','Sun','Moon','Music','Film','Palette','Eye','Sparkle','Scale'
 ]);
 
 function read(file) { return fs.readFileSync(file, 'utf8'); }
