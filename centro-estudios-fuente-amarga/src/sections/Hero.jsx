@@ -67,7 +67,7 @@ function ContactCard({ contactCard, contactInfo }) {
   const telHref = phone ? getTelLink(phone) : null;
   const whatsapp = contactInfo?.whatsappUrl;
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-white/60 p-6 sm:p-8 text-text max-w-md w-full">
+    <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200/80 p-6 sm:p-8 text-text max-w-md w-full">
       <p className="text-sm font-semibold tracking-wide uppercase text-primary mb-2">{contactCard.eyebrow || 'Atención personalizada'}</p>
       <h3 className="text-2xl font-heading font-bold text-text mb-3">{contactCard.title || 'Solicita información'}</h3>
       <p className="text-text-muted mb-6 leading-relaxed">{contactCard.text || 'Cuéntanos qué necesitas y te responderemos con la mejor opción.'}</p>
@@ -189,7 +189,18 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
   /* MINIMAL: clean corporate with metrics bar and optional contact card */
   if (layout === 'minimal') {
     return (
-      <section id="inicio" className={`relative overflow-hidden bg-white ${className}`} aria-labelledby="hero-title">
+      <section id="inicio" className={`relative overflow-hidden bg-[#F8FAFC] ${className}`} aria-labelledby="hero-title">
+        {/* Fondo minimalista: base suave, puntos tipo papel de estudio, halos y transición a métricas */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9]" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-40"
+          style={{ backgroundImage: 'radial-gradient(circle, #CBD5E1 0.85px, transparent 0.85px)', backgroundSize: '22px 22px' }}
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#1E5B88]/[0.08] blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-20 top-1/4 h-[380px] w-[380px] rounded-full bg-[#3B82F6]/[0.07] blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent via-[#F1F5F9]/40 to-[#1E5B88]/[0.06]" aria-hidden="true" />
+
         <div className="relative pt-28 pb-8 sm:pt-36 sm:pb-10">
           <Container>
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
@@ -205,7 +216,7 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
                 {contactCard ? (
                   <ContactCard contactCard={contactCard} contactInfo={contactInfo} />
                 ) : (
-                  <div className="bg-surface rounded-2xl p-6 sm:p-8 border border-gray-100">
+                  <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/60">
                     <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-4">Por qué elegirnos</p>
                     <ul className="space-y-4">
                       {(trustIndicators.length ? trustIndicators : [{ icon: 'Star', label: 'Atención profesional y cercana' }]).slice(0, 4).map((item, index) => {
@@ -227,7 +238,8 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
           </Container>
         </div>
         {stats?.length > 0 && (
-          <div className="bg-primary text-white">
+          <div className="relative bg-primary text-white">
+            <div className="absolute inset-x-0 top-0 h-px bg-white/15" aria-hidden="true" />
             <Container>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-8 sm:py-10">
                 {stats.map((stat, index) => (
@@ -240,7 +252,7 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
             </Container>
           </div>
         )}
-        {!stats?.length && <div className="border-b border-gray-100" />}
+        {!stats?.length && <div className="relative border-b border-slate-200/70" />}
       </section>
     );
   }
