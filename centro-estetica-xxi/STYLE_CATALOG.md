@@ -1,4 +1,4 @@
-﻿# STYLE_CATALOG.md — Catálogo de 15 Estilos Visuales
+# STYLE_CATALOG.md — Catálogo de 15 Estilos Visuales
 
 Este documento describe los 15 estilos visuales diferenciados disponibles en web-base. Cada estilo tiene una identidad visual única, no solo cambios de color.
 

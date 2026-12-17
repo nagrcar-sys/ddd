@@ -1,181 +1,160 @@
-﻿import { useState, useCallback, useEffect, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
-import { Section, SectionHeader } from '../components/ui/Container';
-import Button from '../components/ui/Button';
+import { useState, useCallback, useEffect } from "react";
+import { ChevronLeft, ChevronRight, Star, Quote, UserRound } from "lucide-react";
+import { Container, Section, SectionHeader } from "../components/ui/Container";
+import Button from "../components/ui/Button";
+import { isExternalHref } from "../lib/utils";
+
+function Stars({ rating = 5 }) {
+  const safe = Math.max(0, Math.min(5, Number(rating) || 0));
+  return (
+    <div className="flex items-center gap-1" aria-label={`Valoración: ${safe} de 5`}>
+      {[...Array(5)].map((_, i) => (
+        <Star key={i} className={i < safe ? "w-4 h-4 text-accent fill-current" : "w-4 h-4 text-gray-200"} aria-hidden="true" />
+      ))}
+    </div>
+  );
+}
+
+function Avatar({ item }) {
+  if (item?.avatar) {
+    return <img src={item.avatar} alt="" className="w-12 h-12 rounded-full object-cover bg-gray-100" loading="lazy" />;
+  }
+  const initial = (item?.name || "C").trim().charAt(0).toUpperCase();
+  return (
+    <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold">
+      {initial || <UserRound className="w-5 h-5" aria-hidden="true" />}
+    </div>
+  );
+}
+
+function TestimonialCard({ t }) {
+  return (
+    <article className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-7 h-full flex flex-col shadow-sm">
+      <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="flex items-center gap-3">
+          <Avatar item={t} />
+          <div>
+            <h4 className="font-heading font-semibold text-text leading-tight">{t.name}</h4>
+            {(t.role || t.location) && <p className="text-sm text-text-muted">{[t.role, t.location].filter(Boolean).join(" · ")}</p>}
+          </div>
+        </div>
+        <Quote className="w-8 h-8 text-primary/15 flex-shrink-0" aria-hidden="true" />
+      </div>
+      <Stars rating={t.rating ?? 5} />
+      <blockquote className="mt-4 flex-1">
+        <p className="text-text-muted leading-relaxed">"{t.text}"</p>
+      </blockquote>
+      {(t.project || t.sourceLabel) && (
+        <div className="pt-4 mt-5 border-t border-gray-100 flex items-center justify-between gap-3 text-sm">
+          <span className="text-text-muted">{t.project || t.date || ""}</span>
+          <span className="text-primary font-medium">{t.sourceLabel || "Opinión verificada"}</span>
+        </div>
+      )}
+    </article>
+  );
+}
 
 export function TestimonialsSection({ config }) {
   const {
-    title = 'Lo que dicen nuestras clientas',
-    subtitle = 'La confianza de nuestras clientas avala nuestro trabajo.',
-    items = [],
-    className = '',
+    title = "Lo que dicen nuestros clientes",
+    subtitle = "La confianza de quienes ya nos eligieron es nuestra mejor carta de presentación.",
+    testimonials = [],
+    className = "",
     autoPlay = true,
-    autoPlayInterval = 5000,
+    autoPlayInterval = 6000,
+    layout = "carousel",
+    sectionId = "testimonios",
+    cta,
   } = config || {};
 
-  const testimonials = items;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
   const [itemsPerView, setItemsPerView] = useState(1);
 
   useEffect(() => {
-    const updateItemsPerView = () => {
-      setItemsPerView(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
-    };
-    updateItemsPerView();
-    window.addEventListener('resize', updateItemsPerView);
-    return () => window.removeEventListener('resize', updateItemsPerView);
+    const update = () => setItemsPerView(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
   }, []);
 
+  useEffect(() => { setCurrentIndex(0); }, [itemsPerView, testimonials.length]);
+
   const maxIndex = Math.max(0, testimonials.length - itemsPerView);
+  const next = useCallback(() => setCurrentIndex((p) => (p >= maxIndex ? 0 : p + 1)), [maxIndex]);
+  const prev = useCallback(() => setCurrentIndex((p) => (p <= 0 ? maxIndex : p - 1)), [maxIndex]);
+  const goTo = useCallback((i) => setCurrentIndex(Math.max(0, Math.min(i, maxIndex))), [maxIndex]);
 
   useEffect(() => {
-    setCurrentIndex((prev) => Math.min(prev, maxIndex));
-  }, [maxIndex]);
+    if (!autoPlay || layout !== "carousel" || testimonials.length <= itemsPerView) return;
+    const id = setInterval(next, autoPlayInterval);
+    return () => clearInterval(id);
+  }, [autoPlay, autoPlayInterval, next, layout, testimonials.length, itemsPerView]);
 
-  const next = useCallback(() => {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-  }, [maxIndex]);
-
-  const prev = useCallback(() => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  }, [maxIndex]);
-
-  const goTo = useCallback((index) => {
-    setCurrentIndex(Math.max(0, Math.min(index, maxIndex)));
-  }, [maxIndex]);
-
-  useEffect(() => {
-    if (!autoPlay || testimonials.length <= itemsPerView) return;
-    const interval = setInterval(next, autoPlayInterval);
-    return () => clearInterval(interval);
-  }, [autoPlay, autoPlayInterval, next, testimonials.length, itemsPerView]);
-
-  const handleTouchStart = (e) => {
-    setTouchStart(e.touches[0].clientX);
-  };
-
-  const handleTouchEnd = (e) => {
+  const onTouchStart = (e) => setTouchStart(e.touches[0].clientX);
+  const onTouchEnd = (e) => {
     if (touchStart === null) return;
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = touchStart - touchEnd;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) next();
-      else prev();
-    }
+    const diff = touchStart - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) (diff > 0 ? next() : prev());
     setTouchStart(null);
   };
 
-  const visibleDots = useMemo(() => Array.from({ length: maxIndex + 1 }, (_, i) => i), [maxIndex]);
-
-  if (!testimonials.length) return null;
+  const showNav = layout === "carousel" && testimonials.length > itemsPerView;
+  const ctaExternal = isExternalHref(cta?.href || "");
 
   return (
-    <Section
-      id="testimonios"
-      className={className}
-      aria-labelledby="testimonios-heading"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-    >
-      <SectionHeader title={title} subtitle={subtitle} titleId="testimonios-heading" />
-
-      <div className="relative overflow-hidden">
-        <div
-          className="flex transition-transform duration-500 ease-out"
-          style={{ transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)` }}
-        >
-          {testimonials.map((testimonial) => (
-            <div
-              key={testimonial.id || testimonial.name}
-              className="flex-shrink-0 px-3"
-              style={{ width: `${100 / itemsPerView}%` }}
-            >
-              <article className="bg-white rounded-2xl border border-gray-100 p-6 h-full flex flex-col shadow-sm">
-                <div className="flex items-center gap-4 mb-4">
-                  <img
-                    src={testimonial.avatar}
-                    alt={`Foto de ${testimonial.name}`}
-                    className="w-12 h-12 rounded-full object-cover bg-primary/10"
-                    loading="lazy"
-                  />
-                  <div>
-                    <h4 className="font-heading font-semibold text-text">{testimonial.name}</h4>
-                    <p className="text-sm text-text-muted">{testimonial.role}</p>
+    <Section id={sectionId} className={`bg-surface ${className}`} aria-labelledby={`${sectionId}-heading`}>
+      <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
+      <Container>
+        {layout === "cards" ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((t, i) => <TestimonialCard key={t.id || i} t={t} />)}
+          </div>
+        ) : (
+          <div className="relative" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div className="overflow-hidden">
+              <div
+                className="flex transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)` }}
+              >
+                {testimonials.map((t, i) => (
+                  <div key={t.id || i} className="flex-shrink-0 px-2 sm:px-3" style={{ width: `${100 / itemsPerView}%` }}>
+                    <TestimonialCard t={t} />
                   </div>
-                </div>
-
-                <div className="flex items-center gap-1 mb-4" aria-label={`Valoración: ${testimonial.rating} de 5 estrellas`}>
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={i < testimonial.rating ? 'w-5 h-5 text-accent fill-current' : 'w-5 h-5 text-gray-200'}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-
-                <blockquote className="relative flex-1">
-                  <Quote className="absolute -top-1 -left-1 w-7 h-7 text-primary/15" aria-hidden="true" />
-                  <p className="relative text-text-muted leading-relaxed pl-4">"{testimonial.text}"</p>
-                </blockquote>
-
-                <div className="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between gap-3">
-                  <div className="text-sm text-text-muted">
-                    <span className="font-medium text-text block sm:inline">{testimonial.project}</span>
-                    {testimonial.location && <span className="hidden sm:inline"> · </span>}
-                    {testimonial.location && <span className="block sm:inline">{testimonial.location}</span>}
-                  </div>
-                  <span className="text-xs text-primary font-medium whitespace-nowrap">Reseña verificada</span>
-                </div>
-              </article>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
 
-        {testimonials.length > itemsPerView && (
-          <>
-            <button
-              className="absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-text hover:text-primary transition-colors hidden sm:flex"
-              onClick={prev}
-              aria-label="Testimonios anteriores"
-              type="button"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-text hover:text-primary transition-colors hidden sm:flex"
-              onClick={next}
-              aria-label="Siguientes testimonios"
-              type="button"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </>
+            {showNav && (
+              <>
+                <button className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 sm:-translate-x-4 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-text hover:text-primary transition-colors z-10" onClick={prev} aria-label="Testimonios anteriores" type="button">
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 sm:translate-x-4 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-text hover:text-primary transition-colors z-10" onClick={next} aria-label="Siguientes testimonios" type="button">
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </>
+            )}
+
+            {showNav && (
+              <div className="flex justify-center gap-2 mt-8" role="tablist" aria-label="Navegación de testimonios">
+                {Array.from({ length: maxIndex + 1 }, (_, i) => (
+                  <button key={i} type="button" role="tab" aria-selected={i === currentIndex} aria-label={`Ir al grupo ${i + 1}`} onClick={() => goTo(i)} className={i === currentIndex ? "w-8 h-2.5 rounded-full bg-primary transition-all" : "w-2.5 h-2.5 rounded-full bg-gray-300 hover:bg-gray-400 transition-all"} />
+                ))}
+              </div>
+            )}
+          </div>
         )}
-      </div>
 
-      {testimonials.length > itemsPerView && (
-        <div className="flex justify-center gap-2 mt-8" aria-label="Navegación de testimonios">
-          {visibleDots.map((i) => (
-            <button
-              key={i}
-              aria-label={`Ir al grupo de testimonios ${i + 1}`}
-              aria-current={i === currentIndex ? 'true' : undefined}
-              onClick={() => goTo(i)}
-              type="button"
-              className={i === currentIndex ? 'w-8 h-2.5 rounded-full bg-primary transition-all' : 'w-2.5 h-2.5 rounded-full bg-gray-300 hover:bg-gray-400 transition-all'}
-            />
-          ))}
-        </div>
-      )}
-
-      <div className="mt-12 text-center">
-        <p className="text-text-muted mb-4">¿Quieres vivir tu propia experiencia en Centro de Estética XXI?</p>
-        <Button variant="primary" size="lg" href="#contacto">
-          Reservar mi cita
-        </Button>
-      </div>
+        {cta?.text && cta?.href && (
+          <div className="mt-12 text-center">
+            {cta.label && <p className="text-text-muted mb-4">{cta.label}</p>}
+            <Button asChild variant="primary" size="lg">
+              <a href={cta.href} {...(ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{cta.text}</a>
+            </Button>
+          </div>
+        )}
+      </Container>
     </Section>
   );
 }

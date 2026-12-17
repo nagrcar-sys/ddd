@@ -1,4 +1,4 @@
-﻿# CLIENT_BRIEF.md - Centro de Estética XXI (centro-estetica-xxi)
+# CLIENT_BRIEF.md - Centro de Estética XXI (centro-estetica-xxi)
 
 > **Estado**: ✅ RELLENO Y VALIDADO PARA GENERAR CONFIGURACIÓN
 >
@@ -34,9 +34,11 @@
 
 ## 🎨 IDENTIDAD VISUAL
 
-- **Preset visual**: estetica
-- **Color principal (HEX, opcional)**: usar preset sector
-- **Color acento (HEX, opcional)**: del preset
+- **Preset visual**: estetica (variantes: hero `editorial`, servicios `featured`, galería `masonry`, testimonios `carousel`)
+- **Color principal (HEX)**: `#7c5c6f` (malva cálido boutique)
+- **Color acento (HEX)**: `#d4a373` (dorado suave)
+- **Tipografías**: Playfair Display (titulares) + DM Sans (cuerpo), Google Fonts
+- **Temas-color SEO**: `#7c5c6f`
 - **¿Modo oscuro?**: no
 
 ---
@@ -91,20 +93,22 @@
 
 | ID | URL Imagen | Alt | Categoría | Título |
 |----|------------|-----|-----------|--------|
-| 1 | https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&h=800&fit=crop&q=80 | Tratamiento facial profesional en cabina de estética | Faciales | Tratamientos faciales |
-| 2 | https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1200&h=800&fit=crop&q=80 | Cuidado de la piel con productos profesionales | Faciales | Cuidado de la piel |
-| 3 | https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&h=800&fit=crop&q=80 | Diseño y cuidado profesional de cejas | Cejas | Diseño de cejas |
-| 4 | https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1200&h=800&fit=crop&q=80 | Manicura profesional en centro de estética | Manicura | Manicura y spa de manos |
-| 5 | https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&h=800&fit=crop&q=80 | Ambiente acogedor de centro de estética | Centro | Ambiente acogedor |
-| 6 | https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1200&h=800&fit=crop&q=80 | Sesión de belleza y bienestar personalizada | Bienestar | Belleza y bienestar |
+| 1 | /images/gallery-facial.jpg | Tratamiento facial profesional en cabina de estética | Faciales | Tratamientos faciales |
+| 2 | /images/gallery-skincare.jpg | Cuidado de la piel con productos profesionales | Faciales | Cuidado de la piel |
+| 3 | /images/gallery-cejas.jpg | Diseño y cuidado profesional de cejas | Cejas | Diseño de cejas |
+| 4 | /images/gallery-manicura.jpg | Manicura profesional en centro de estética | Manicura | Manicura y spa de manos |
+| 5 | /images/gallery-espacio.jpg | Ambiente acogedor de centro de estética | Centro | Ambiente acogedor |
+| 6 | /images/gallery-bienestar.jpg | Sesión de belleza y bienestar personalizada | Bienestar | Belleza y bienestar |
+
+> Imágenes servidas localmente desde `public/images/` para evitar URLs muertas. La portada usa `/images/hero-estetica.jpg` y el og:image `/og-image.jpg`.
 
 ---
 
 ## 💬 TESTIMONIOS (4-6)
 
-1. **Nombre**: Sofi Díaz | **Cargo/Empresa**: Clienta verificada en Google | **Foto URL**: https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face&q=80 | **Rating**: 5 | **Texto**: Fui a hacerme un tratamiento de parafina para hidratar las manos y manicura. ¡Marisa muy buena profesional, como siempre! | **Proyecto**: Manicura y spa de manos | **Ubicación**: Cáceres | **Ficticio**: no
-2. **Nombre**: Inés Madera | **Cargo/Empresa**: Clienta verificada en Google | **Foto URL**: https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face&q=80 | **Rating**: 5 | **Texto**: 100% recomendable por su gran variedad de tratamientos y la buenísima atención recibida. Marisa es una gran profesional, muy acertada en sus recomendaciones y pendiente de las necesidades específicas de la piel. Siempre he obtenido los resultados esperados, ¡e incluso mejor! | **Proyecto**: Tratamientos faciales personalizados | **Ubicación**: Cáceres | **Ficticio**: no
-3. **Nombre**: Nuria | **Cargo/Empresa**: Clienta verificada en Google | **Foto URL**: https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop&crop=face&q=80 | **Rating**: 5 | **Texto**: El ambiente súper agradable. La jefa Marisa es una maravilla de persona y su trabajo lo hace súper bien. | **Proyecto**: Tratamientos estéticos integrales | **Ubicación**: Cáceres | **Ficticio**: no
+1. **Nombre**: Sofi Díaz | **Cargo/Empresa**: Clienta verificada en Google | **Foto URL**: /images/avatar-soft.jpg | **Rating**: 5 | **Texto**: Fui a hacerme un tratamiento de parafina para hidratar las manos y manicura. ¡Marisa muy buena profesional, como siempre! | **Proyecto**: Manicura y spa de manos | **Ubicación**: Cáceres | **Ficticio**: no
+2. **Nombre**: Inés Madera | **Cargo/Empresa**: Clienta verificada en Google | **Foto URL**: /images/avatar-ines.jpg | **Rating**: 5 | **Texto**: 100% recomendable por su gran variedad de tratamientos y la buenísima atención recibida. Marisa es una gran profesional, muy acertada en sus recomendaciones y pendiente de las necesidades específicas de la piel. Siempre he obtenido los resultados esperados, ¡e incluso mejor! | **Proyecto**: Tratamientos faciales personalizados | **Ubicación**: Cáceres | **Ficticio**: no
+3. **Nombre**: Nuria | **Cargo/Empresa**: Clienta verificada en Google | **Foto URL**: /images/avatar-nuria.jpg | **Rating**: 5 | **Texto**: El ambiente súper agradable. La jefa Marisa es una maravilla de persona y su trabajo lo hace súper bien. | **Proyecto**: Tratamientos estéticos integrales | **Ubicación**: Cáceres | **Ficticio**: no
 
 ---
 

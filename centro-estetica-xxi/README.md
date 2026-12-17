@@ -1,276 +1,68 @@
-# Web Base - Sistema Reutilizable para Webs de Negocios Locales
+# Centro de Estética XXI — Web corporativa
 
-Sistema completo con **React 18**, **Vite 5**, **Tailwind CSS v4** y **React Router 6** para crear webs profesionales con identidades visuales únicas por cliente.
+Web de presentación y reservas para **Centro de Estética XXI** (Cáceres), construida sobre `web-base` con el preset visual `estetica` y sus variantes de layout editoriales. Proyecto preparado como pieza de portfolio: contenido real, imágenes locales y SEO completo.
 
-## 🚀 Inicio Rápido
+## Datos del negocio
+
+- **Nombre**: Centro de Estética XXI
+- **Especialista**: Marisa
+- **Dirección**: C. León Leal, 10, Centro-Casco Antiguo, 10002 Cáceres
+- **Teléfono / WhatsApp**: +34 667 68 16 23
+- **Valoración**: 4,9★ en Google (156 reseñas)
+- **Servicios**: micropigmentación y diseño de cejas, tratamientos faciales personalizados, manicura y spa de manos con parafina, tratamientos estéticos integrales
+- **CTAs**: `Reservar por WhatsApp` (https://wa.me/34667681623) · `Llamar ahora` (`tel:+34667681623`)
+
+## Stack
+
+React 18 · Vite 5 · Tailwind CSS v4 · React Router 6 · Lucide React.
+
+## Arranque
 
 ```bash
-# 1. Crear nuevo proyecto desde plantilla
-cp -r C:\Users\nagrc\WebProjects\web-base C:\Users\nagrc\WebProjects\mi-nuevo-cliente
-cd C:\Users\nagrc\WebProjects\mi-nuevo-cliente
-
-# 2. Rellenar briefing del cliente
-# Editar CLIENT_BRIEF.md con todos los datos
-
-# 3. Generar web (usar PROMPT_MAESTRO.md con Codex)
-# El agente crea businessConfig.js y configura el tema
-
-# 4. Instalar y ejecutar
 npm install
-npm run dev
-# → Abre http://localhost:5173
-
-# 5. Build producción
-npm run build
-# → Genera carpeta dist/ optimizada
+npm run dev       # http://localhost:5173
+npm run build     # genera dist/
+npm run preview   # vista previa de dist/
 ```
 
----
+## Diseño (preset `estetica`, personalizado)
 
-## 📁 Nueva Arquitectura Modular
+- **Tipografía**: `Playfair Display` para titulares + `DM Sans` para cuerpo (Google Fonts).
+- **Paleta**: malva cálido `#7c5c6f` (primario), dorado `#d4a373` (acento), fondos `#fbf7f5` / `#fffdfb`.
+- **Ritmo**: radios discretos (`0.375rem` → `0.75rem`) y sombras suaves para un acabado boutique, limpio y editorial.
+- **Layouts activos** (definidos en `src/config/themePresets.js` y sobreescribibles desde `businessConfig`):
+  - Hero `editorial`: foto de cabina a sangre, tipografía grande, badge, CTAs, indicators de confianza y barra de métricas.
+  - Servicios `featured`: tarjeta principal destacada + grid claro con prestaciones.
+  - Galería `masonry`: composición asimétrica, filtros por categoría y lightbox.
+  - Testimonios `carousel`: fichas con estrellas, avatar, origen de la reseña y CTA.
+
+## Estructura
 
 ```
-web-base/
-├── AGENTS.md                 # Instrucciones permanentes para Codex (NO TOCAR)
-├── CLIENT_BRIEF.md           # ← LLENAR ESTE ARCHIVO POR CLIENTE
-├── PROMPT_MAESTRO.md         # Prompt reutilizable para el agente
-├── README.md                 # Esta documentación
-├── WORKFLOW.md               # Flujo de trabajo detallado
-├── index.html                # HTML base + meta tags SEO
-├── package.json
-├── vite.config.js
-├── .npmrc
-└── src/
-    ├── config/               # Sistema de temas visuales
-    │   ├── index.js          # Tema activo + CSS variables
-    │   ├── theme.js          # Tema base + generador CSS vars
-    │   └── themePresets.js   # 10 presets por sector
-    ├── data/
-    │   └── businessConfig.js # ← TODO EL CONTENIDO DEL CLIENTE AQUÍ
-    ├── sections/             # Secciones de negocio (reciben config)
-    │   ├── Hero.jsx
-    │   ├── ServicesBenefits.jsx
-    │   ├── Gallery.jsx
-    │   ├── Testimonials.jsx
-    │   ├── Contact.jsx
-    │   └── index.js
-    ├── components/
-    │   ├── ui/               # Componentes base reutilizables
-    │   │   ├── Button.jsx
-    │   │   ├── Card.jsx
-    │   │   ├── Container.jsx
-    │   │   └── Input.jsx
-    │   └── layout/           # Estructura de página
-    │       ├── Header.jsx
-    │       └── Footer.jsx
-    ├── App.jsx               # Ensambla secciones desde config
-    ├── main.jsx              # Entry point
-    └── index.css             # Tailwind v4 + utilities globales
+src/
+├── config/
+│   ├── index.js          # ACTIVE_PRESET = 'estetica' + CSS variables
+│   ├── theme.js          # tokens base y generador de CSS vars
+│   └── themePresets.js   # presets por sector + layout por sección
+├── data/businessConfig.js# ← ÚNICO archivo de contenido del cliente
+├── sections/             # Hero, ServicesBenefits, Gallery, Testimonials, Contact
+├── components/           # ui (Button, Card, Container, Input) + layout (Header, Footer)
+├── lib/utils.js          # helpers y mapa de iconos (con fallback seguro)
+├── App.jsx               # ensambla secciones, aplica variantes y metadatos SEO
+└── index.css             # Tailwind v4 + utilidades
 ```
 
----
+## Contenido e imágenes
 
-## ⚙️ Configuración del Negocio
+Todo el texto, teléfonos, enlaces y rutas de imagen viven en `src/data/businessConfig.js`.
+Las imágenes se sirven desde `public/images/` (faciales, cejas, manicura, espacio y avatares) y `public/og-image.jpg`, para que no haya URLs muertas ni dependencias externas. Los archivos de texto están en **UTF-8 sin BOM**.
 
-**ÚNICO archivo a editar por cliente**: `src/data/businessConfig.js`
+## SEO
 
-```javascript
-export const businessConfig = {
-  identity: {
-    name: "Mi Negocio",
-    tagline: "Mi eslogan",
-    sector: "reformas",        // Clave: define el preset visual
-    logo: null,
-  },
-  contact: { ... },
-  navigation: [ ... ],
-  socialLinks: { ... },
-  legalLinks: [ ... ],
-  hero: { ... },
-  services: { ... },
-  benefits: { ... },
-  gallery: { ... },
-  testimonials: { ... },
-  contactForm: { ... },
-  seo: { ... },
-};
-```
+`index.html` incluye `<title>`, `description`, `og:*`, `twitter:*`, `theme-color` y favicon. `src/App.jsx` sincroniza esos valores en tiempo de ejecución desde `businessConfig.seo`, de modo que no queden restos de plantilla.
 
----
+> El formulario envía a `/api/contact`. Sin endpoint configurado muestra un error explícito (no simula un envío realizado).
 
-## 🎨 Sistema Visual Flexible (10 Presets Listos)
+## Despliegue
 
-| Preset | Sector | Primary | Accent | Heading Font | Uso |
-|--------|--------|---------|--------|--------------|-----|
-| `reformas` | Reformas/Construcción | `#1e3a5f` | `#c49a6c` | Playfair Display | Profesional, confianza |
-| `clinica` | Clínicas/Médico | `#0d9488` | `#f59e0b` | Inter | Limpio, clínico |
-| `estetica` | Estética/Belleza | `#7c3aed` | `#ec4899` | Playfair Display | Elegante, premium |
-| `restaurante` | Restauración | `#9a3412` | `#eab308` | Cormorant Garamond | Cálido, apetecible |
-| `academia` | Educación/Formación | `#2563eb` | `#22c55e` | Inter | Dinámico, moderno |
-| `gimnasio` | Fitness/Deportes | `#18181b` | `#ef4444` | Bebas Neue | Enérgico, bold |
-| `inmobiliaria` | Inmobiliaria | `#1e293b` | `#f59e0b` | Playfair Display | Premium, confianza |
-| `despacho` | Abogados/Consultoría | `#111827` | `#92400e` | Merriweather | Serio, autoridad |
-| `peluqueria` | Peluquería/Barbería | `#374151` | `#e11d48` | Playfair Display | Creativo, estilo |
-| `taller` | Automotor/Industrial | `#1f2937` | `#ea580c` | Inter | Técnico, fiable |
-
-**Cambiar preset**: Edita `src/config/index.js` → `const ACTIVE_PRESET = "clinica"`
-
----
-
-## 🧩 Componentes Reutilizables
-
-### UI Básicos (`src/components/ui/`)
-```jsx
-import Button from "@/components/ui/Button";
-import Card, { CardHeader, CardBody, CardFooter } from "@/components/ui/Card";
-import { Container, Section, SectionHeader } from "@/components/ui/Container";
-import { Input, Textarea, Select } from "@/components/ui/Input";
-```
-
-### Layout (`src/components/layout/`)
-```jsx
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-```
-
-### Secciones (`src/sections/`)
-```jsx
-import { HeroSection } from "@/sections/Hero";
-import { ServicesSection, BenefitsSection } from "@/sections/ServicesBenefits";
-import { GallerySection } from "@/sections/Gallery";
-import { TestimonialsSection } from "@/sections/Testimonials";
-import { ContactSection } from "@/sections/Contact";
-```
-
-Todos reciben `config` como prop desde `businessConfig`.
-
----
-
-## 🔧 Personalización Avanzada
-
-### Colores Personalizados (sin cambiar preset)
-```javascript
-// src/config/index.js
-export const theme = {
-  ...createTheme("reformas"),
-  colors: {
-    ...createTheme("reformas").colors,
-    primary: "#TU_HEX",
-    accent: "#TU_ACENTO_HEX",
-  },
-};
-```
-
-### Tipografías Personalizadas
-```javascript
-// src/config/index.js
-fonts: {
-  sans: "'Tu Fuente', system-ui, sans-serif",
-  heading: "'Tu Heading', Georgia, serif",
-},
-```
-+ Actualiza `<link rel="preload">` en `index.html`
-
-### Añadir Sección Nueva
-1. Crea `src/sections/MiSeccion.jsx`
-2. Exporta en `src/sections/index.js`
-3. Importa en `src/App.jsx`
-4. Añade config en `src/data/businessConfig.js`
-
----
-
-## 📱 Responsive Breakpoints
-
-| Prefijo | Ancho | Dispositivo |
-|---------|-------|-------------|
-| (default) | < 640px | Móvil |
-| `sm:` | ≥ 640px | Móvil grande |
-| `md:` | ≥ 768px | Tablet |
-| `lg:` | ≥ 1024px | Desktop |
-| `xl:` | ≥ 1280px | Desktop grande |
-| `2xl:` | ≥ 1536px | Ultra-wide |
-
----
-
-## ♿ Accesibilidad (WCAG AA)
-
-- ✅ HTML semántico completo
-- ✅ ARIA labels en elementos interactivos
-- ✅ Navegación por teclado (Tab, Escape, Enter, Espacio)
-- ✅ Focus visible en TODOS los elementos
-- ✅ Contraste ≥ 4.5:1 (texto), ≥ 3:1 (UI)
-- ✅ Alt text en imágenes
-- ✅ Labels asociados en formularios
-- ✅ Skip link en Header
-- ✅ Focus trap en menú móvil
-
----
-
-## 🚀 Despliegue
-
-### Build Producción
-```bash
-npm run build
-# Genera dist/ con assets hasheados
-```
-
-### Preview Local
-```bash
-npm run preview
-# http://localhost:4173
-```
-
-### Plataformas
-| Plataforma | Comando |
-|------------|---------|
-| **Netlify** | Arrastra `dist/` a netlify.com/drop |
-| **Vercel** | `npx vercel deploy dist --prod` |
-| **Cloudflare Pages** | Conecta repo, build: `npm run build`, out: `dist` |
-| **GitHub Pages** | Push `dist/` a branch `gh-pages` |
-| **Servidor propio** | Copia `dist/*` a `/var/www/html/` |
-| **Firebase** | `firebase deploy --only hosting` |
-| **Surge.sh** | `npx surge dist/` |
-
----
-
-## 🔄 Flujo de Trabajo Completo
-
-Ver `WORKFLOW.md` para el procedimiento detallado paso a paso.
-
-### Resumen:
-1. **Copiar plantilla** → Nueva carpeta cliente
-2. **Rellenar CLIENT_BRIEF.md** → Todos los datos
-3. **Ejecutar agente con PROMPT_MAESTRO** → Genera config
-4. **npm install && npm run dev** → Revisar en local
-5. **Iterar cambios** → Editar businessConfig.js / config/index.js
-6. **npm run build** → Genera dist/
-7. **Deploy** → Subir dist/ a plataforma elegida
-
----
-
-## 🐛 Troubleshooting
-
-| Problema | Solución |
-|----------|----------|
-| `npm install` falla EACCES | Verificar conectividad TCP 443 a registry.npmjs.org |
-| Puerto 5173 ocupado | `npm run dev -- --port 3000` |
-| Estilos no cargan | Verificar `@import "tailwindcss";` en src/index.css |
-| HMR no recarga | Reiniciar `npm run dev` |
-| Build falla | `npm run build 2>&1 | Tee-Object build.log` y revisar |
-| Icono no existe | Verificar en lucide-react docs, NO inventar nombres |
-| Clase Tailwind no existe | Usar `@utility` en CSS o clases estándar |
-
----
-
-## 📄 Licencia
-
-MIT - Úsalo libremente para proyectos comerciales.
-
----
-
-## 📝 Créditos
-
-- **React 18** + **Vite 5** + **Tailwind CSS v4** + **React Router 6**
-- **Lucide React** para iconos (tree-shakeable)
-- **Google Fonts**: Inter, Playfair Display, Cormorant Garamond, Merriweather, DM Sans, Bebas Neue, Oswald, Source Sans Pro
-- **Unsplash** para imágenes demo (reemplazar en producción)
+La carpeta `dist/` es el artefacto de producción. El proyecto incluye `netlify.toml` y `public/_redirects` / `public/_headers` para despliegue estático con Netlify.
