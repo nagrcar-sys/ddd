@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Refuerzo de asignaturas y preparación de exámenes">
+  <rect width="800" height="600" fill="#f4f9fd"/>
+  <circle cx="690" cy="530" r="165" fill="#dbeafe"/>
+  <rect x="105" y="100" width="590" height="400" rx="28" fill="#ffffff" opacity="0.97"/>
+  <rect x="165" y="175" width="470" height="185" rx="18" fill="#f4f9fd" stroke="#dbeafe" stroke-width="3"/>
+  <text x="205" y="235" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1e5a8a">Refuerzo de asignaturas</text>
+  <circle cx="200" cy="295" r="20" fill="#1e5a8a"/>
+  <path d="m191 295 6 6 12-13" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="238" y="302" font-family="Arial, sans-serif" font-size="25" fill="#526b80">Día a día y exámenes</text>
+  <circle cx="200" cy="335" r="20" fill="#f0b35b"/>
+  <path d="m191 335 6 6 12-13" fill="none" stroke="#123c5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="238" y="342" font-family="Arial, sans-serif" font-size="25" fill="#526b80">Atención adaptada a cada alumno</text>
+  <text x="400" y="435" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#123c5e">Apoyo escolar y refuerzo</text>
+  <text x="400" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#526b80">Avanzar con más seguridad</text>
+</svg>

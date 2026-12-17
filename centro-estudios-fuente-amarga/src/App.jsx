@@ -1,0 +1,115 @@
+import { BrowserRouter as Router } from "react-router-dom";
+import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
+import { HeroSection } from "./sections/Hero";
+import { ServicesSection, BenefitsSection, TeamSection, FAQSection } from "./sections/ServicesBenefits";
+import { GallerySection } from "./sections/Gallery";
+import { TestimonialsSection } from "./sections/Testimonials";
+import { ContactSection } from "./sections/Contact";
+import { businessConfig } from "./data/businessConfig";
+import { cssVariables, layout } from "./config";
+import { useEffect } from "react";
+import { cleanText, isPlaceholder } from "./lib/utils";
+
+function resolveLayout(section, value) {
+  const v = typeof value === "string" ? value : value?.variant || value?.layout;
+  return v || layout?.[section] || undefined;
+}
+
+function App() {
+  useEffect(() => {
+    const style = document.createElement("style");
+    style.textContent = cssVariables;
+    document.documentElement.appendChild(style);
+    return () => document.documentElement.removeChild(style);
+  }, []);
+
+  useEffect(() => {
+    const name = cleanText(businessConfig.identity?.name, "Tu negocio");
+    const tagline = cleanText(businessConfig.identity?.tagline, "Web profesional");
+    const seoTitle = cleanText(businessConfig.seo?.title, `${name} | ${tagline}`);
+    const seoDesc = cleanText(businessConfig.seo?.description, tagline);
+    const themeColor = cleanText(businessConfig.seo?.themeColor, "#1e5a8a");
+
+    document.title = seoTitle;
+
+    const setMeta = (selector, attr, value) => {
+      if (!value) return;
+      let el = document.head.querySelector(selector);
+      if (!el) {
+        el = document.createElement("meta");
+        const [k, v] = selector.replace("meta[", "").replace("]", "").split("=");
+        el.setAttribute(k, v.replace(/"/g, ""));
+        document.head.appendChild(el);
+      }
+      el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]', "content", seoDesc);
+    setMeta('meta[name="theme-color"]', "content", themeColor);
+    setMeta('meta[property="og:title"]', "content", seoTitle);
+    setMeta('meta[property="og:description"]', "content", seoDesc);
+    setMeta('meta[property="og:type"]', "content", "website");
+    setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
+    setMeta('meta[name="twitter:title"]', "content", seoTitle);
+    setMeta('meta[name="twitter:description"]', "content", seoDesc);
+
+    const ogImage = cleanText(businessConfig.seo?.ogImage, "");
+    if (ogImage) {
+      setMeta('meta[property="og:image"]', "content", ogImage);
+      setMeta('meta[name="twitter:image"]', "content", ogImage);
+    }
+
+    const favicon = cleanText(businessConfig.identity?.favicon, "");
+    if (favicon && !isPlaceholder(favicon)) {
+      let link = document.head.querySelector('link[rel="icon"]');
+      if (link) link.setAttribute("href", favicon);
+    }
+  }, []);
+
+  const heroConfig = { ...businessConfig.hero, ...(businessConfig.hero?.layout ? {} : {}) };
+  const heroLayout = resolveLayout("hero", businessConfig.hero?.layout || businessConfig.layout?.hero);
+
+  return (
+    <Router>
+      <div className="min-h-screen bg-background text-text">
+        <Header
+          businessName={cleanText(businessConfig.identity?.name, "Tu negocio")}
+          logo={cleanText(businessConfig.identity?.logo, null)}
+          phone={cleanText(businessConfig.contact?.phone, "")}
+          address={cleanText(businessConfig.contact?.address, "")}
+          navigation={businessConfig.navigation}
+          ctaText={cleanText(businessConfig.headerCTA?.text, "Contactar")}
+          ctaHref={cleanText(businessConfig.headerCTA?.href, "#contacto")}
+        />
+
+        <main id="main-content" role="main">
+          <HeroSection config={heroConfig} layout={heroLayout} contactInfo={businessConfig.contact} />
+
+          <ServicesSection config={{ ...businessConfig.services, variant: resolveLayout("services", businessConfig.services?.variant) }} />
+
+          <BenefitsSection config={{ ...businessConfig.benefits, variant: resolveLayout("benefits", businessConfig.benefits?.variant) }} />
+
+          {businessConfig.team?.members?.length > 0 && <TeamSection config={businessConfig.team} />}
+
+          <GallerySection config={{ ...businessConfig.gallery, sectionId: "galeria", layout: resolveLayout("gallery", businessConfig.gallery?.layout) }} />
+
+          <TestimonialsSection config={{ ...businessConfig.testimonials, layout: resolveLayout("testimonials", businessConfig.testimonials?.layout) }} />
+
+          {businessConfig.faq?.faqs?.length > 0 && <FAQSection config={businessConfig.faq} />}
+
+          <ContactSection config={{
+            ...businessConfig.contactForm,
+            contactInfo: businessConfig.contact,
+            mapEmbedUrl: businessConfig.contact?.mapEmbedUrl,
+            sectionId: "contacto",
+          }} />
+        </main>
+
+        <Footer config={businessConfig} />
+      </div>
+    </Router>
+  );
+}
+
+export default App;

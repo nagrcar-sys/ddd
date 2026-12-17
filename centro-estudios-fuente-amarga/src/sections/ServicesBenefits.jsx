@@ -1,0 +1,204 @@
+import { ArrowRight, Check, Sparkles, Star, UserRound, HelpCircle } from "lucide-react";
+import { Container, Section, SectionHeader } from "../components/ui/Container";
+import Card, { CardBody } from "../components/ui/Card";
+import Button from "../components/ui/Button";
+import { getIcon, isExternalHref } from "../lib/utils";
+
+export function ServicesSection({ config }) {
+  const { title, subtitle, variant = "grid", items = [], sectionId = "servicios" } = config || {};
+  const isList = variant === "list";
+  const isFeatured = variant === "featured";
+
+  return (
+    <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-background">
+      <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
+      <Container>
+        {isList ? (
+          <div className="space-y-5">
+            {items.map((service, index) => {
+              const Icon = getIcon(service.icon, Sparkles);
+              return (
+                <div key={service.id || index} className="flex flex-col md:flex-row gap-6 p-6 sm:p-7 rounded-2xl bg-white border border-gray-100 hover:border-primary/20 hover:shadow-md transition-all duration-300">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+                    <Icon className="w-7 h-7" aria-hidden="true" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-heading font-bold text-text mb-2">{service.title}</h3>
+                    <p className="text-text-muted mb-4 leading-relaxed">{service.description}</p>
+                    {service.features?.length > 0 && (
+                      <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                        {service.features.map((feature) => (
+                          <li key={feature} className="flex items-center gap-2 text-sm text-text-muted">
+                            <Check className="w-4 h-4 text-accent flex-shrink-0" aria-hidden="true" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : isFeatured ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {items.map((service, index) => {
+              const Icon = getIcon(service.icon, Sparkles);
+              const featured = index === 0;
+              return (
+                <Card key={service.id || index} className={`group ${featured ? 'md:col-span-2' : ''}`} hover>
+                  <CardBody className={`p-6 sm:p-8 ${featured ? 'md:flex md:items-start md:gap-8' : ''}`}>
+                    <div className={`${featured ? 'md:max-w-xl' : ''}`}>
+                      <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                        <Icon className="w-7 h-7" aria-hidden="true" />
+                      </div>
+                      <h3 className={`font-heading font-bold text-text mb-3 ${featured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>{service.title}</h3>
+                      <p className="text-text-muted mb-5 leading-relaxed">{service.description}</p>
+                    </div>
+                    {service.features?.length > 0 && (
+                      <ul className={`grid gap-2.5 ${featured ? 'sm:grid-cols-2 md:flex-1 md:mt-2' : 'grid-cols-1'}`}>
+                        {service.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2 text-sm text-text-muted">
+                            <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </CardBody>
+                </Card>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {items.map((service, index) => {
+              const Icon = getIcon(service.icon, Sparkles);
+              return (
+                <Card key={service.id || index} className="group h-full">
+                  <CardBody className="p-6 h-full flex flex-col">
+                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                      <Icon className="w-7 h-7" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-xl font-heading font-bold text-text mb-3">{service.title}</h3>
+                    <p className="text-text-muted mb-5 leading-relaxed">{service.description}</p>
+                    {service.features?.length > 0 && (
+                      <ul className="space-y-2 mt-auto">
+                        {service.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2 text-sm text-text-muted">
+                            <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </CardBody>
+                </Card>
+              );
+            })}
+          </div>
+        )}
+      </Container>
+    </Section>
+  );
+}
+
+export function BenefitsSection({ config }) {
+  const { title, subtitle, items = [], differentiators = [], sectionId = "beneficios", differentiatorsTitle = "Lo que nos hace diferentes", differentiatorsSubtitle } = config || {};
+  return (
+    <>
+      <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-surface">
+        <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
+        <Container>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {items.map((benefit, index) => {
+              const Icon = getIcon(benefit.icon, Star);
+              return (
+                <div key={`${benefit.title}-${index}`} className="group p-6 rounded-2xl bg-white border border-gray-100 hover:border-primary/20 hover:shadow-lg transition-all duration-300">
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                    <Icon className="w-7 h-7" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-xl font-heading font-bold text-text mb-3">{benefit.title}</h3>
+                  <p className="text-text-muted leading-relaxed">{benefit.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </Section>
+
+      {differentiators.length > 0 && (
+        <Section variant="sm" className="bg-white" aria-labelledby="diferenciadores-heading">
+          <Container>
+            <SectionHeader title={differentiatorsTitle} subtitle={differentiatorsSubtitle} titleId="diferenciadores-heading" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {differentiators.map((diff, index) => {
+                const Icon = getIcon(diff.icon, Star);
+                return (
+                  <div key={`${diff.title}-${index}`} className="text-center p-6 rounded-2xl bg-surface border border-gray-100">
+                    <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-accent/15 flex items-center justify-center text-accent-dark">
+                      <Icon className="w-7 h-7" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-heading font-semibold text-text mb-2">{diff.title}</h3>
+                    <p className="text-text-muted text-sm leading-relaxed">{diff.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </Container>
+        </Section>
+      )}
+    </>
+  );
+}
+
+export function TeamSection({ config }) {
+  const { title, subtitle, members = [], sectionId = "equipo" } = config || {};
+  if (!members.length) return null;
+  return (
+    <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-surface">
+      <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
+      <Container>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {members.map((member, index) => (
+            <article key={`${member.name}-${index}`} className="text-center p-6 rounded-2xl bg-white border border-gray-100">
+              <div className="w-28 h-28 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
+                {member.image ? (
+                  <img src={member.image} alt="" className="w-full h-full object-cover" loading="lazy" />
+                ) : (
+                  <UserRound className="w-14 h-14 text-primary" aria-hidden="true" />
+                )}
+              </div>
+              <h3 className="text-lg font-heading font-bold text-text mb-1">{member.name}</h3>
+              <p className="text-primary font-medium text-sm mb-2">{member.role}</p>
+              <p className="text-text-muted text-sm">{member.specialty}</p>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+export function FAQSection({ config }) {
+  const { title, subtitle, faqs = [], sectionId = "faq" } = config || {};
+  if (!faqs.length) return null;
+  return (
+    <Section id={sectionId} aria-labelledby={`${sectionId}-heading`}>
+      <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
+      <Container>
+        <div className="max-w-3xl mx-auto space-y-4">
+          {faqs.map((faq, index) => (
+            <details key={`${faq.question}-${index}`} className="group bg-white border border-gray-100 rounded-xl overflow-hidden">
+              <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none">
+                <h3 className="text-lg font-heading font-semibold text-text">{faq.question}</h3>
+                <HelpCircle className="w-5 h-5 text-text-muted group-open:text-primary transition-colors flex-shrink-0" aria-hidden="true" />
+              </summary>
+              <div className="px-6 pb-6 text-text-muted leading-relaxed"><p>{faq.answer}</p></div>
+            </details>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}

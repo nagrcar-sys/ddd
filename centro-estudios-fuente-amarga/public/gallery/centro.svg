@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Centro de estudios en Chiclana de la Frontera">
+  <rect width="800" height="600" fill="#f4f9fd"/>
+  <circle cx="690" cy="530" r="170" fill="#dbeafe"/>
+  <rect x="105" y="100" width="590" height="400" rx="28" fill="#ffffff" opacity="0.97"/>
+  <path d="M170 355h460v85H170z" fill="#dbeafe"/>
+  <rect x="230" y="230" width="340" height="125" rx="12" fill="#f4f9fd" stroke="#1e5a8a" stroke-width="5"/>
+  <path d="M170 230h460L400 145 170 230Z" fill="#1e5a8a"/>
+  <rect x="370" y="265" width="60" height="90" rx="6" fill="#f0b35b"/>
+  <path d="M400 265v90M370 310h60" stroke="#123c5e" stroke-width="4"/>
+  <text x="400" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#123c5e">Centro en Chiclana de la Frontera</text>
+  <text x="400" y="518" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#526b80">Ambiente de estudio agradable y ordenado</text>
+</svg>
