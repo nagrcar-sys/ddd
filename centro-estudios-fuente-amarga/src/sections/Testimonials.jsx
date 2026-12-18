@@ -29,27 +29,27 @@ function Avatar({ item }) {
 
 function TestimonialCard({ t }) {
   return (
-    <article className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-7 h-full flex flex-col justify-between shadow-sm opacity-100">
-      <div className="flex items-start justify-between gap-4 mb-4">
+    <article className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-7 h-auto min-h-[220px] min-w-0 flex flex-col justify-between shadow-sm opacity-100">
+      <div className="flex items-start justify-between gap-4 mb-4 min-w-0">
         <div className="flex items-center gap-3 min-w-0">
           <Avatar item={t} />
           <div className="min-w-0">
-            <h4 className="font-heading font-semibold text-text leading-tight">{t.name}</h4>
+            <h4 className="font-heading font-semibold text-text leading-tight whitespace-normal break-words [overflow-wrap:anywhere]">{t.name}</h4>
             {(t.role || t.location || t.date) && (
-              <p className="text-sm text-text-muted">{[t.role, t.location, t.date].filter(Boolean).join(" · ")}</p>
+              <p className="text-sm text-text-muted whitespace-normal break-words [overflow-wrap:anywhere]">{[t.role, t.location, t.date].filter(Boolean).join(" · ")}</p>
             )}
           </div>
         </div>
         <Quote className="w-8 h-8 text-primary/15 flex-shrink-0" aria-hidden="true" />
       </div>
       <Stars rating={t.rating ?? 5} />
-      <blockquote className="mt-4 flex-1">
-        <p className="text-text-muted leading-relaxed">"{t.text}"</p>
+      <blockquote className="mt-4 flex-1 min-w-0">
+        <p className="text-text-muted leading-relaxed whitespace-normal break-words [overflow-wrap:anywhere]">"{t.text}"</p>
       </blockquote>
       {(t.project || t.sourceLabel) && (
-        <div className="pt-4 mt-5 border-t border-gray-100 flex items-center justify-between gap-3 text-sm">
-          <span className="text-text-muted">{t.project || ""}</span>
-          <span className="text-primary font-medium">{t.sourceLabel || "Reseña en Google"}</span>
+        <div className="pt-4 mt-5 border-t border-gray-100 flex items-center justify-between gap-3 text-sm min-w-0">
+          <span className="text-text-muted whitespace-normal break-words [overflow-wrap:anywhere]">{t.project || ""}</span>
+          <span className="text-primary font-medium whitespace-normal break-words [overflow-wrap:anywhere]">{t.sourceLabel || "Reseña en Google"}</span>
         </div>
       )}
     </article>
@@ -103,7 +103,7 @@ export function TestimonialsSection({ config }) {
   const googleExternal = isExternalHref(googleReviewsUrl || "");
 
   return (
-    <Section id={sectionId} className={`bg-surface ${className}`} aria-labelledby={`${sectionId}-heading`}>
+    <Section id={sectionId} className={`bg-surface overflow-x-clip ${className}`} aria-labelledby={`${sectionId}-heading`}>
       <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
       <Container>
         {summary && (
@@ -151,7 +151,7 @@ export function TestimonialsSection({ config }) {
               id="reviews-carousel"
               ref={scrollRef}
               onScroll={updateScrollState}
-              className="reviews-scroll flex items-stretch snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4"
+              className="reviews-scroll flex items-start snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4"
               role="region"
               aria-label="Reseñas de Google Maps de Academia Fuenteamarga"
               tabIndex={0}
@@ -160,7 +160,7 @@ export function TestimonialsSection({ config }) {
                 <div
                   key={t.id || i}
                   data-review-card
-                  className="min-w-[85%] flex-shrink-0 snap-start opacity-100 sm:min-w-[46%] lg:min-w-[calc(33.333%_-_0.75rem)]"
+                  className="w-full max-w-full shrink-0 snap-center opacity-100 sm:w-[48%] sm:max-w-[48%] lg:w-[calc(33.333%_-_0.75rem)] lg:max-w-[calc(33.333%_-_0.75rem)]"
                 >
                   <TestimonialCard t={t} />
                 </div>
