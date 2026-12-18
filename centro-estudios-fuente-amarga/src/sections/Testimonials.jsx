@@ -1,5 +1,5 @@
-import { useState, useCallback, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Star, Quote, UserRound } from "lucide-react";
+﻿import { useState, useCallback, useEffect } from "react";
+import { ChevronLeft, ChevronRight, Star, Quote, UserRound, ExternalLink } from "lucide-react";
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import Button from "../components/ui/Button";
 import { isExternalHref } from "../lib/utils";
@@ -31,11 +31,13 @@ function TestimonialCard({ t }) {
   return (
     <article className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-7 h-full flex flex-col shadow-sm">
       <div className="flex items-start justify-between gap-4 mb-4">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <Avatar item={t} />
-          <div>
+          <div className="min-w-0">
             <h4 className="font-heading font-semibold text-text leading-tight">{t.name}</h4>
-            {(t.role || t.location) && <p className="text-sm text-text-muted">{[t.role, t.location].filter(Boolean).join(" · ")}</p>}
+            {(t.role || t.location || t.date) && (
+              <p className="text-sm text-text-muted">{[t.role, t.location, t.date].filter(Boolean).join(" · ")}</p>
+            )}
           </div>
         </div>
         <Quote className="w-8 h-8 text-primary/15 flex-shrink-0" aria-hidden="true" />
@@ -46,8 +48,8 @@ function TestimonialCard({ t }) {
       </blockquote>
       {(t.project || t.sourceLabel) && (
         <div className="pt-4 mt-5 border-t border-gray-100 flex items-center justify-between gap-3 text-sm">
-          <span className="text-text-muted">{t.project || t.date || ""}</span>
-          <span className="text-primary font-medium">{t.sourceLabel || "Opinión verificada"}</span>
+          <span className="text-text-muted">{t.project || ""}</span>
+          <span className="text-primary font-medium">{t.sourceLabel || "Reseña en Google"}</span>
         </div>
       )}
     </article>
@@ -59,13 +61,20 @@ export function TestimonialsSection({ config }) {
     title = "Lo que dicen nuestros clientes",
     subtitle = "La confianza de quienes ya nos eligieron es nuestra mejor carta de presentación.",
     testimonials = [],
+    items = [],
     className = "",
     autoPlay = true,
     autoPlayInterval = 6000,
     layout = "carousel",
     sectionId = "testimonios",
     cta,
+    summary,
+    googleReviewsUrl,
+    googleReviewsLabel = "Ver todas las reseñas en Google",
   } = config || {};
+
+  const list = Array.isArray(items) && items.length ? items : testimonials;
+  const safeList = Array.isArray(list) ? list.filter(Boolean) : [];
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
@@ -78,18 +87,18 @@ export function TestimonialsSection({ config }) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  useEffect(() => { setCurrentIndex(0); }, [itemsPerView, testimonials.length]);
+  useEffect(() => { setCurrentIndex(0); }, [itemsPerView, safeList.length]);
 
-  const maxIndex = Math.max(0, testimonials.length - itemsPerView);
+  const maxIndex = Math.max(0, safeList.length - itemsPerView);
   const next = useCallback(() => setCurrentIndex((p) => (p >= maxIndex ? 0 : p + 1)), [maxIndex]);
   const prev = useCallback(() => setCurrentIndex((p) => (p <= 0 ? maxIndex : p - 1)), [maxIndex]);
   const goTo = useCallback((i) => setCurrentIndex(Math.max(0, Math.min(i, maxIndex))), [maxIndex]);
 
   useEffect(() => {
-    if (!autoPlay || layout !== "carousel" || testimonials.length <= itemsPerView) return;
+    if (!autoPlay || layout !== "carousel" || safeList.length <= itemsPerView) return;
     const id = setInterval(next, autoPlayInterval);
     return () => clearInterval(id);
-  }, [autoPlay, autoPlayInterval, next, layout, testimonials.length, itemsPerView]);
+  }, [autoPlay, autoPlayInterval, next, layout, safeList.length, itemsPerView]);
 
   const onTouchStart = (e) => setTouchStart(e.touches[0].clientX);
   const onTouchEnd = (e) => {
@@ -99,16 +108,33 @@ export function TestimonialsSection({ config }) {
     setTouchStart(null);
   };
 
-  const showNav = layout === "carousel" && testimonials.length > itemsPerView;
+  const showNav = layout === "carousel" && safeList.length > itemsPerView;
   const ctaExternal = isExternalHref(cta?.href || "");
+  const googleExternal = isExternalHref(googleReviewsUrl || "");
 
   return (
     <Section id={sectionId} className={`bg-surface ${className}`} aria-labelledby={`${sectionId}-heading`}>
       <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
       <Container>
+        {summary && (
+          <div className="mb-10 flex flex-col items-center justify-center gap-3 text-center">
+            <div className="inline-flex items-center gap-3 rounded-full border border-accent/30 bg-white px-5 py-3 shadow-sm">
+              <div className="flex items-center gap-1" aria-hidden="true">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-5 h-5 text-accent fill-current" />
+                ))}
+              </div>
+              <p className="text-sm sm:text-base font-semibold text-primary">
+                {summary.ratingLabel || "5,0"} <span className="text-text-muted font-medium">· {summary.countLabel || "41 reseñas en Google Maps"}</span>
+              </p>
+            </div>
+            {summary.note && <p className="text-sm text-text-muted">{summary.note}</p>}
+          </div>
+        )}
+
         {layout === "cards" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => <TestimonialCard key={t.id || i} t={t} />)}
+            {safeList.map((t, i) => <TestimonialCard key={t.id || i} t={t} />)}
           </div>
         ) : (
           <div className="relative" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
@@ -117,7 +143,7 @@ export function TestimonialsSection({ config }) {
                 className="flex transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)` }}
               >
-                {testimonials.map((t, i) => (
+                {safeList.map((t, i) => (
                   <div key={t.id || i} className="flex-shrink-0 px-2 sm:px-3" style={{ width: `${100 / itemsPerView}%` }}>
                     <TestimonialCard t={t} />
                   </div>
@@ -146,12 +172,24 @@ export function TestimonialsSection({ config }) {
           </div>
         )}
 
-        {cta?.text && cta?.href && (
-          <div className="mt-12 text-center">
-            {cta.label && <p className="text-text-muted mb-4">{cta.label}</p>}
-            <Button asChild variant="primary" size="lg">
-              <a href={cta.href} {...(ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{cta.text}</a>
-            </Button>
+        {(googleReviewsUrl || (cta?.text && cta?.href)) && (
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 text-center">
+            {googleReviewsUrl && (
+              <Button asChild variant="outline" size="lg">
+                <a href={googleReviewsUrl} {...(googleExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  {googleReviewsLabel}
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </Button>
+            )}
+            {cta?.text && cta?.href && (
+              <div className="text-center">
+                {cta.label && <p className="text-text-muted mb-3">{cta.label}</p>}
+                <Button asChild variant="primary" size="lg">
+                  <a href={cta.href} {...(ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{cta.text}</a>
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </Container>
