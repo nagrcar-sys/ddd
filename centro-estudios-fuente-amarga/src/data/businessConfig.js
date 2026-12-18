@@ -56,10 +56,10 @@ export const businessConfig = {
       text: "Ver servicios",
       href: "#servicios",
     },
-    badge: "¡Abierto! Plazo de matrículas — ¡Plazas limitadas! Reserva la tuya",
+    badge: "¡ABIERTO! PLAZO DE MATRÍCULAS",
     backgroundImage: null,
     contactCard: {
-      eyebrow: "Reserva tu plaza",
+      eyebrow: "¡PLAZAS LIMITADAS! RESERVA LA TUYA",
       title: "¿Necesitas apoyo con una asignatura?",
       text: "Cuéntanos el curso, la materia o la prueba que quieres preparar y te orientamos sobre la mejor opción y el horario disponible.",
       whatsappText: "Escribir por WhatsApp",
@@ -84,49 +84,11 @@ export const businessConfig = {
     title: "Clases y preparación adaptadas a ti",
     subtitle:
       "Aprende, comprende y avanza con un apoyo académico cercano en Chiclana de la Frontera. Más que clases, formamos futuro.",
+    sectionId: "servicios",
     variant: "grid",
     items: [
       {
         id: "servicio-1",
-        icon: "GraduationCap",
-        title: "Primaria, ESO y Bachillerato",
-        description:
-          "Refuerzo escolar en todas las asignaturas adaptado al ritmo de cada alumno, para entender la materia y mejorar con seguridad.",
-        features: [
-          "Todas las asignaturas",
-          "Adaptado al ritmo del alumno",
-          "Seguimiento continuo",
-          "Base sólida para avanzar",
-        ],
-      },
-      {
-        id: "servicio-2",
-        icon: "BookOpen",
-        title: "Pruebas de acceso y Escuela de Adultos",
-        description:
-          "Preparación enfocada a superar pruebas de acceso y formación para adultos, con un plan claro y acompañamiento cercano.",
-        features: [
-          "Pruebas de acceso",
-          "Escuela de Adultos",
-          "Preparación enfocada al objetivo",
-          "Apoyo paso a paso",
-        ],
-      },
-      {
-        id: "servicio-3",
-        icon: "Target",
-        title: "PAU / Asignaturas específicas",
-        description:
-          "Preparación de asignaturas específicas de la PAU (Selectividad) para reforzar lo importante y alcanzar la nota objetivo.",
-        features: [
-          "Asignaturas específicas de la PAU",
-          "Refuerzo de contenidos clave",
-          "Resolución de dudas",
-          "Enfoque en la nota objetivo",
-        ],
-      },
-      {
-        id: "servicio-4",
         icon: "Users",
         title: "Grupos reducidos e individuales",
         description:
@@ -136,6 +98,45 @@ export const businessConfig = {
           "Atención individualizada",
           "Ambiente de estudio cercano",
           "Seguimiento personal",
+        ],
+      },
+      {
+        id: "servicio-2",
+        icon: "BookOpen",
+        title: "Todas las asignaturas",
+        description:
+          "Refuerzo escolar en todas las asignaturas, adaptado al ritmo de cada alumno para entender la materia y mejorar con seguridad.",
+        features: [
+          "Todas las asignaturas",
+          "Adaptado al ritmo del alumno",
+          "Pruebas de acceso y Escuela de Adultos",
+          "Seguimiento continuo",
+        ],
+      },
+      {
+        id: "servicio-3",
+        icon: "GraduationCap",
+        title: "Primaria · ESO · Bachillerato",
+        description:
+          "Acompañamiento académico desde Primaria hasta Bachillerato con explicaciones claras y apoyo constante en cada curso.",
+        features: [
+          "Primaria",
+          "ESO",
+          "Bachillerato",
+          "Apoyo adaptado a cada etapa",
+        ],
+      },
+      {
+        id: "servicio-4",
+        icon: "Target",
+        title: "Asignaturas específicas de la PAU",
+        description:
+          "Preparación de asignaturas específicas de la PAU (Selectividad) para reforzar lo importante y alcanzar la nota objetivo.",
+        features: [
+          "Asignaturas específicas de la PAU",
+          "Refuerzo de contenidos clave",
+          "Resolución de dudas",
+          "Enfoque en la nota objetivo",
         ],
       },
       {

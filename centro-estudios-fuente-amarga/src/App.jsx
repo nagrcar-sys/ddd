@@ -69,6 +69,11 @@ function App() {
 
   const heroConfig = { ...businessConfig.hero, ...(businessConfig.hero?.layout ? {} : {}) };
   const heroLayout = resolveLayout("hero", businessConfig.hero?.layout || businessConfig.layout?.hero);
+  const servicesConfig = {
+    ...(businessConfig.services || {}),
+    sectionId: businessConfig.services?.sectionId || "servicios",
+    variant: resolveLayout("services", businessConfig.services?.variant) || "grid",
+  };
 
   return (
     <Router>
@@ -86,7 +91,7 @@ function App() {
         <main id="main-content" role="main">
           <HeroSection config={heroConfig} layout={heroLayout} contactInfo={businessConfig.contact} />
 
-          <ServicesSection config={{ ...businessConfig.services, variant: resolveLayout("services", businessConfig.services?.variant) }} />
+          <ServicesSection config={servicesConfig} />
 
           <BenefitsSection config={{ ...businessConfig.benefits, variant: resolveLayout("benefits", businessConfig.benefits?.variant) }} />
 
