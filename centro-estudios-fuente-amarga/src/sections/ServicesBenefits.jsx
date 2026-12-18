@@ -6,6 +6,7 @@ import { getIcon, isExternalHref } from "../lib/utils";
 
 export function ServicesSection({ config }) {
   const { title, subtitle, variant = "grid", items = [], sectionId = "servicios" } = config || {};
+  const safeItems = Array.isArray(items) ? items.filter(Boolean) : [];
   const isList = variant === "list";
   const isFeatured = variant === "featured";
 
@@ -15,50 +16,52 @@ export function ServicesSection({ config }) {
       <Container>
         {isList ? (
           <div className="space-y-5">
-            {items.map((service, index) => {
+            {safeItems.map((service, index) => {
               const Icon = getIcon(service.icon, Sparkles);
+              const features = Array.isArray(service.features) ? service.features : [];
               return (
-                <div key={service.id || index} className="flex flex-col md:flex-row gap-6 p-6 sm:p-7 rounded-2xl bg-white border border-gray-100 hover:border-primary/20 hover:shadow-md transition-all duration-300">
+                <article key={service.id || index} className="flex flex-col md:flex-row gap-6 p-6 sm:p-7 rounded-2xl bg-white border border-gray-100 shadow-sm">
                   <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                     <Icon className="w-7 h-7" aria-hidden="true" />
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h3 className="text-xl font-heading font-bold text-text mb-2">{service.title}</h3>
                     <p className="text-text-muted mb-4 leading-relaxed">{service.description}</p>
-                    {service.features?.length > 0 && (
+                    {features.length > 0 && (
                       <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                        {service.features.map((feature) => (
-                          <li key={feature} className="flex items-center gap-2 text-sm text-text-muted">
+                        {features.map((feature, featureIndex) => (
+                          <li key={`${service.id || index}-f-${featureIndex}`} className="flex items-center gap-2 text-sm text-text-muted">
                             <Check className="w-4 h-4 text-accent flex-shrink-0" aria-hidden="true" />
-                            {feature}
+                            <span>{feature}</span>
                           </li>
                         ))}
                       </ul>
                     )}
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         ) : isFeatured ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {items.map((service, index) => {
+            {safeItems.map((service, index) => {
               const Icon = getIcon(service.icon, Sparkles);
+              const features = Array.isArray(service.features) ? service.features : [];
               const featured = index === 0;
               return (
                 <Card key={service.id || index} className={`group ${featured ? 'md:col-span-2' : ''}`} hover>
                   <CardBody className={`p-6 sm:p-8 ${featured ? 'md:flex md:items-start md:gap-8' : ''}`}>
                     <div className={`${featured ? 'md:max-w-xl' : ''}`}>
-                      <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                      <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5">
                         <Icon className="w-7 h-7" aria-hidden="true" />
                       </div>
                       <h3 className={`font-heading font-bold text-text mb-3 ${featured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>{service.title}</h3>
                       <p className="text-text-muted mb-5 leading-relaxed">{service.description}</p>
                     </div>
-                    {service.features?.length > 0 && (
+                    {features.length > 0 && (
                       <ul className={`grid gap-2.5 ${featured ? 'sm:grid-cols-2 md:flex-1 md:mt-2' : 'grid-cols-1'}`}>
-                        {service.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-2 text-sm text-text-muted">
+                        {features.map((feature, featureIndex) => (
+                          <li key={`${service.id || index}-f-${featureIndex}`} className="flex items-start gap-2 text-sm text-text-muted">
                             <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
                             <span>{feature}</span>
                           </li>
@@ -72,20 +75,21 @@ export function ServicesSection({ config }) {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {items.map((service, index) => {
+            {safeItems.map((service, index) => {
               const Icon = getIcon(service.icon, Sparkles);
+              const features = Array.isArray(service.features) ? service.features : [];
               return (
-                <Card key={service.id || index} className="group h-full">
+                <Card key={service.id || index} className="h-full">
                   <CardBody className="p-6 h-full flex flex-col">
-                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5">
                       <Icon className="w-7 h-7" aria-hidden="true" />
                     </div>
                     <h3 className="text-xl font-heading font-bold text-text mb-3">{service.title}</h3>
                     <p className="text-text-muted mb-5 leading-relaxed">{service.description}</p>
-                    {service.features?.length > 0 && (
+                    {features.length > 0 && (
                       <ul className="space-y-2 mt-auto">
-                        {service.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-2 text-sm text-text-muted">
+                        {features.map((feature, featureIndex) => (
+                          <li key={`${service.id || index}-f-${featureIndex}`} className="flex items-start gap-2 text-sm text-text-muted">
                             <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
                             <span>{feature}</span>
                           </li>
