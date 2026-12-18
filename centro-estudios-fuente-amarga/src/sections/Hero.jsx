@@ -125,14 +125,14 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
         <div className="relative z-10 w-full pt-32 pb-14 sm:pb-20">
           <Container>
             <div className="max-w-4xl">
-              {badge && <p className="text-accent-light font-medium tracking-[0.18em] uppercase text-sm mb-5 animate-slide-up">{badge}</p>}
-              <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-7xl font-heading font-bold text-white leading-[1.05] mb-6 animate-slide-up" style={{ animationDelay: '100ms' }}>
+              {badge && <p className="text-accent-light font-medium tracking-[0.18em] uppercase text-sm mb-5">{badge}</p>}
+              <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-7xl font-heading font-bold text-white leading-[1.05] mb-6">
                 {title}
               </h1>
-              <p className="text-lg sm:text-xl text-white/85 max-w-2xl mb-10 leading-relaxed animate-slide-up" style={{ animationDelay: '200ms' }}>
+              <p className="text-lg sm:text-xl text-white/85 max-w-2xl mb-10 leading-relaxed">
                 {subtitle}
               </p>
-              <div className="animate-slide-up" style={{ animationDelay: '300ms' }}>
+              <div>
                 <Ctas primaryCTA={primaryCTA} secondaryCTA={secondaryCTA} inverted />
               </div>
             </div>
