@@ -4,9 +4,61 @@ import Card, { CardBody } from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import { getIcon, isExternalHref } from "../lib/utils";
 
+// Fallback literal garantizado: nunca se renderizan tarjetas vacías.
+const FALLBACK_SERVICES = [
+  {
+    id: "servicio-1",
+    icon: "Users",
+    title: "Grupos reducidos e individuales",
+    description: "Clases particulares en grupos reducidos o atención individualizada según la necesidad de cada alumno y cada materia.",
+    features: ["Grupos reducidos", "Atención individualizada", "Ambiente de estudio cercano", "Seguimiento personal"],
+  },
+  {
+    id: "servicio-2",
+    icon: "BookOpen",
+    title: "Todas las asignaturas",
+    description: "Refuerzo escolar en todas las asignaturas, adaptado al ritmo de cada alumno para entender la materia y mejorar con seguridad.",
+    features: ["Todas las asignaturas", "Adaptado al ritmo del alumno", "Pruebas de acceso y Escuela de Adultos", "Seguimiento continuo"],
+  },
+  {
+    id: "servicio-3",
+    icon: "GraduationCap",
+    title: "Primaria · ESO · Bachillerato",
+    description: "Acompañamiento académico desde Primaria hasta Bachillerato con explicaciones claras y apoyo constante en cada curso.",
+    features: ["Primaria", "ESO", "Bachillerato", "Apoyo adaptado a cada etapa"],
+  },
+  {
+    id: "servicio-4",
+    icon: "Target",
+    title: "Asignaturas específicas de la PAU",
+    description: "Preparación de asignaturas específicas de la PAU (Selectividad) para reforzar lo importante y alcanzar la nota objetivo.",
+    features: ["Asignaturas específicas de la PAU", "Refuerzo de contenidos clave", "Resolución de dudas", "Enfoque en la nota objetivo"],
+  },
+  {
+    id: "servicio-5",
+    icon: "Clock",
+    title: "Horarios de mañana y tarde",
+    description: "Flexibilidad horaria para compatibilizar el estudio con el instituto, el trabajo u otras actividades. Consulta la disponibilidad.",
+    features: ["Turnos de mañana y tarde", "Flexibilidad según disponibilidad", "Compatibilidad con tu rutina", "Consulta tramos por WhatsApp o teléfono"],
+  },
+];
+
+function resolveService(service, index) {
+  const fallback = FALLBACK_SERVICES[index] || FALLBACK_SERVICES[0];
+  const hasText = (value) => typeof value === "string" && value.trim().length > 0;
+  return {
+    id: service?.id || fallback.id,
+    icon: service?.icon || fallback.icon,
+    title: hasText(service?.title) ? service.title : fallback.title,
+    description: hasText(service?.description) ? service.description : fallback.description,
+    features: Array.isArray(service?.features) && service.features.length ? service.features : fallback.features,
+  };
+}
+
 export function ServicesSection({ config }) {
   const { title, subtitle, variant = "grid", items = [], sectionId = "servicios" } = config || {};
-  const safeItems = Array.isArray(items) ? items.filter(Boolean) : [];
+  const rawItems = Array.isArray(items) ? items : [];
+  const safeItems = Array.from({ length: 5 }, (_, index) => resolveService(rawItems[index], index));
   const isList = variant === "list";
   const isFeatured = variant === "featured";
 
@@ -20,7 +72,7 @@ export function ServicesSection({ config }) {
               const Icon = getIcon(service.icon, Sparkles);
               const features = Array.isArray(service.features) ? service.features : [];
               return (
-                <article key={service.id || index} className="flex flex-col md:flex-row gap-6 p-6 sm:p-7 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                <article key={service.id || index} data-testid="service-card" className="flex flex-col md:flex-row gap-6 p-6 sm:p-7 rounded-2xl bg-white border border-gray-100 shadow-sm">
                   <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                     <Icon className="w-7 h-7" aria-hidden="true" />
                   </div>
@@ -49,7 +101,7 @@ export function ServicesSection({ config }) {
               const features = Array.isArray(service.features) ? service.features : [];
               const featured = index === 0;
               return (
-                <Card key={service.id || index} className={`group ${featured ? 'md:col-span-2' : ''}`} hover>
+                <Card key={service.id || index} data-testid="service-card" className={`group ${featured ? 'md:col-span-2' : ''}`} hover>
                   <CardBody className={`p-6 sm:p-8 ${featured ? 'md:flex md:items-start md:gap-8' : ''}`}>
                     <div className={`${featured ? 'md:max-w-xl' : ''}`}>
                       <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5">
@@ -79,7 +131,7 @@ export function ServicesSection({ config }) {
               const Icon = getIcon(service.icon, Sparkles);
               const features = Array.isArray(service.features) ? service.features : [];
               return (
-                <Card key={service.id || index} className="h-full">
+                <Card key={service.id || index} data-testid="service-card" className="h-full">
                   <CardBody className="p-6 h-full flex flex-col">
                     <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5">
                       <Icon className="w-7 h-7" aria-hidden="true" />
