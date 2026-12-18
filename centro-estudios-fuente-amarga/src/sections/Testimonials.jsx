@@ -1,4 +1,4 @@
-﻿import { useState, useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Star, Quote, UserRound, ExternalLink } from "lucide-react";
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import Button from "../components/ui/Button";
@@ -29,7 +29,7 @@ function Avatar({ item }) {
 
 function TestimonialCard({ t }) {
   return (
-    <article className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-7 h-full flex flex-col shadow-sm">
+    <article className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-7 h-full flex flex-col justify-between shadow-sm opacity-100">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex items-center gap-3 min-w-0">
           <Avatar item={t} />
@@ -63,9 +63,6 @@ export function TestimonialsSection({ config }) {
     testimonials = [],
     items = [],
     className = "",
-    autoPlay = true,
-    autoPlayInterval = 6000,
-    layout = "carousel",
     sectionId = "testimonios",
     cta,
     summary,
@@ -76,39 +73,32 @@ export function TestimonialsSection({ config }) {
   const list = Array.isArray(items) && items.length ? items : testimonials;
   const safeList = Array.isArray(list) ? list.filter(Boolean) : [];
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [touchStart, setTouchStart] = useState(null);
-  const [itemsPerView, setItemsPerView] = useState(1);
+  const scrollRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
-  useEffect(() => {
-    const update = () => setItemsPerView(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
+  const updateScrollState = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   }, []);
 
-  useEffect(() => { setCurrentIndex(0); }, [itemsPerView, safeList.length]);
-
-  const maxIndex = Math.max(0, safeList.length - itemsPerView);
-  const next = useCallback(() => setCurrentIndex((p) => (p >= maxIndex ? 0 : p + 1)), [maxIndex]);
-  const prev = useCallback(() => setCurrentIndex((p) => (p <= 0 ? maxIndex : p - 1)), [maxIndex]);
-  const goTo = useCallback((i) => setCurrentIndex(Math.max(0, Math.min(i, maxIndex))), [maxIndex]);
-
   useEffect(() => {
-    if (!autoPlay || layout !== "carousel" || safeList.length <= itemsPerView) return;
-    const id = setInterval(next, autoPlayInterval);
-    return () => clearInterval(id);
-  }, [autoPlay, autoPlayInterval, next, layout, safeList.length, itemsPerView]);
+    updateScrollState();
+    window.addEventListener("resize", updateScrollState);
+    return () => window.removeEventListener("resize", updateScrollState);
+  }, [safeList.length, updateScrollState]);
 
-  const onTouchStart = (e) => setTouchStart(e.touches[0].clientX);
-  const onTouchEnd = (e) => {
-    if (touchStart === null) return;
-    const diff = touchStart - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) (diff > 0 ? next() : prev());
-    setTouchStart(null);
-  };
+  const scrollByCard = useCallback((direction) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const card = el.querySelector("[data-review-card]");
+    const gap = 16;
+    const step = card ? card.getBoundingClientRect().width + gap : el.clientWidth * 0.85;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  }, []);
 
-  const showNav = layout === "carousel" && safeList.length > itemsPerView;
   const ctaExternal = isExternalHref(cta?.href || "");
   const googleExternal = isExternalHref(googleReviewsUrl || "");
 
@@ -132,43 +122,50 @@ export function TestimonialsSection({ config }) {
           </div>
         )}
 
-        {layout === "cards" ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {safeList.map((t, i) => <TestimonialCard key={t.id || i} t={t} />)}
-          </div>
-        ) : (
-          <div className="relative" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-            <div className="overflow-hidden">
-              <div
-                className="flex transition-transform duration-500 ease-out"
-                style={{ transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)` }}
+        {safeList.length > 0 && (
+          <div>
+            <div className="mb-4 hidden items-center justify-end gap-2 md:flex">
+              <button
+                type="button"
+                aria-label="Ver reseñas anteriores"
+                aria-controls="reviews-carousel"
+                onClick={() => scrollByCard(-1)}
+                disabled={!canScrollLeft}
+                className="w-10 h-10 rounded-full border border-primary/20 bg-white text-primary flex items-center justify-center shadow-sm transition-colors hover:bg-primary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                {safeList.map((t, i) => (
-                  <div key={t.id || i} className="flex-shrink-0 px-2 sm:px-3" style={{ width: `${100 / itemsPerView}%` }}>
-                    <TestimonialCard t={t} />
-                  </div>
-                ))}
-              </div>
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Ver siguientes reseñas"
+                aria-controls="reviews-carousel"
+                onClick={() => scrollByCard(1)}
+                disabled={!canScrollRight}
+                className="w-10 h-10 rounded-full border border-primary/20 bg-white text-primary flex items-center justify-center shadow-sm transition-colors hover:bg-primary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
             </div>
 
-            {showNav && (
-              <>
-                <button className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 sm:-translate-x-4 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-text hover:text-primary transition-colors z-10" onClick={prev} aria-label="Testimonios anteriores" type="button">
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 sm:translate-x-4 w-11 h-11 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-text hover:text-primary transition-colors z-10" onClick={next} aria-label="Siguientes testimonios" type="button">
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </>
-            )}
-
-            {showNav && (
-              <div className="flex justify-center gap-2 mt-8" role="tablist" aria-label="Navegación de testimonios">
-                {Array.from({ length: maxIndex + 1 }, (_, i) => (
-                  <button key={i} type="button" role="tab" aria-selected={i === currentIndex} aria-label={`Ir al grupo ${i + 1}`} onClick={() => goTo(i)} className={i === currentIndex ? "w-8 h-2.5 rounded-full bg-primary transition-all" : "w-2.5 h-2.5 rounded-full bg-gray-300 hover:bg-gray-400 transition-all"} />
-                ))}
-              </div>
-            )}
+            <div
+              id="reviews-carousel"
+              ref={scrollRef}
+              onScroll={updateScrollState}
+              className="reviews-scroll flex items-stretch snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4"
+              role="region"
+              aria-label="Reseñas de Google Maps de Academia Fuenteamarga"
+              tabIndex={0}
+            >
+              {safeList.map((t, i) => (
+                <div
+                  key={t.id || i}
+                  data-review-card
+                  className="min-w-[85%] flex-shrink-0 snap-start opacity-100 sm:min-w-[46%] lg:min-w-[calc(33.333%_-_0.75rem)]"
+                >
+                  <TestimonialCard t={t} />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
