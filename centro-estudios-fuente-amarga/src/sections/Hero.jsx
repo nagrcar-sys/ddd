@@ -47,7 +47,7 @@ function Ctas({ primaryCTA, secondaryCTA, align = 'left', inverted = true }) {
   const alignClass = align === 'center' ? 'justify-center' : 'justify-center lg:justify-start';
   return (
     <div className={`flex flex-col sm:flex-row items-center ${alignClass} gap-4`}>
-      <Button asChild variant={inverted ? 'secondary' : 'primary'} size="lg" className="w-full sm:w-auto">
+      <Button asChild variant="secondary" size="lg" className="w-full sm:w-auto">
         <a href={primaryCTA.href} {...(primaryExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           {primaryCTA.text} <ArrowRight className="w-5 h-5" aria-hidden="true" />
         </a>
@@ -190,28 +190,34 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
   if (layout === 'minimal') {
     return (
       <section id="inicio" className={`relative overflow-hidden bg-[#F8FAFC] ${className}`} aria-labelledby="hero-title">
-        {/* Fondo minimalista: imagen local suave + overlay legible + textura sutil y halos */}
+        {/* Fondo minimalista: foto real + overlay legible en tonos de marca + textura sutil */}
         <img
           src="/images/hero-estudio.jpg"
           alt=""
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/90 via-white/55 to-white/15" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/92 via-white/62 to-[#F8FAFC]/20" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B2D71]/[0.05] via-transparent to-transparent" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute inset-0 opacity-25"
+          className="pointer-events-none absolute inset-0 opacity-20"
           style={{ backgroundImage: 'radial-gradient(circle, #CBD5E1 0.85px, transparent 0.85px)', backgroundSize: '22px 22px' }}
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#1E5B88]/[0.08] blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-20 top-1/4 h-[380px] w-[380px] rounded-full bg-[#3B82F6]/[0.07] blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent via-[#F1F5F9]/40 to-[#1E5B88]/[0.06]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#0B2D71]/[0.08] blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-20 top-1/4 h-[380px] w-[380px] rounded-full bg-[#F5821F]/[0.08] blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent via-[#F8FAFC]/35 to-[#0B2D71]/[0.08]" aria-hidden="true" />
 
         <div className="relative pt-28 pb-8 sm:pt-36 sm:pb-10">
           <Container>
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
               <div className="lg:col-span-7">
-                {badge && <p className="text-primary font-semibold tracking-wide uppercase text-sm mb-4">{badge}</p>}
+                {badge && (
+                  <p className="inline-flex items-center rounded-full bg-accent/15 px-4 py-2 text-sm font-semibold tracking-wide text-primary mb-5 border border-accent/30">
+                    <span className="mr-2 inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                    {badge}
+                  </p>
+                )}
                 <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-text leading-[1.08] mb-6">
                   {title}
                 </h1>

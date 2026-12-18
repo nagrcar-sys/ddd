@@ -1,4 +1,4 @@
-﻿# CLIENT_BRIEF.md — Centro de Estudios Fuente Amarga (centro-estudios-fuente-amarga)
+# CLIENT_BRIEF.md — Centro de Estudios Fuente Amarga (centro-estudios-fuente-amarga)
 
 > **Estado**: ✅ COMPLETO
 >

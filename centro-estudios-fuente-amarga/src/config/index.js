@@ -14,7 +14,7 @@ export { themePresets, createTheme, generateCSSVariables };
 //   'estetica'      - Estética/belleza premium
 //   'peluqueria'    - Peluquería/barbería
 //   'centrounas'    - Centro de uñas
-//   'academia'      - Academia/formación (activo)
+//   'academia'      - Academia/formación (base)
 //   'restaurante'   - Restaurante/gastronomía
 //   'cafeteria'     - Cafetería/panadería
 //   'hotel'         - Hotel/alojamiento
@@ -26,7 +26,30 @@ export { themePresets, createTheme, generateCSSVariables };
 //   'startup'       - Startup/SaaS
 const ACTIVE_PRESET = 'academia';
 
-export const theme = createTheme(ACTIVE_PRESET);
+// Identidad oficial Academia Fuenteamarga: azul marino + naranja.
+export const theme = createTheme(ACTIVE_PRESET, {
+  colors: {
+    primary: '#0B2D71',
+    primaryLight: '#1A4594',
+    primaryDark: '#082257',
+    accent: '#F5821F',
+    accentLight: '#FFA44D',
+    accentDark: '#D96C0A',
+    surface: '#F8FAFC',
+    surfaceDark: '#EEF3F8',
+    background: '#FFFFFF',
+    backgroundDark: '#F8FAFC',
+    text: '#10203A',
+    textLight: '#2C3E57',
+    textMuted: '#5F7085',
+    textInverse: '#FFFFFF',
+    success: '#2f855a',
+    warning: '#F5821F',
+    error: '#c53030',
+    info: '#1A4594',
+  },
+});
+
 export const cssVariables = generateCSSVariables(theme);
 
 export const {

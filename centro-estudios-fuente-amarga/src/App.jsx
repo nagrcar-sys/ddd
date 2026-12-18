@@ -29,7 +29,7 @@ function App() {
     const tagline = cleanText(businessConfig.identity?.tagline, "Web profesional");
     const seoTitle = cleanText(businessConfig.seo?.title, `${name} | ${tagline}`);
     const seoDesc = cleanText(businessConfig.seo?.description, tagline);
-    const themeColor = cleanText(businessConfig.seo?.themeColor, "#1e5a8a");
+    const themeColor = cleanText(businessConfig.seo?.themeColor, "#0B2D71");
 
     document.title = seoTitle;
 

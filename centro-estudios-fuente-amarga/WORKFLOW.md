@@ -1,4 +1,4 @@
-﻿# Flujo reutilizable: Generar web para nuevo negocio
+# Flujo reutilizable: Generar web para nuevo negocio
 
 Este documento describe el procedimiento paso a paso para crear una web completa a partir de la plantilla web-base.
 

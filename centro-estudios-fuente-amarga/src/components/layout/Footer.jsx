@@ -35,9 +35,13 @@ const Footer = ({ config }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
             <div className="lg:col-span-1">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-                  <span className="text-white font-heading font-bold text-xl">{(businessName || "N").charAt(0)}</span>
-                </div>
+                {businessConfig.identity?.logo ? (
+                  <img src={businessConfig.identity.logo} alt={`${businessName} - Logo`} className="h-11 w-11 flex-shrink-0 object-contain" />
+                ) : (
+                  <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
+                    <span className="text-white font-heading font-bold text-xl">{(businessName || "A").charAt(0)}</span>
+                  </div>
+                )}
                 <span className="font-heading font-bold text-xl leading-tight">{businessName}</span>
               </div>
               {tagline && <p className="text-gray-300 text-base mb-6 leading-relaxed">{tagline}</p>}
