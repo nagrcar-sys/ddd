@@ -152,6 +152,7 @@ export const businessConfig = {
           "Flexibilidad horaria para compatibilizar el estudio con el instituto, el trabajo u otras actividades. Consulta la disponibilidad.",
         features: [
           "Turnos de mañana y tarde",
+          "Clases online",
           "Flexibilidad según disponibilidad",
           "Compatibilidad con tu rutina",
           "Consulta tramos por WhatsApp o teléfono",
@@ -231,7 +232,7 @@ export const businessConfig = {
     eyebrow: "Lo que nos hace diferente",
     title: "Un proyecto educativo liderado por Lorena",
     lead:
-      "Nuestro centro está liderado por Lorena, profesor con más de 20 años de experiencia en el ámbito de la enseñanza y una gran vocación por la educación. Nuestro principal compromiso es ofrecer una formación de calidad, acompañando a cada alumno en su aprendizaje y ayudándole a desarrollar todo su potencial.",
+      "Nuestro centro está liderado por Lorena, profesora con más de 20 años de experiencia en el ámbito de la enseñanza y una gran vocación por la educación. Nuestro principal compromiso es ofrecer una formación de calidad, acompañando a cada alumno en su aprendizaje y ayudándole a desarrollar todo su potencial.",
     pillars: [
       {
         icon: "HeartHandshake",
@@ -252,6 +253,7 @@ export const businessConfig = {
       },
     ],
     offerTitle: "Nuestra oferta educativa",
+    onlineNote: "Clases online",
     offerLevels: [
       "Educación infantil y primaria",
       "Educación secundaria",

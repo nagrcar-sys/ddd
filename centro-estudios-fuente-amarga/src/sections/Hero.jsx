@@ -3,6 +3,13 @@ import Button from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { getIcon, getTelLink, isExternalHref } from '../lib/utils';
 
+function metricValueClass(value) {
+  const length = String(value || '').length;
+  if (length > 10) return 'text-lg sm:text-xl lg:text-2xl xl:text-xl';
+  if (length > 6) return 'text-2xl sm:text-3xl xl:text-2xl';
+  return 'text-3xl sm:text-4xl';
+}
+
 function StatBar({ stats }) {
   if (!stats?.length) return null;
   return (
@@ -189,7 +196,7 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
   /* MINIMAL: clean corporate with metrics bar and optional contact card */
   if (layout === 'minimal') {
     const statGridClass = stats.length > 4
-      ? 'grid-cols-2 md:grid-cols-3 xl:grid-cols-7'
+      ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7'
       : 'grid-cols-2 lg:grid-cols-4';
     return (
       <section id="inicio" className={`relative overflow-hidden bg-[#FFF3E6] ${className}`} aria-labelledby="hero-title">
@@ -256,11 +263,11 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
           <div className="relative bg-primary text-white">
             <div className="absolute inset-x-0 top-0 h-px bg-white/15" aria-hidden="true" />
             <Container>
-              <div className={`grid ${statGridClass} gap-6 py-8 sm:py-10`}>
+              <div className={`grid ${statGridClass} gap-x-4 gap-y-6 sm:gap-x-5 xl:gap-x-4 xl:pr-2 py-8 sm:py-10`}>
                 {stats.map((stat, index) => (
-                  <div key={`${stat.label}-${index}`} className="text-center lg:text-left">
-                    <div className="text-3xl sm:text-4xl font-heading font-extrabold mb-2 tracking-tight">{stat.value}</div>
-                    <div className="text-white/85 text-sm sm:text-base font-medium leading-snug">{stat.label}</div>
+                  <div key={`${stat.label}-${index}`} className="min-w-0 text-center lg:text-left">
+                    <div className={`${metricValueClass(stat.value)} font-heading font-extrabold mb-2 tracking-tight break-words [overflow-wrap:anywhere] leading-tight`}>{stat.value}</div>
+                    <div className="text-white/85 text-sm sm:text-base font-medium leading-snug break-words [overflow-wrap:anywhere]">{stat.label}</div>
                   </div>
                 ))}
               </div>

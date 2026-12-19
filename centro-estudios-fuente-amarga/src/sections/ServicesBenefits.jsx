@@ -39,7 +39,7 @@ const FALLBACK_SERVICES = [
     icon: "Clock",
     title: "Horarios de mañana y tarde",
     description: "Flexibilidad horaria para compatibilizar el estudio con el instituto, el trabajo u otras actividades. Consulta la disponibilidad.",
-    features: ["Turnos de mañana y tarde", "Flexibilidad según disponibilidad", "Compatibilidad con tu rutina", "Consulta tramos por WhatsApp o teléfono"],
+    features: ["Turnos de mañana y tarde", "Clases online", "Flexibilidad según disponibilidad", "Compatibilidad con tu rutina", "Consulta tramos por WhatsApp o teléfono"],
   },
 ];
 
@@ -167,6 +167,7 @@ export function EditorialSection({ config }) {
     lead = "",
     pillars = [],
     offerTitle = "Nuestra oferta educativa",
+    onlineNote = "",
     offerLevels = [],
     subjectsTitle = "Asignaturas",
     subjects = [],
@@ -217,7 +218,12 @@ export function EditorialSection({ config }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           <article className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
             <p className="text-sm font-bold tracking-[0.08em] uppercase text-accent-dark mb-3">Formación</p>
-            <h3 className="text-2xl sm:text-3xl font-heading font-bold text-primary mb-5">{offerTitle}</h3>
+            <h3 className={`text-2xl sm:text-3xl font-heading font-bold text-primary ${onlineNote ? 'mb-3' : 'mb-5'}`}>{offerTitle}</h3>
+            {onlineNote && (
+              <p className="inline-flex items-center rounded-full bg-accent/15 text-primary px-3 py-1.5 text-sm font-bold mb-5 border border-accent/25">
+                {onlineNote}
+              </p>
+            )}
             <ul className="space-y-3">
               {offerLevels.map((item, index) => (
                 <li key={`level-${index}`} className="flex items-start gap-3 text-text">
