@@ -188,40 +188,43 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
 
   /* MINIMAL: clean corporate with metrics bar and optional contact card */
   if (layout === 'minimal') {
+    const statGridClass = stats.length > 4
+      ? 'grid-cols-2 md:grid-cols-3 xl:grid-cols-7'
+      : 'grid-cols-2 lg:grid-cols-4';
     return (
-      <section id="inicio" className={`relative overflow-hidden bg-[#F8FAFC] ${className}`} aria-labelledby="hero-title">
-        {/* Fondo minimalista: foto real + overlay legible en tonos de marca + textura sutil */}
+      <section id="inicio" className={`relative overflow-hidden bg-[#FFF3E6] ${className}`} aria-labelledby="hero-title">
+        {/* Fondo en naranja claro acorde a la publicidad, con textos en azul */}
         <img
-          src="/images/hero-estudio.jpg"
+          src={backgroundImage || '/images/hero-estudio.jpg'}
           alt=""
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.12]"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/92 via-white/62 to-[#F8FAFC]/20" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B2D71]/[0.05] via-transparent to-transparent" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FFF3E6]/96 via-[#FFF3E6]/90 to-[#FFE7CC]/82" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#F5821F]/10 via-transparent to-white/40" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{ backgroundImage: 'radial-gradient(circle, #CBD5E1 0.85px, transparent 0.85px)', backgroundSize: '22px 22px' }}
+          className="pointer-events-none absolute inset-0 opacity-[0.12]"
+          style={{ backgroundImage: 'radial-gradient(circle, #F5821F 0.85px, transparent 0.85px)', backgroundSize: '22px 22px' }}
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#0B2D71]/[0.08] blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-20 top-1/4 h-[380px] w-[380px] rounded-full bg-[#F5821F]/[0.08] blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent via-[#F8FAFC]/35 to-[#0B2D71]/[0.08]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-[#F5821F]/14 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-20 top-1/4 h-[380px] w-[380px] rounded-full bg-[#0B2D71]/10 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent via-[#FFF3E6]/35 to-[#0B2D71]/[0.06]" aria-hidden="true" />
 
         <div className="relative pt-28 pb-8 sm:pt-36 sm:pb-10">
           <Container>
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
               <div className="lg:col-span-7">
                 {badge && (
-                  <p className="inline-flex items-center rounded-full bg-accent/15 px-4 py-2 text-sm font-semibold tracking-wide text-primary mb-5 border border-accent/30">
-                    <span className="mr-2 inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                  <p className="inline-flex items-center rounded-full bg-primary/10 px-4 py-2 text-sm font-bold tracking-[0.04em] text-primary mb-6 border border-primary/20 shadow-sm">
+                    <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
                     {badge}
                   </p>
                 )}
-                <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-text leading-[1.08] mb-6">
+                <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-extrabold text-primary leading-[1.04] tracking-tight mb-6 drop-shadow-[0_1px_0_rgba(255,255,255,0.35)]">
                   {title}
                 </h1>
-                <p className="text-lg sm:text-xl text-text-muted max-w-2xl mb-8 leading-relaxed">{subtitle}</p>
+                <p className="text-lg sm:text-xl lg:text-2xl text-[#1D4ED8] max-w-2xl mb-8 leading-relaxed font-semibold">{subtitle}</p>
                 <Ctas primaryCTA={primaryCTA} secondaryCTA={secondaryCTA} inverted={false} />
               </div>
               <div className="lg:col-span-5">
@@ -253,11 +256,11 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
           <div className="relative bg-primary text-white">
             <div className="absolute inset-x-0 top-0 h-px bg-white/15" aria-hidden="true" />
             <Container>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-8 sm:py-10">
+              <div className={`grid ${statGridClass} gap-6 py-8 sm:py-10`}>
                 {stats.map((stat, index) => (
                   <div key={`${stat.label}-${index}`} className="text-center lg:text-left">
-                    <div className="text-3xl sm:text-4xl font-heading font-bold mb-1">{stat.value}</div>
-                    <div className="text-white/75 text-sm sm:text-base">{stat.label}</div>
+                    <div className="text-3xl sm:text-4xl font-heading font-extrabold mb-2 tracking-tight">{stat.value}</div>
+                    <div className="text-white/85 text-sm sm:text-base font-medium leading-snug">{stat.label}</div>
                   </div>
                 ))}
               </div>

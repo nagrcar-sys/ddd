@@ -2,7 +2,7 @@ import { BrowserRouter as Router } from "react-router-dom";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import { HeroSection } from "./sections/Hero";
-import { ServicesSection, BenefitsSection, TeamSection, FAQSection } from "./sections/ServicesBenefits";
+import { ServicesSection, BenefitsSection, EditorialSection, TeamSection, FAQSection } from "./sections/ServicesBenefits";
 import { GallerySection } from "./sections/Gallery";
 import { TestimonialsSection } from "./sections/Testimonials";
 import { ContactSection } from "./sections/Contact";
@@ -94,6 +94,8 @@ function App() {
           <ServicesSection config={servicesConfig} />
 
           <BenefitsSection config={{ ...businessConfig.benefits, variant: resolveLayout("benefits", businessConfig.benefits?.variant) }} />
+
+          {businessConfig.editorial && <EditorialSection config={businessConfig.editorial} />}
 
           {businessConfig.team?.members?.length > 0 && <TeamSection config={businessConfig.team} />}
 

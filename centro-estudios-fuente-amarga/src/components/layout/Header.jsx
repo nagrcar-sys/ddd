@@ -84,13 +84,13 @@ const Header = ({
           <div className="flex items-center justify-between h-16 lg:h-20 gap-4">
             <a href="#inicio" className="flex items-center gap-3 min-w-0" aria-label={`Ir al inicio de ${businessName}`}>
               {logo ? (
-                <img src={logo} alt={`${businessName} - Logo`} className="h-11 w-11 flex-shrink-0 object-contain" />
+                <img src={logo} alt={`${businessName} - Logo`} className="h-12 sm:h-14 lg:h-16 w-auto max-w-[180px] sm:max-w-[220px] lg:max-w-[260px] flex-shrink-0 object-contain" />
               ) : (
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${headerSolid ? "bg-primary" : "bg-white/15 backdrop-blur-sm border border-white/20"}`}>
                   <span className="text-white font-heading font-bold text-xl">{(businessName || "A").charAt(0)}</span>
                 </div>
               )}
-              <span className={`font-heading font-bold text-lg sm:text-xl truncate ${brandClass}`}>{businessName}</span>
+              <span className="sr-only">{businessName}</span>
             </a>
 
             <div className="hidden lg:flex items-center gap-6 xl:gap-8">

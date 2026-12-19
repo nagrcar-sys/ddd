@@ -10,21 +10,21 @@ const FALLBACK_SERVICES = [
     id: "servicio-1",
     icon: "Users",
     title: "Grupos reducidos e individuales",
-    description: "Clases particulares en grupos reducidos o atención individualizada según la necesidad de cada alumno y cada materia.",
+    description: "El objetivo es conseguir que el alumno aproveche al máximo la clase con una atención individualizada según sus necesidades.",
     features: ["Grupos reducidos", "Atención individualizada", "Ambiente de estudio cercano", "Seguimiento personal"],
   },
   {
     id: "servicio-2",
     icon: "BookOpen",
     title: "Todas las asignaturas",
-    description: "Refuerzo escolar en todas las asignaturas, adaptado al ritmo de cada alumno para entender la materia y mejorar con seguridad.",
+    description: "Contamos con un equipo de profesionales titulados y especializados en las distintas áreas de conocimiento capacitados para resolver las dudas de los alumnos y ofrecerles apoyo en todas las materias y niveles educativos.",
     features: ["Todas las asignaturas", "Adaptado al ritmo del alumno", "Pruebas de acceso y Escuela de Adultos", "Seguimiento continuo"],
   },
   {
     id: "servicio-3",
     icon: "GraduationCap",
     title: "Primaria · ESO · Bachillerato",
-    description: "Acompañamiento académico desde Primaria hasta Bachillerato con explicaciones claras y apoyo constante en cada curso.",
+    description: "Nuestro equipo de maestros, graduados y licenciados especializados en las distintas etapas educativas, ofrecen un acompañamiento académico personalizado desde primaria hasta bachillerato. Nuestro objetivo es proporcionar explicaciones claras, resolver las dudas del alumnado y ofrecer un apoyo constante y adaptado a las necesidades de cada curso.",
     features: ["Primaria", "ESO", "Bachillerato", "Apoyo adaptado a cada etapa"],
   },
   {
@@ -154,6 +154,101 @@ export function ServicesSection({ config }) {
             })}
           </div>
         )}
+      </Container>
+    </Section>
+  );
+}
+
+export function EditorialSection({ config }) {
+  const {
+    sectionId = "lo-que-nos-hace-diferentes",
+    eyebrow = "Lo que nos hace diferente",
+    title = "Un proyecto educativo liderado por Lorena",
+    lead = "",
+    pillars = [],
+    offerTitle = "Nuestra oferta educativa",
+    offerLevels = [],
+    subjectsTitle = "Asignaturas",
+    subjects = [],
+    pauTitle = "Preparación para la PAU",
+    pauText = "",
+    pauClosing = "",
+  } = config || {};
+
+  return (
+    <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-[#FFF8F1]">
+      <Container>
+        <div className="max-w-4xl mx-auto text-center mb-12">
+          <p className="inline-flex items-center rounded-full bg-primary/10 px-4 py-2 text-sm font-bold tracking-[0.04em] text-primary mb-5 border border-primary/15">
+            {eyebrow}
+          </p>
+          <h2 id={`${sectionId}-heading`} className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-primary leading-tight mb-6">
+            {title}
+          </h2>
+          <p className="text-lg sm:text-xl text-[#1D4ED8] leading-relaxed font-medium">{lead}</p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-10">
+          {pillars.map((pillar, index) => {
+            const Icon = getIcon(pillar.icon, Sparkles);
+            const bullets = Array.isArray(pillar.bullets) ? pillar.bullets : [];
+            return (
+              <article key={`${pillar.title}-${index}`} className="bg-white rounded-2xl border border-orange-100 shadow-sm p-6 sm:p-8 h-full">
+                <div className="w-14 h-14 rounded-2xl bg-accent/15 flex items-center justify-center text-primary mb-5">
+                  <Icon className="w-7 h-7" aria-hidden="true" />
+                </div>
+                <h3 className="text-2xl font-heading font-bold text-primary mb-3">{pillar.title}</h3>
+                <p className="text-text-muted leading-relaxed text-base sm:text-lg">{pillar.description}</p>
+                {bullets.length > 0 && (
+                  <ul className="mt-5 space-y-3">
+                    {bullets.map((bullet, bIndex) => (
+                      <li key={`${pillar.title}-b-${bIndex}`} className="flex items-start gap-3 text-text">
+                        <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
+                        <span className="leading-relaxed font-medium">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <article className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+            <p className="text-sm font-bold tracking-[0.08em] uppercase text-accent-dark mb-3">Formación</p>
+            <h3 className="text-2xl sm:text-3xl font-heading font-bold text-primary mb-5">{offerTitle}</h3>
+            <ul className="space-y-3">
+              {offerLevels.map((item, index) => (
+                <li key={`level-${index}`} className="flex items-start gap-3 text-text">
+                  <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 pt-6 border-t border-gray-100">
+              <p className="text-sm font-bold tracking-[0.08em] uppercase text-accent-dark mb-3">{subjectsTitle}</p>
+              <div className="flex flex-wrap gap-2">
+                {subjects.map((subject, index) => (
+                  <span key={`subject-${index}`} className="inline-flex items-center rounded-full bg-primary/8 text-primary px-3 py-1.5 text-sm font-semibold border border-primary/10">
+                    {subject}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          <article className="bg-primary text-white rounded-2xl shadow-sm p-6 sm:p-8 flex flex-col justify-between border border-primary-dark/20">
+            <div>
+              <p className="text-sm font-bold tracking-[0.08em] uppercase text-accent-light mb-3">Objetivo PAU</p>
+              <h3 className="text-2xl sm:text-3xl font-heading font-bold text-white mb-5">{pauTitle}</h3>
+              <p className="text-white/90 text-lg leading-relaxed mb-6">{pauText}</p>
+            </div>
+            <div className="rounded-xl bg-white/10 border border-white/15 p-5">
+              <p className="text-xl sm:text-2xl font-heading font-bold text-white leading-snug">{pauClosing}</p>
+            </div>
+          </article>
+        </div>
       </Container>
     </Section>
   );

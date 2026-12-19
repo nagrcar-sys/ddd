@@ -6,7 +6,7 @@ export const businessConfig = {
     name: "Academia Fuenteamarga",
     tagline: "Aprende · Comprende · Avanza",
     sector: "academia",
-    logo: "/logo-fa.svg",
+    logo: "/images/logo-fuenteamarga.png",
     favicon: "/favicon.svg",
   },
   headerCTA: {
@@ -29,8 +29,9 @@ export const businessConfig = {
     { label: "Inicio", href: "#inicio" },
     { label: "Servicios", href: "#servicios" },
     { label: "Beneficios", href: "#beneficios" },
+    { label: "Diferenciales", href: "#lo-que-nos-hace-diferentes" },
     { label: "Galería", href: "#galeria" },
-    { label: "Testimonios", href: "#testimonios" },
+    { label: "Opiniones", href: "#testimonios" },
     { label: "Contacto", href: "#contacto" },
   ],
   socialLinks: {
@@ -57,7 +58,7 @@ export const businessConfig = {
       href: "#servicios",
     },
     badge: "¡ABIERTO! PLAZO DE MATRÍCULAS",
-    backgroundImage: null,
+    backgroundImage: "/images/hero-estudio.jpg",
     contactCard: {
       eyebrow: "¡PLAZAS LIMITADAS! RESERVA LA TUYA",
       title: "¿Necesitas apoyo con una asignatura?",
@@ -68,18 +69,22 @@ export const businessConfig = {
       linkText: "O solicítalo desde el formulario",
     },
     stats: [
-      { value: "5,0", label: "Estrellas en Google" },
-      { value: "41", label: "Reseñas de alumnos y familias" },
-      { value: "5", label: "Áreas y niveles de apoyo" },
-      { value: "Mañana y tarde", label: "Horarios flexibles" },
+      { value: "5,0", label: "Estrellas de Google" },
+      { value: "41", label: "Reseñas" },
+      { value: "+20 años", label: "Más de 20 años de experiencia" },
+      { value: "100%", label: "Atención personalizada" },
+      { value: "Cualificados", label: "Profesores cualificados por niveles y asignaturas" },
+      { value: "Mañana y tardes", label: "Horarios de mañana y tardes" },
+      { value: "Online", label: "Clases online" },
     ],
     trustIndicators: [
-      { icon: "GraduationCap", label: "Primaria, ESO, Bachillerato y PAU" },
-      { icon: "Users", label: "Grupos reducidos e individuales" },
+      { icon: "GraduationCap", label: "Profesores cualificados" },
+      { icon: "Users", label: "Grupos reducidos" },
+      { icon: "Target", label: "Resultados reales" },
       { icon: "Clock", label: "Horarios de mañana y tarde" },
-      { icon: "Star", label: "5,0 en Google con 41 reseñas" },
     ],
   },
+
   services: {
     title: "Clases y preparación adaptadas a ti",
     subtitle:
@@ -92,7 +97,7 @@ export const businessConfig = {
         icon: "Users",
         title: "Grupos reducidos e individuales",
         description:
-          "Clases particulares en grupos reducidos o atención individualizada según la necesidad de cada alumno y cada materia.",
+          "El objetivo es conseguir que el alumno aproveche al máximo la clase con una atención individualizada según sus necesidades.",
         features: [
           "Grupos reducidos",
           "Atención individualizada",
@@ -105,7 +110,7 @@ export const businessConfig = {
         icon: "BookOpen",
         title: "Todas las asignaturas",
         description:
-          "Refuerzo escolar en todas las asignaturas, adaptado al ritmo de cada alumno para entender la materia y mejorar con seguridad.",
+          "Contamos con un equipo de profesionales titulados y especializados en las distintas áreas de conocimiento capacitados para resolver las dudas de los alumnos y ofrecerles apoyo en todas las materias y niveles educativos.",
         features: [
           "Todas las asignaturas",
           "Adaptado al ritmo del alumno",
@@ -118,7 +123,7 @@ export const businessConfig = {
         icon: "GraduationCap",
         title: "Primaria · ESO · Bachillerato",
         description:
-          "Acompañamiento académico desde Primaria hasta Bachillerato con explicaciones claras y apoyo constante en cada curso.",
+          "Nuestro equipo de maestros, graduados y licenciados especializados en las distintas etapas educativas, ofrecen un acompañamiento académico personalizado desde primaria hasta bachillerato. Nuestro objetivo es proporcionar explicaciones claras, resolver las dudas del alumnado y ofrecer un apoyo constante y adaptado a las necesidades de cada curso.",
         features: [
           "Primaria",
           "ESO",
@@ -154,6 +159,7 @@ export const businessConfig = {
       },
     ],
   },
+
   benefits: {
     title: "Más que clases, formamos futuro",
     subtitle:
@@ -220,6 +226,57 @@ export const businessConfig = {
       },
     ],
   },
+  editorial: {
+    sectionId: "lo-que-nos-hace-diferentes",
+    eyebrow: "Lo que nos hace diferente",
+    title: "Un proyecto educativo liderado por Lorena",
+    lead:
+      "Nuestro centro está liderado por Lorena, profesor con más de 20 años de experiencia en el ámbito de la enseñanza y una gran vocación por la educación. Nuestro principal compromiso es ofrecer una formación de calidad, acompañando a cada alumno en su aprendizaje y ayudándole a desarrollar todo su potencial.",
+    pillars: [
+      {
+        icon: "HeartHandshake",
+        title: "Atención cercana y seguimiento personalizado",
+        description:
+          "Realizamos un seguimiento personalizado de cada alumno, con una atención cercana que permite detectar dificultades, reforzar contenidos y acompañar su progreso en cada etapa.",
+      },
+      {
+        icon: "Clock",
+        title: "Flexibilidad y adaptación a cada familia",
+        description:
+          "Nos adaptamos a las necesidades de cada familia para facilitar la conciliación y la constancia en el estudio.",
+        bullets: [
+          "Horario de mañana y tarde",
+          "Flexibilidad en la organización",
+          "Formación de grupos adaptados",
+        ],
+      },
+    ],
+    offerTitle: "Nuestra oferta educativa",
+    offerLevels: [
+      "Educación infantil y primaria",
+      "Educación secundaria",
+      "Bachillerato",
+      "Preparación de pruebas de acceso",
+      "Preparación para la PAU",
+      "Apoyo para estudios universitarios",
+    ],
+    subjectsTitle: "Asignaturas",
+    subjects: [
+      "Matemáticas",
+      "Biología",
+      "Ciencias generales",
+      "Física",
+      "Química",
+      "Lengua",
+      "Otras materias",
+    ],
+    pauTitle: "Preparación para la PAU",
+    pauText:
+      "Contamos con más de 20 años de experiencia preparando a alumnos para superar la PAU con seguridad y buenos resultados.",
+    pauClosing:
+      "Tu futuro empieza con una buena preparación. ¡Aprende con nosotros y trabaja por tus sueños!",
+  },
+
   gallery: {
     title: "Aprende en un entorno cercano",
     subtitle:
