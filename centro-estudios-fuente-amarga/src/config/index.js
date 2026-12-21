@@ -8,7 +8,7 @@ export { themePresets, createTheme, generateCSSVariables };
 const ACTIVE_PRESET = 'academia';
 
 // Identidad oficial Academia Fuenteamarga: azul profundo + naranja corporativo.
-// Sistema 2026: superficies c?lidas estratificadas, editorial humano, contraste alto y ritmo amplio.
+// Sistema 2026: superficies cálidas estratificadas, editorial humano, contraste alto y ritmo amplio.
 export const theme = createTheme(ACTIVE_PRESET, {
   colors: {
     primary: '#0B2D71',
@@ -16,7 +16,7 @@ export const theme = createTheme(ACTIVE_PRESET, {
     primaryDark: '#082257',
     accent: '#F5821F',
     accentLight: '#FFA44D',
-    accentDark: '#C45E0A',
+    accentDark: '#B45309',
     surface: '#FAF8F5',
     surfaceDark: '#F1EEEA',
     background: '#FFFCF9',

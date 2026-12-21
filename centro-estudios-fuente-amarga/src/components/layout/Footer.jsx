@@ -12,6 +12,7 @@ const Footer = ({ config }) => {
   const hours = businessConfig.contact?.hours || "";
   const socialLinks = businessConfig.socialLinks || {};
   const legalLinks = businessConfig.legalLinks || [];
+  const legalNote = businessConfig.legalNote || "";
   const navigation = businessConfig.navigation || [];
 
   const currentYear = new Date().getFullYear();
@@ -117,21 +118,23 @@ const Footer = ({ config }) => {
               <h3 className="font-heading font-semibold text-lg mb-4">Información</h3>
               {legalLinks.length > 0 ? (
                 <nav aria-label="Enlaces legales">
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-3">
                     {legalLinks.map((link) => {
                       const external = isExternalHref(link.href);
                       return (
-                        <li key={`${link.href}-${link.label}`}>
+                        <li key={`${link.href}-${link.label}`} id={link.id} className="scroll-mt-24">
                           <a href={link.href} className="text-gray-300 hover:text-white transition-colors" {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                             {link.label}
                           </a>
+                          {link.pending && <span className="block text-xs text-gray-300/80 mt-0.5">Pendiente de revisión legal final</span>}
                         </li>
                       );
                     })}
                   </ul>
+                  {legalNote && <p className="mt-4 text-xs text-gray-300 leading-relaxed">{legalNote}</p>}
                 </nav>
               ) : (
-                <p className="text-gray-400 text-sm leading-relaxed">Atención personalizada y profesional. Escríbenos o llámanos y te orientamos sin compromiso.</p>
+                <p className="text-gray-400 text-sm leading-relaxed">Atención personalizada y profesional en Chiclana de la Frontera. Escríbenos o llámanos y te orientamos sin compromiso.</p>
               )}
             </div>
           </div>
@@ -139,7 +142,7 @@ const Footer = ({ config }) => {
           <div className="mt-12 pt-8 border-t border-white/10">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <p className="text-gray-400 text-sm text-center sm:text-left">© {currentYear} {businessName}. Todos los derechos reservados.</p>
-              <p className="text-gray-500 text-sm">{tagline}</p>
+              <p className="text-gray-400 text-sm">{tagline}</p>
             </div>
           </div>
         </div>

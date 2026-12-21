@@ -8,11 +8,11 @@ const FALLBACK_SERVICES = [
   {
     id: "servicio-1",
     icon: "Users",
-    eyebrow: "Atenci?n cercana",
+    eyebrow: "Atención cercana",
     title: "Grupos reducidos e individuales",
     description:
-      "El objetivo es conseguir que el alumno aproveche al m?ximo la clase con una atenci?n individualizada seg?n sus necesidades.",
-    features: ["Grupos reducidos", "Atenci?n individualizada", "Ambiente de estudio cercano", "Seguimiento personal"],
+      "El objetivo es conseguir que el alumno aproveche al máximo la clase con una atención individualizada según sus necesidades.",
+    features: ["Grupos reducidos", "Atención individualizada", "Ambiente de estudio cercano", "Seguimiento personal"],
     cta: { label: "Reservar plaza", value: "grupos-individual" },
   },
   {
@@ -21,9 +21,9 @@ const FALLBACK_SERVICES = [
     eyebrow: "Apoyo integral",
     title: "Todas las asignaturas",
     description:
-      "Contamos con un equipo de profesionales titulados y especializados en las distintas ?reas de conocimiento capacitados para resolver las dudas de los alumnos y ofrecerles apoyo en todas las materias y niveles educativos.",
+      "Contamos con un equipo de profesionales titulados y especializados en las distintas áreas de conocimiento capacitados para resolver las dudas de los alumnos y ofrecerles apoyo en todas las materias y niveles educativos.",
     features: ["Todas las asignaturas", "Adaptado al ritmo del alumno", "Pruebas de acceso y Escuela de Adultos", "Seguimiento continuo"],
-    cta: { label: "Pedir informaci?n", value: "pruebas-acceso-adultos" },
+    cta: { label: "Pedir información", value: "pruebas-acceso-adultos" },
   },
   {
     id: "servicio-3",
@@ -31,7 +31,7 @@ const FALLBACK_SERVICES = [
     eyebrow: "Etapas educativas",
     title: "Primaria, ESO y Bachillerato",
     description:
-      "Nuestro equipo de maestros, graduados y licenciados especializados en las distintas etapas educativas ofrece acompa?amiento acad?mico personalizado desde primaria hasta bachillerato.",
+      "Nuestro equipo de maestros, graduados y licenciados especializados en las distintas etapas educativas ofrece acompañamiento académico personalizado desde primaria hasta bachillerato.",
     features: ["Primaria", "ESO", "Bachillerato", "Apoyo adaptado a cada etapa"],
     cta: { label: "Ver opciones", value: "primaria-eso-bachillerato" },
   },
@@ -39,20 +39,20 @@ const FALLBACK_SERVICES = [
     id: "servicio-4",
     icon: "Target",
     eyebrow: "Objetivo nota",
-    title: "Asignaturas espec?ficas de la PAU",
+    title: "Asignaturas específicas de la PAU",
     description:
-      "Preparaci?n de asignaturas espec?ficas de la PAU (Selectividad) para reforzar lo importante y alcanzar la nota objetivo.",
-    features: ["Asignaturas espec?ficas de la PAU", "Refuerzo de contenidos clave", "Resoluci?n de dudas", "Enfoque en la nota objetivo"],
+      "Preparación de asignaturas específicas de la PAU (Selectividad) para reforzar lo importante y alcanzar la nota objetivo.",
+    features: ["Asignaturas específicas de la PAU", "Refuerzo de contenidos clave", "Resolución de dudas", "Enfoque en la nota objetivo"],
     cta: { label: "Preparar la PAU", value: "pau" },
   },
   {
     id: "servicio-5",
     icon: "Clock",
     eyebrow: "Flexibilidad real",
-    title: "Horarios de ma?ana y tarde",
+    title: "Horarios de mañana y tarde",
     description:
       "Flexibilidad horaria para compatibilizar el estudio con el instituto, el trabajo u otras actividades. Consulta la disponibilidad.",
-    features: ["Turnos de ma?ana y tarde", "Clases online", "Flexibilidad seg?n disponibilidad", "Consulta por WhatsApp o tel?fono"],
+    features: ["Turnos de mañana y tarde", "Clases online", "Flexibilidad según disponibilidad", "Consulta por WhatsApp o teléfono"],
     cta: { label: "Consultar horarios", value: "horario" },
   },
 ];
@@ -82,6 +82,7 @@ function selectService(value) {
   if (select) {
     select.value = value;
     select.dispatchEvent(new Event('change', { bubbles: true }));
+    requestAnimationFrame(() => select.focus({ preventScroll: true }));
   }
 }
 
@@ -119,7 +120,7 @@ export function ServicesSection({ config }) {
                     <div className="w-12 h-12 rounded-xl bg-primary/[0.06] border border-primary/8 flex items-center justify-center text-primary flex-shrink-0">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark/90">{service.eyebrow}</p>
+                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark">{service.eyebrow}</p>
                   </div>
                   <span className="text-xs font-medium tabular-nums text-text-muted/60 pt-1">0{index + 1}</span>
                 </div>
@@ -147,10 +148,16 @@ export function ServicesSection({ config }) {
                 <div className="mt-7 pt-5 border-t border-primary/[0.07] flex items-center justify-between gap-4">
                   <a
                     href="#contacto"
-                    onClick={(e) => { if (service.cta?.value) { e.preventDefault(); selectService(service.cta.value); document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }}
+                    onClick={(e) => {
+                      if (!service.cta?.value) return;
+                      e.preventDefault();
+                      selectService(service.cta.value);
+                      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+                      document.getElementById('contacto')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                    }}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-light transition-colors group/link"
                   >
-                    {service.cta?.label || 'Solicitar informaci?n'}
+                    {service.cta?.label || 'Solicitar información'}
                     <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
                   </a>
                   <span className="text-xs text-text-muted">Presencial / online</span>
@@ -177,7 +184,7 @@ export function EditorialSection({ config }) {
     offerLevels = [],
     subjectsTitle = "Asignaturas",
     subjects = [],
-    pauTitle = "Preparaci?n para la PAU",
+    pauTitle = "Preparación para la PAU",
     pauText = "",
     pauClosing = "",
   } = config || {};
@@ -187,7 +194,7 @@ export function EditorialSection({ config }) {
       <Container size="2xl">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <p className="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-accent-dark/90 mb-5">
+            <p className="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-accent-dark mb-5">
               <span className="w-8 h-px bg-accent" aria-hidden="true" />
               {eyebrow}
             </p>
@@ -231,7 +238,7 @@ export function EditorialSection({ config }) {
             <article className="bg-white rounded-2xl border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] p-6 sm:p-8 lg:p-9">
               <div className="flex flex-wrap items-start justify-between gap-4 mb-7">
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark/90 mb-3">Formaci?n</p>
+                  <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">Formación</p>
                   <h3 className="text-2xl sm:text-3xl font-heading font-bold text-primary tracking-tight">{offerTitle}</h3>
                 </div>
                 {onlineNote && (
@@ -251,7 +258,7 @@ export function EditorialSection({ config }) {
               </ul>
 
               <div className="mt-8 pt-7 border-t border-primary/[0.08]">
-                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark/90 mb-4">{subjectsTitle}</p>
+                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-4">{subjectsTitle}</p>
                 <div className="flex flex-wrap gap-2">
                   {subjects.map((subject, index) => (
                     <span key={`subject-${index}`} className="inline-flex items-center rounded-full bg-surface text-text-light px-3.5 py-1.5 text-sm border border-primary/[0.07]">
@@ -274,7 +281,7 @@ export function EditorialSection({ config }) {
                     {pauClosing}
                   </p>
                   <a href="#contacto" className="inline-flex items-center gap-2 text-sm font-semibold text-accent-light hover:text-white transition-colors whitespace-nowrap">
-                    Consultar preparaci?n
+                    Consultar preparación
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -293,7 +300,7 @@ export function BenefitsSection({ config }) {
   return (
     <>
       <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-background">
-        <SectionHeader eyebrow="M?todo y acompa?amiento" title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" />
+        <SectionHeader eyebrow="Método y acompañamiento" title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" />
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-10">
             {items.map((benefit, index) => {
@@ -320,7 +327,7 @@ export function BenefitsSection({ config }) {
           <Container>
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-start">
               <div className="lg:col-span-4">
-                <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-accent-dark/90 mb-4">Confianza local</p>
+                <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-accent-dark mb-4">Confianza local</p>
                 <h2 id="diferenciadores-heading" className="text-2xl sm:text-3xl font-heading font-bold text-primary tracking-tight leading-tight mb-4">{differentiatorsTitle}</h2>
                 {differentiatorsSubtitle && <p className="text-text-muted leading-relaxed">{differentiatorsSubtitle}</p>}
               </div>

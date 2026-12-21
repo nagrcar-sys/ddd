@@ -95,7 +95,7 @@ export const businessConfig = {
       {
         id: "servicio-1",
         icon: "Users",
-        eyebrow: "Atenci?n cercana",
+        eyebrow: "Atención cercana",
         title: "Grupos reducidos e individuales",
         description:
           "El objetivo es conseguir que el alumno aproveche al máximo la clase con una atención individualizada según sus necesidades.",
@@ -120,11 +120,12 @@ export const businessConfig = {
           "Pruebas de acceso y Escuela de Adultos",
           "Seguimiento continuo",
         ],
-        cta: { label: "Pedir informaci?n", value: "pruebas-acceso-adultos" },
+        cta: { label: "Pedir información", value: "pruebas-acceso-adultos" },
       },
       {
         id: "servicio-3",
         icon: "GraduationCap",
+        eyebrow: "Etapas educativas",
         title: "Primaria · ESO · Bachillerato",
         description:
           "Nuestro equipo de maestros, graduados y licenciados especializados en las distintas etapas educativas, ofrecen un acompañamiento académico personalizado desde primaria hasta bachillerato. Nuestro objetivo es proporcionar explicaciones claras, resolver las dudas del alumnado y ofrecer un apoyo constante y adaptado a las necesidades de cada curso.",
@@ -139,6 +140,7 @@ export const businessConfig = {
       {
         id: "servicio-4",
         icon: "Target",
+        eyebrow: "Objetivo nota",
         title: "Asignaturas específicas de la PAU",
         description:
           "Preparación de asignaturas específicas de la PAU (Selectividad) para reforzar lo importante y alcanzar la nota objetivo.",
@@ -153,6 +155,7 @@ export const businessConfig = {
       {
         id: "servicio-5",
         icon: "Clock",
+        eyebrow: "Flexibilidad real",
         title: "Horarios de mañana y tarde",
         description:
           "Flexibilidad horaria para compatibilizar el estudio con el instituto, el trabajo u otras actividades. Consulta la disponibilidad.",
@@ -163,6 +166,7 @@ export const businessConfig = {
           "Compatibilidad con tu rutina",
           "Consulta tramos por WhatsApp o teléfono",
         ],
+        cta: { label: "Consultar horarios", value: "horario" },
       },
     ],
   },
@@ -285,6 +289,8 @@ export const businessConfig = {
       "Tu futuro empieza con una buena preparación. ¡Aprende con nosotros y trabaja por tus sueños!",
   },
 
+  // Slots de fotografía real: sustituye `src` por /images/gallery/<slug>.jpg manteniendo `category`, `title` y `alt`.
+  // `photoSlot` documenta el hueco editorial (aulas, equipo, centro); los filtros de la galería siguen usando solo `category`.
   gallery: {
     title: "Aprende en un entorno cercano",
     subtitle:
@@ -296,6 +302,7 @@ export const businessConfig = {
     items: [
       {
         id: 1,
+        photoSlot: "aulas",
         src: "/gallery/eso.svg",
         alt: "Ilustración de refuerzo escolar para Primaria, ESO y Bachillerato",
         category: "Niveles",
@@ -324,6 +331,7 @@ export const businessConfig = {
       },
       {
         id: 5,
+        photoSlot: "equipo",
         src: "/gallery/equipo.svg",
         alt: "Ilustración de profesores cualificados y grupos reducidos",
         category: "Equipo",
@@ -331,6 +339,7 @@ export const businessConfig = {
       },
       {
         id: 6,
+        photoSlot: "centro",
         src: "/gallery/centro.svg",
         alt: "Ilustración de Academia Fuenteamarga en Chiclana de la Frontera",
         category: "Centro",
@@ -363,7 +372,7 @@ export const businessConfig = {
         name: "Joseda Martinez",
         date: "Hace un año",
         rating: 5,
-        text: "Muy buen lugar para estudiar, aprender y conocer más temas de estudio. Muy amplio en conocimiento y mis 10 para Academia Fuente amarga",
+        text: "Muy buen lugar para estudiar, aprender y conocer más temas de estudio. Muy amplio en conocimiento; un 10 para Academia Fuenteamarga.",
         sourceLabel: "Reseña en Google",
       },
       {
@@ -371,7 +380,7 @@ export const businessConfig = {
         name: "Mario Vilaplana González",
         date: "Hace un año",
         rating: 5,
-        text: "2 años en el centro y más contento imposible, 1º de bachillerato habría sido imposible sin venir.",
+        text: "2 años en el centro y más contento imposible; 1º de Bachillerato habría sido imposible sin venir.",
         sourceLabel: "Reseña en Google",
       },
       {
@@ -379,7 +388,7 @@ export const businessConfig = {
         name: "Rodrigo Moreno Estrada",
         date: "Hace un año",
         rating: 5,
-        text: "muy buen trato y sobre todo muy buena formación profesional de los docentes",
+        text: "Muy buen trato y, sobre todo, muy buena formación profesional de los docentes.",
         sourceLabel: "Reseña en Google",
       },
       {
@@ -392,10 +401,10 @@ export const businessConfig = {
       },
       {
         id: 6,
-        name: "Diego manuel Rodríguez Gallardo",
+        name: "Diego Manuel Rodríguez Gallardo",
         date: "Hace un año",
         rating: 5,
-        text: "Es un sitio dónde se estudia bien y te ayudan mucho en los estudios y en la tarea te hacen entender cualquier cosa sea como sea",
+        text: "Es un sitio donde se estudia bien, te ayudan mucho en los estudios y en las tareas, y te hacen entender cualquier cosa.",
         sourceLabel: "Reseña en Google",
       },
       {
@@ -411,7 +420,7 @@ export const businessConfig = {
         name: "Dario Patrón Marín",
         date: "Hace un año",
         rating: 5,
-        text: "He aprendido mucho el tiempo que he estado aquí.Y es muy buena academia.",
+        text: "He aprendido mucho el tiempo que he estado aquí. Es muy buena academia.",
         sourceLabel: "Reseña en Google",
       },
       {
@@ -419,12 +428,12 @@ export const businessConfig = {
         name: "Francisco Jose Carrasco Rodriguez",
         date: "Hace un año",
         rating: 5,
-        text: "Perfecto para aprender física, muy buena atención",
+        text: "Perfecto para aprender Física, muy buena atención.",
         sourceLabel: "Reseña en Google",
       },
       {
         id: 10,
-        name: "paula rodriguez manero",
+        name: "Paula Rodriguez Manero",
         date: "Hace un año",
         rating: 5,
         text: "Excelente academia y muy buenos profesores.",
@@ -435,7 +444,7 @@ export const businessConfig = {
         name: "Mario Mota Estrada",
         date: "Hace un año",
         rating: 5,
-        text: "Muy buenas maestras y enseñan muy bien",
+        text: "Muy buenas maestras y enseñan muy bien.",
         sourceLabel: "Reseña en Google",
       },
       {
@@ -443,7 +452,7 @@ export const businessConfig = {
         name: "Hugo Mora novoa",
         date: "Hace un año",
         rating: 5,
-        text: "Me va súper bien y gracias a las clases apruebo",
+        text: "Me va súper bien y, gracias a las clases, apruebo.",
         sourceLabel: "Reseña en Google",
       },
     ],
@@ -519,6 +528,12 @@ export const businessConfig = {
       },
     ],
   },
+  legalLinks: [
+    { id: "aviso-legal", label: "Aviso legal", href: "#aviso-legal", pending: true },
+    { id: "privacidad", label: "Privacidad", href: "#privacidad", pending: true },
+    { id: "cookies", label: "Cookies", href: "#cookies", pending: true },
+  ],
+  legalNote: "Aviso legal, privacidad y cookies pendientes de revisión legal final.",
   seo: {
     title: "Academia Fuenteamarga | Clases particulares en Chiclana de la Frontera",
     description:

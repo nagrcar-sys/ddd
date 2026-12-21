@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Expand, ChevronLeft, ChevronRight, X, ImagePlus } from "lucide-react";
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import Button from "../components/ui/Button";
@@ -26,12 +26,19 @@ export function GallerySection({ config }) {
   const prevImage = () => visibleItems.length && showAt((currentIndex - 1 + visibleItems.length) % visibleItems.length);
   const changeCategory = (category) => { setActiveCategory(category); setCurrentIndex(0); closeLightbox(); };
 
+  useEffect(() => {
+    if (!selectedImage) return undefined;
+    const onKeyDown = (event) => { if (event.key === "Escape") closeLightbox(); };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [selectedImage]);
+
   return (
     <>
       <Section id={sectionId} className={`bg-[#FBF9F6] ${className}`} aria-labelledby={`${sectionId}-heading`}>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 sm:mb-12">
           <SectionHeader
-            eyebrow="El centro y su m?todo"
+            eyebrow="El centro y su método"
             title={title}
             subtitle={subtitle}
             titleId={`${sectionId}-heading`}
@@ -47,7 +54,7 @@ export function GallerySection({ config }) {
         </div>
 
         {categories.length > 1 && (
-          <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filtrar por categor?a">
+          <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filtrar por categoría">
             {["Todos", ...categories].map((cat) => (
               <button
                 key={cat}
@@ -72,6 +79,7 @@ export function GallerySection({ config }) {
                 key={image.id || index}
                 className={`group relative overflow-hidden rounded-2xl cursor-pointer bg-[#F0EBE4] border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${span}`}
                 role="button"
+                data-photo-slot={image.photoSlot || undefined}
                 onClick={() => openLightbox(index)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -85,11 +93,11 @@ export function GallerySection({ config }) {
                 <div className={`relative ${featured ? "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[34rem]" : "aspect-[4/3]"}`}>
                   <img
                     src={image.src}
-                    alt={image.alt || image.title || "Imagen de la galer?a"}
+                    alt={image.alt || image.title || "Imagen de la galería"}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/75 via-primary-dark/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A234F]/85 via-[#0A234F]/20 to-transparent" aria-hidden="true" />
                   <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                     {image.category && (
                       <span className="inline-flex items-center text-[11px] font-semibold text-white/90 mb-2 uppercase tracking-[0.16em]">
@@ -98,7 +106,7 @@ export function GallerySection({ config }) {
                     )}
                     {image.title && <h3 className="text-white font-heading font-semibold text-xl sm:text-2xl leading-tight tracking-tight max-w-[18ch]">{image.title}</h3>}
                   </div>
-                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0A234F]/75 border border-white/35 flex items-center justify-center text-white shadow-sm transition-colors duration-200 group-hover:bg-[#0A234F] group-focus-visible:bg-[#0A234F] group-focus-visible:ring-2 group-focus-visible:ring-white" aria-hidden="true">
                     <Expand className="w-5 h-5" aria-hidden="true" />
                   </div>
                 </div>
@@ -109,7 +117,7 @@ export function GallerySection({ config }) {
 
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-primary/[0.08] pt-6">
           <p className="text-sm text-text-muted max-w-xl leading-relaxed">
-            Mostramos ilustraciones de apoyo mientras incorporamos fotograf?a real de aulas y sesiones. La estructura ya est? lista para sustituirlas sin tocar el dise?o.
+            Mostramos ilustraciones de apoyo mientras incorporamos fotografía real de aulas y sesiones. La estructura ya está lista para sustituirlas sin tocar el diseño.
           </p>
           {cta?.text && cta?.href && (
             <Button asChild variant="outline" size="md" className="self-start sm:self-auto">

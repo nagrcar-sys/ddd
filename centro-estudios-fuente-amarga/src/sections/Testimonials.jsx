@@ -7,7 +7,7 @@ import { isExternalHref } from "../lib/utils";
 function Stars({ rating = 5 }) {
   const safe = Math.max(0, Math.min(5, Number(rating) || 0));
   return (
-    <div className="flex items-center gap-1" aria-label={`Valoraci?n: ${safe} de 5`}>
+    <div className="flex items-center gap-1" aria-label={`Valoración: ${safe} de 5`}>
       {[...Array(5)].map((_, i) => (
         <Star key={i} className={i < safe ? "w-4 h-4 text-accent fill-current" : "w-4 h-4 text-gray-200"} aria-hidden="true" />
       ))}
@@ -36,7 +36,7 @@ function TestimonialCard({ t }) {
           <div className="min-w-0">
             <h4 className="font-semibold text-text leading-tight whitespace-normal break-words [overflow-wrap:anywhere]">{t.name}</h4>
             {(t.role || t.location || t.date) && (
-              <p className="text-xs sm:text-sm text-text-muted mt-0.5 whitespace-normal break-words [overflow-wrap:anywhere]">{[t.role, t.location, t.date].filter(Boolean).join(" ? ")}</p>
+              <p className="text-xs sm:text-sm text-text-muted mt-0.5 whitespace-normal break-words [overflow-wrap:anywhere]">{[t.role, t.location, t.date].filter(Boolean).join(" · ")}</p>
             )}
           </div>
         </div>
@@ -44,13 +44,13 @@ function TestimonialCard({ t }) {
       </div>
       <Stars rating={t.rating ?? 5} />
       <blockquote className="mt-4 flex-1 min-w-0">
-        <p className="text-text-muted leading-relaxed text-[15px] whitespace-normal break-words [overflow-wrap:anywhere]">?{t.text}?</p>
+        <p className="text-text-muted leading-relaxed text-[15px] whitespace-normal break-words [overflow-wrap:anywhere]">“{t.text}”</p>
       </blockquote>
       <div className="pt-4 mt-5 border-t border-primary/[0.07] flex items-center justify-between gap-3 text-xs sm:text-sm min-w-0">
         <span className="text-text-muted whitespace-normal break-words [overflow-wrap:anywhere]">{t.project || "Alumno/Familia"}</span>
         <span className="inline-flex items-center gap-1.5 text-primary font-medium whitespace-nowrap">
           <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-          {t.sourceLabel || "Rese?a en Google"}
+          {t.sourceLabel || "Reseña en Google"}
         </span>
       </div>
     </article>
@@ -60,7 +60,7 @@ function TestimonialCard({ t }) {
 export function TestimonialsSection({ config }) {
   const {
     title = "Lo que dicen nuestros clientes",
-    subtitle = "La confianza de quienes ya nos eligieron es nuestra mejor carta de presentaci?n.",
+    subtitle = "La confianza de quienes ya nos eligieron es nuestra mejor carta de presentación.",
     testimonials = [],
     items = [],
     className = "",
@@ -68,7 +68,7 @@ export function TestimonialsSection({ config }) {
     cta,
     summary,
     googleReviewsUrl,
-    googleReviewsLabel = "Ver todas las rese?as en Google",
+    googleReviewsLabel = "Ver todas las reseñas en Google",
   } = config || {};
 
   const list = Array.isArray(items) && items.length ? items : testimonials;
@@ -124,7 +124,7 @@ export function TestimonialsSection({ config }) {
                   ))}
                 </div>
                 <p className="text-base font-semibold text-primary tabular-nums">
-                  {summary.ratingLabel || "5,0"} <span className="text-text-muted font-medium text-sm">? {summary.countLabel || "41 rese?as en Google Maps"}</span>
+                  {summary.ratingLabel || "5,0"} <span className="text-text-muted font-medium text-sm">· {summary.countLabel || "41 reseñas en Google Maps"}</span>
                 </p>
               </div>
               {summary.note && <p className="text-xs text-text-muted max-w-[28rem]">{summary.note}</p>}
@@ -137,11 +137,11 @@ export function TestimonialsSection({ config }) {
         {safeList.length > 0 && (
           <div>
             <div className="mb-5 flex items-center justify-between gap-4">
-              <p className="text-sm text-text-muted">Desliza para leer m?s experiencias.</p>
+              <p className="text-sm text-text-muted">Desliza para leer más experiencias.</p>
               <div className="hidden md:flex items-center gap-2">
                 <button
                   type="button"
-                  aria-label="Ver rese?as anteriores"
+                  aria-label="Ver reseñas anteriores"
                   aria-controls="reviews-carousel"
                   onClick={() => scrollByCard(-1)}
                   disabled={!canScrollLeft}
@@ -151,7 +151,7 @@ export function TestimonialsSection({ config }) {
                 </button>
                 <button
                   type="button"
-                  aria-label="Ver siguientes rese?as"
+                  aria-label="Ver siguientes reseñas"
                   aria-controls="reviews-carousel"
                   onClick={() => scrollByCard(1)}
                   disabled={!canScrollRight}
@@ -168,7 +168,7 @@ export function TestimonialsSection({ config }) {
               onScroll={updateScrollState}
               className="reviews-scroll flex items-stretch snap-x snap-mandatory gap-4 sm:gap-5 overflow-x-auto scroll-smooth pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
               role="region"
-              aria-label="Rese?as de Google Maps de Academia Fuenteamarga"
+              aria-label="Reseñas de Google Maps de Academia Fuenteamarga"
               tabIndex={0}
             >
               {safeList.map((t, i) => (
