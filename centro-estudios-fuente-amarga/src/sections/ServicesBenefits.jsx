@@ -82,8 +82,9 @@ function selectService(value) {
   if (select) {
     select.value = value;
     select.dispatchEvent(new Event('change', { bubbles: true }));
-    requestAnimationFrame(() => select.focus({ preventScroll: true }));
   }
+  const form = document.querySelector('#contacto form');
+  if (form) requestAnimationFrame(() => form.focus({ preventScroll: true }));
 }
 
 export function ServicesSection({ config }) {

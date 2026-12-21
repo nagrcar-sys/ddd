@@ -105,8 +105,8 @@ export function ContactSection({ config }) {
   return (
     <Section id={sectionId} className={`bg-[#F7F4EF] ${className}`} aria-labelledby={`${sectionId}-heading`}>
       <Container size="2xl">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+          <div className="w-full min-w-0">
             <SectionHeader eyebrow="Contacto y reserva" title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" className="mb-8" />
             <div className="space-y-3 mb-8">
 
@@ -172,8 +172,8 @@ export function ContactSection({ config }) {
             )}
           </div>
 
-          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-sm">
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <div className="w-full min-w-0 bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-sm">
+            <form onSubmit={handleSubmit} className="w-full min-w-0 space-y-5 focus:outline-none" tabIndex={-1} noValidate>
               {submitStatus === "success" && (
                 <div className="flex items-start gap-3 p-4 rounded-xl bg-green-50 border border-green-200" role="alert">
                   <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -200,9 +200,9 @@ export function ContactSection({ config }) {
                 </div>
               )}
 
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {formFields.filter((f) => f.type !== "textarea").map((field) => (
-                  <div key={field.name} className={(field.fullWidth || field.type === "select") ? "sm:col-span-2" : ""}>
+                  <div key={field.name} className={`w-full min-w-0 ${field.fullWidth ? "sm:col-span-2" : ""}`}>
                     {field.type === "select" ? (
                       <Select
                         label={field.label}
@@ -213,6 +213,7 @@ export function ContactSection({ config }) {
                         error={touched[field.name] ? errors[field.name] : undefined}
                         options={field.options}
                         required={field.required}
+                        className="w-full min-w-0"
                       />
                     ) : (
                       <Input
@@ -225,6 +226,7 @@ export function ContactSection({ config }) {
                         error={touched[field.name] ? errors[field.name] : undefined}
                         placeholder={field.placeholder}
                         required={field.required}
+                        className="w-full min-w-0"
                       />
                     )}
                   </div>
@@ -242,6 +244,7 @@ export function ContactSection({ config }) {
                   error={touched[field.name] ? errors[field.name] : undefined}
                   placeholder={field.placeholder}
                   required={field.required}
+                  className="min-h-[120px] w-full resize-y"
                   rows={field.rows || 5}
                 />
               ))}
@@ -250,7 +253,7 @@ export function ContactSection({ config }) {
                 <p className="text-text-muted text-sm">Configura los campos del formulario en la configuración del negocio.</p>
               )}
 
-              <Button type="submit" variant="primary" size="lg" className="w-full" isLoading={submitStatus === "submitting"} leftIcon={submitStatus !== "submitting" ? <Send className="w-5 h-5" aria-hidden="true" /> : undefined}>
+              <Button type="submit" variant="primary" size="lg" className="w-full min-w-0" isLoading={submitStatus === "submitting"} leftIcon={submitStatus !== "submitting" ? <Send className="w-5 h-5" aria-hidden="true" /> : undefined}>
                 {submitStatus === "submitting" ? "Enviando..." : submitLabel}
               </Button>
 
