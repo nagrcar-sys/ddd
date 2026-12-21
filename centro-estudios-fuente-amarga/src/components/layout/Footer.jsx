@@ -29,14 +29,14 @@ const Footer = ({ config }) => {
   const socialIconFallback = { facebook: Facebook, instagram: Instagram, twitter: Twitter, linkedin: Linkedin, youtube: Youtube };
 
   return (
-    <footer className="bg-text text-white" role="contentinfo">
+    <footer className="bg-[#0A234F] text-white" role="contentinfo">
       <Container>
         <div className="py-14 lg:py-20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
             <div className="lg:col-span-1">
               <div className="flex items-center gap-3 mb-4">
                 {businessConfig.identity?.logo ? (
-                  <img src={businessConfig.identity.logo} alt={`${businessName} - Logo`} className="h-16 sm:h-20 w-auto max-w-[240px] flex-shrink-0 object-contain bg-white/95 rounded-xl p-2" />
+                  <img src={businessConfig.identity.logo} alt={`${businessName} - Logo`} className="h-14 sm:h-16 w-auto max-w-[220px] flex-shrink-0 object-contain bg-white rounded-lg p-2" />
                 ) : (
                   <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
                     <span className="text-white font-heading font-bold text-xl">{(businessName || "A").charAt(0)}</span>

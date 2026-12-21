@@ -114,6 +114,27 @@ function App() {
         </main>
 
         <Footer config={businessConfig} />
+
+        {/* Mobile quick actions (conversion) */}
+        <div className="fixed inset-x-0 bottom-0 z-40 sm:hidden border-t border-primary/10 bg-white/95 backdrop-blur-md px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] shadow-[0_-8px_24px_-16px_rgba(16,32,58,0.25)]">
+          <div className="grid grid-cols-2 gap-3">
+            <a
+              href={cleanText(businessConfig.contact?.whatsappUrl, "#contacto")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center min-h-[48px] rounded-lg bg-primary text-white font-semibold text-sm"
+            >
+              WhatsApp
+            </a>
+            <a
+              href="#contacto"
+              className="inline-flex items-center justify-center min-h-[48px] rounded-lg border border-primary/20 text-primary font-semibold text-sm bg-[#FFF8F1]"
+            >
+              Reservar plaza
+            </a>
+          </div>
+        </div>
+        <div className="h-20 sm:hidden" aria-hidden="true" />
       </div>
     </Router>
   );

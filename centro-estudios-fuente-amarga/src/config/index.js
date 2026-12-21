@@ -5,28 +5,10 @@ import { themePresets, createTheme } from './themePresets';
 export { themePresets, createTheme, generateCSSVariables };
 
 // Active theme preset - CHANGE THIS to switch visual identity.
-// Available presets:
-//   'reformas'      - Reformas/Construcción
-//   'clinica'       - Clínica médica/salud
-//   'dental'        - Clínica dental
-//   'fisioterapia'  - Fisioterapia/rehabilitación
-//   'veterinaria'   - Veterinaria/mascotas
-//   'estetica'      - Estética/belleza premium
-//   'peluqueria'    - Peluquería/barbería
-//   'centrounas'    - Centro de uñas
-//   'academia'      - Academia/formación (base)
-//   'restaurante'   - Restaurante/gastronomía
-//   'cafeteria'     - Cafetería/panadería
-//   'hotel'         - Hotel/alojamiento
-//   'inmobiliaria'  - Inmobiliaria
-//   'despacho'      - Despacho/asesoría legal
-//   'psicologia'    - Psicología/terapia
-//   'fotografia'    - Fotografía/estudio creativo
-//   'ecommerce'     - E-commerce/marca producto
-//   'startup'       - Startup/SaaS
 const ACTIVE_PRESET = 'academia';
 
-// Identidad oficial Academia Fuenteamarga: azul marino + naranja.
+// Identidad oficial Academia Fuenteamarga: azul profundo + naranja corporativo.
+// Sistema 2026: superficies c?lidas estratificadas, editorial humano, contraste alto y ritmo amplio.
 export const theme = createTheme(ACTIVE_PRESET, {
   colors: {
     primary: '#0B2D71',
@@ -34,19 +16,45 @@ export const theme = createTheme(ACTIVE_PRESET, {
     primaryDark: '#082257',
     accent: '#F5821F',
     accentLight: '#FFA44D',
-    accentDark: '#D96C0A',
-    surface: '#F8FAFC',
-    surfaceDark: '#EEF3F8',
-    background: '#FFFFFF',
-    backgroundDark: '#F8FAFC',
+    accentDark: '#C45E0A',
+    surface: '#FAF8F5',
+    surfaceDark: '#F1EEEA',
+    background: '#FFFCF9',
+    backgroundDark: '#F7F4EF',
     text: '#10203A',
     textLight: '#2C3E57',
     textMuted: '#5F7085',
     textInverse: '#FFFFFF',
+    border: '#E7E1D9',
+    borderLight: '#EFEBE5',
+    borderDark: '#D8D0C5',
     success: '#2f855a',
     warning: '#F5821F',
     error: '#c53030',
     info: '#1A4594',
+  },
+  fonts: {
+    sans: "'DM Sans', system-ui, -apple-system, sans-serif",
+    heading: "'Fraunces', Georgia, serif",
+    mono: "'JetBrains Mono', monospace",
+  },
+  borderRadius: {
+    none: '0',
+    sm: '0.25rem',
+    DEFAULT: '0.5rem',
+    md: '0.625rem',
+    lg: '0.875rem',
+    xl: '1.25rem',
+    '2xl': '1.75rem',
+    full: '9999px',
+  },
+  shadows: {
+    sm: '0 1px 2px 0 rgb(16 32 58 / 0.04)',
+    DEFAULT: '0 8px 24px -12px rgb(16 32 58 / 0.10)',
+    md: '0 12px 30px -14px rgb(16 32 58 / 0.14)',
+    lg: '0 20px 44px -18px rgb(16 32 58 / 0.16)',
+    xl: '0 28px 60px -24px rgb(16 32 58 / 0.20)',
+    none: 'none',
   },
 });
 

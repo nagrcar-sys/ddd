@@ -48,7 +48,7 @@ export const businessConfig = {
   hero: {
     title: "Tu éxito empieza aquí",
     subtitle:
-      "Clases particulares para aprender, entender y superar. En Academia Fuenteamarga (Chiclana de la Frontera) acompañamos a cada alumno con atención personalizada, profesores cualificados y un plan adaptado a su ritmo. Más que clases, formamos futuro. ¡Te esperamos!",
+      "Clases particulares en Chiclana de la Frontera para aprender, entender y avanzar con seguridad. Atención personalizada, presencial y online, con un plan adaptado a cada objetivo.",
     primaryCTA: {
       text: "Escribir por WhatsApp",
       href: "https://wa.me/34610793619",
@@ -57,25 +57,25 @@ export const businessConfig = {
       text: "Ver servicios",
       href: "#servicios",
     },
-    badge: "¡ABIERTO! PLAZO DE MATRÍCULAS",
+    badge: "Plazo de matrícula abierto · Plazas limitadas",
     backgroundImage: "/images/hero-estudio.jpg",
     contactCard: {
-      eyebrow: "¡PLAZAS LIMITADAS! RESERVA LA TUYA",
-      title: "¿Necesitas apoyo con una asignatura?",
+      eyebrow: "Plazas limitadas",
+      title: "Reserva orientación personalizada",
       text: "Cuéntanos el curso, la materia o la prueba que quieres preparar y te orientamos sobre la mejor opción y el horario disponible.",
       whatsappText: "Escribir por WhatsApp",
       phoneText: "Llamar ahora",
       href: "#contacto",
-      linkText: "O solicítalo desde el formulario",
+      linkText: "O solicita información desde el formulario",
     },
     stats: [
-      { value: "5,0", label: "Estrellas de Google" },
-      { value: "41", label: "Reseñas" },
-      { value: "+20 años", label: "Más de 20 años de experiencia" },
+      { value: "5,0 ★", label: "Valoración en Google" },
+      { value: "41", label: "Reseñas verificadas" },
+      { value: "+20", label: "Años de experiencia" },
       { value: "100%", label: "Atención personalizada" },
-      { value: "Cualificados", label: "Profesores cualificados por niveles y asignaturas" },
-      { value: "Mañana y tardes", label: "Horarios de mañana y tardes" },
-      { value: "Online", label: "Clases online" },
+      { value: "Equipo", label: "Profesorado cualificado" },
+      { value: "Mañana y tarde", label: "Horarios flexibles" },
+      { value: "Online", label: "También en modalidad online" },
     ],
     trustIndicators: [
       { icon: "GraduationCap", label: "Profesores cualificados" },
@@ -95,6 +95,7 @@ export const businessConfig = {
       {
         id: "servicio-1",
         icon: "Users",
+        eyebrow: "Atenci?n cercana",
         title: "Grupos reducidos e individuales",
         description:
           "El objetivo es conseguir que el alumno aproveche al máximo la clase con una atención individualizada según sus necesidades.",
@@ -104,10 +105,12 @@ export const businessConfig = {
           "Ambiente de estudio cercano",
           "Seguimiento personal",
         ],
+        cta: { label: "Reservar plaza", value: "grupos-individual" },
       },
       {
         id: "servicio-2",
         icon: "BookOpen",
+        eyebrow: "Apoyo integral",
         title: "Todas las asignaturas",
         description:
           "Contamos con un equipo de profesionales titulados y especializados en las distintas áreas de conocimiento capacitados para resolver las dudas de los alumnos y ofrecerles apoyo en todas las materias y niveles educativos.",
@@ -117,6 +120,7 @@ export const businessConfig = {
           "Pruebas de acceso y Escuela de Adultos",
           "Seguimiento continuo",
         ],
+        cta: { label: "Pedir informaci?n", value: "pruebas-acceso-adultos" },
       },
       {
         id: "servicio-3",
@@ -130,6 +134,7 @@ export const businessConfig = {
           "Bachillerato",
           "Apoyo adaptado a cada etapa",
         ],
+        cta: { label: "Ver opciones", value: "primaria-eso-bachillerato" },
       },
       {
         id: "servicio-4",
@@ -143,6 +148,7 @@ export const businessConfig = {
           "Resolución de dudas",
           "Enfoque en la nota objetivo",
         ],
+        cta: { label: "Preparar la PAU", value: "pau" },
       },
       {
         id: "servicio-5",
@@ -164,7 +170,7 @@ export const businessConfig = {
   benefits: {
     title: "Más que clases, formamos futuro",
     subtitle:
-      "Un equipo de profesores cualificados que te acompaña para aprender de verdad, ganar confianza y alcanzar tus objetivos.",
+      "Un equipo docente cercano que acompaña a cada alumno para aprender de verdad, ganar confianza y alcanzar sus objetivos.",
     differentiatorsTitle: "Lo que nos hace diferentes",
     differentiatorsSubtitle:
       "Un ambiente cercano en Chiclana donde cada alumno recibe la atención que necesita.",
@@ -232,7 +238,7 @@ export const businessConfig = {
     eyebrow: "Lo que nos hace diferente",
     title: "Un proyecto educativo liderado por Lorena",
     lead:
-      "Nuestro centro está liderado por Lorena, profesora con más de 20 años de experiencia en el ámbito de la enseñanza y una gran vocación por la educación. Nuestro principal compromiso es ofrecer una formación de calidad, acompañando a cada alumno en su aprendizaje y ayudándole a desarrollar todo su potencial.",
+      "Nuestro centro está liderado por Lorena, profesora con más de 20 años de experiencia en el ámbito de la enseñanza y una gran vocación por la educación. Su compromiso es ofrecer una formación de calidad, acompañando a cada alumno en su aprendizaje y ayudándole a desarrollar todo su potencial.",
     pillars: [
       {
         icon: "HeartHandshake",
@@ -337,7 +343,7 @@ export const businessConfig = {
     subtitle: "Opiniones reales de Google: confianza de familias y alumnos en Chiclana de la Frontera.",
     summary: {
       ratingLabel: "5,0 ★",
-      countLabel: "41 reseñas en Google Maps",
+      countLabel: "41 reseñas verificadas en Google Maps",
       note: "Valoración media basada en reseñas reales de Google.",
     },
     googleReviewsUrl: "https://maps.app.goo.gl/eDqTudYzgTeA4eLk7",
@@ -357,7 +363,7 @@ export const businessConfig = {
         name: "Joseda Martinez",
         date: "Hace un año",
         rating: 5,
-        text: "Muy buen lugar para éstudiar , aprender y conocer más temas de estudio. Muy amplio en conocimiento y mis 10 para Academia Fuente amarga",
+        text: "Muy buen lugar para estudiar, aprender y conocer más temas de estudio. Muy amplio en conocimiento y mis 10 para Academia Fuente amarga",
         sourceLabel: "Reseña en Google",
       },
       {
@@ -397,7 +403,7 @@ export const businessConfig = {
         name: "Mario 10",
         date: "Hace un año",
         rating: 5,
-        text: "Muy buena academia he aprendido bastantes cosas en poco tiempo.",
+        text: "Muy buena academia; he aprendido bastantes cosas en poco tiempo.",
         sourceLabel: "Reseña en Google",
       },
       {

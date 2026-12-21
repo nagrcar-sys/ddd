@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle, MessageCircle } from "lucide-react";
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import { Input, Textarea, Select } from "../components/ui/Input";
@@ -28,6 +28,16 @@ export function ContactSection({ config }) {
   const [errors, setErrors] = useState({});
   const [submitStatus, setSubmitStatus] = useState("idle");
   const [touched, setTouched] = useState({});
+
+  useEffect(() => {
+    const handler = (e) => {
+      const value = e?.detail?.value;
+      if (!value) return;
+      setFormData((prev) => ({ ...prev, service: value }));
+    };
+    window.addEventListener('select-service', handler);
+    return () => window.removeEventListener('select-service', handler);
+  }, []);
 
   const validateField = (name, value) => {
     const field = formFields.find((f) => f.name === name);
@@ -93,17 +103,18 @@ export function ContactSection({ config }) {
   const telHref = contactInfo.phone ? getTelLink(contactInfo.phone) : null;
 
   return (
-    <Section id={sectionId} className={`bg-surface ${className}`} aria-labelledby={`${sectionId}-heading`}>
-      <Container>
-        <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" />
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          <div>
-            <div className="space-y-4 mb-8">
+    <Section id={sectionId} className={`bg-[#F7F4EF] ${className}`} aria-labelledby={`${sectionId}-heading`}>
+      <Container size="2xl">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5">
+            <SectionHeader eyebrow="Contacto y reserva" title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" className="mb-8" />
+            <div className="space-y-3 mb-8">
+
               {contactItems.map((item) => {
                 const Icon = item.icon;
                 const content = (
                   <>
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-primary/[0.06] border border-primary/[0.08] flex items-center justify-center text-primary flex-shrink-0">
                       <Icon className="w-6 h-6" aria-hidden="true" />
                     </div>
                     <div>
@@ -112,7 +123,7 @@ export function ContactSection({ config }) {
                     </div>
                   </>
                 );
-                const classNameCard = "flex items-start gap-4 p-4 rounded-xl bg-white border border-gray-100 hover:border-primary/30 hover:shadow-md transition-all duration-300";
+                const classNameCard = "flex items-start gap-4 p-4 rounded-xl bg-white/80 border border-primary/[0.07] hover:border-primary/20 hover:bg-white transition-all duration-200";
                 return item.href ? (
                   <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className={classNameCard}>
                     {content}
@@ -126,7 +137,7 @@ export function ContactSection({ config }) {
             {(telHref || contactInfo.whatsappUrl) && (
               <div className="flex flex-wrap gap-3 mb-8">
                 {telHref && (
-                  <Button variant="outline" href={callCTA.href || telHref}>
+                  <Button variant="outline" href={callCTA.href || telHref} className="bg-white">
                     <Phone className="w-5 h-5" aria-hidden="true" />
                     {callCTA.text}
                   </Button>
@@ -146,11 +157,11 @@ export function ContactSection({ config }) {
             )}
 
             {mapEmbedUrl && (
-              <div className="rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+              <div className="rounded-2xl overflow-hidden border border-primary/[0.08] bg-white shadow-sm">
                 <iframe
                   src={mapEmbedUrl}
                   width="100%"
-                  height={320}
+                  height={340}
                   style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
@@ -191,7 +202,7 @@ export function ContactSection({ config }) {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 {formFields.filter((f) => f.type !== "textarea").map((field) => (
-                  <div key={field.name} className={field.fullWidth ? "sm:col-span-2" : ""}>
+                  <div key={field.name} className={(field.fullWidth || field.type === "select") ? "sm:col-span-2" : ""}>
                     {field.type === "select" ? (
                       <Select
                         label={field.label}

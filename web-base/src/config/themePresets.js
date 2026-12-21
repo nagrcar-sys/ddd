@@ -112,13 +112,15 @@ export const themePresets = {
     name: 'Academia',
     layout: { hero: 'minimal', services: 'cards', gallery: 'grid', testimonials: 'cards', benefits: 'grid', contact: 'split' },
     colors: {
-      primary: '#1e5a8a', primaryLight: '#2f7fb8', primaryDark: '#123c5e',
-      accent: '#f0b35b', accentLight: '#f7cb84', accentDark: '#c78a3b',
-      surface: '#f4f9fd', background: '#ffffff', text: '#1a1a2e', textMuted: '#526b80',
+      primary: '#0B2D71', primaryLight: '#1A4594', primaryDark: '#082257',
+      accent: '#F5821F', accentLight: '#FFA44D', accentDark: '#C45E0A',
+      surface: '#FAF8F5', surfaceDark: '#F1EEEA', background: '#FFFCF9', backgroundDark: '#F7F4EF',
+      text: '#10203A', textLight: '#2C3E57', textMuted: '#5F7085',
+      border: '#E7E1D9', borderLight: '#EFEBE5', borderDark: '#D8D0C5',
     },
-    fonts: { sans: "'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Plus Jakarta Sans', system-ui, sans-serif" },
-    borderRadius: { DEFAULT: '0.75rem', lg: '1rem', xl: '1.25rem' },
-    shadows: { DEFAULT: '0 4px 6px -1px rgb(30 90 138 / 0.12)', lg: '0 10px 18px -3px rgb(30 90 138 / 0.16)' },
+    fonts: { sans: "'DM Sans', system-ui, sans-serif", heading: "'Fraunces', Georgia, serif" },
+    borderRadius: { DEFAULT: '0.5rem', md: '0.625rem', lg: '0.875rem', xl: '1.25rem', '2xl': '1.75rem' },
+    shadows: { sm: '0 1px 2px 0 rgb(16 32 58 / 0.04)', DEFAULT: '0 8px 24px -12px rgb(16 32 58 / 0.10)', md: '0 12px 30px -14px rgb(16 32 58 / 0.14)', lg: '0 20px 44px -18px rgb(16 32 58 / 0.16)' },
   },
 
   restaurante: {

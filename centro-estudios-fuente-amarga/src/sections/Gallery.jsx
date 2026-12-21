@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Expand, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Expand, ChevronLeft, ChevronRight, X, ImagePlus } from "lucide-react";
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import Button from "../components/ui/Button";
 import { isExternalHref } from "../lib/utils";
@@ -26,15 +26,28 @@ export function GallerySection({ config }) {
   const prevImage = () => visibleItems.length && showAt((currentIndex - 1 + visibleItems.length) % visibleItems.length);
   const changeCategory = (category) => { setActiveCategory(category); setCurrentIndex(0); closeLightbox(); };
 
-  const isMasonry = layout === "masonry";
-
   return (
     <>
-      <Section id={sectionId} className={`bg-background ${className}`} aria-labelledby={`${sectionId}-heading`}>
-        <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} />
+      <Section id={sectionId} className={`bg-[#FBF9F6] ${className}`} aria-labelledby={`${sectionId}-heading`}>
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 sm:mb-12">
+          <SectionHeader
+            eyebrow="El centro y su m?todo"
+            title={title}
+            subtitle={subtitle}
+            titleId={`${sectionId}-heading`}
+            align="left"
+            className="mb-0 max-w-2xl"
+          />
+          <div className="flex items-center gap-3 text-sm text-text-muted lg:pb-2">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white border border-primary/[0.08] px-3 py-1.5">
+              <ImagePlus className="w-4 h-4 text-primary" aria-hidden="true" />
+              Preparado para fotos reales del centro
+            </span>
+          </div>
+        </div>
 
         {categories.length > 1 && (
-          <div className="flex flex-wrap justify-center gap-2 mb-10" role="tablist" aria-label="Filtrar por categoría">
+          <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filtrar por categor?a">
             {["Todos", ...categories].map((cat) => (
               <button
                 key={cat}
@@ -42,7 +55,7 @@ export function GallerySection({ config }) {
                 role="tab"
                 aria-selected={activeCategory === cat}
                 onClick={() => changeCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${activeCategory === cat ? "bg-primary text-white" : "border border-gray-200 text-text-muted hover:border-primary hover:text-primary bg-white"}`}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${activeCategory === cat ? "bg-primary text-white shadow-sm" : "border border-primary/10 text-text-muted hover:border-primary/25 hover:text-primary bg-white"}`}
               >
                 {cat}
               </button>
@@ -50,46 +63,67 @@ export function GallerySection({ config }) {
           </div>
         )}
 
-        <div className={isMasonry ? "columns-1 sm:columns-2 lg:columns-3 gap-4 [column-fill:_balance]" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"}>
-          {visibleItems.map((image, index) => (
-            <article
-              key={image.id || index}
-              className={`group relative overflow-hidden rounded-2xl cursor-pointer bg-gray-100 border border-gray-100 ${isMasonry ? "mb-4 break-inside-avoid" : "aspect-[4/3]"}`}
-              role="listitem"
-              onClick={() => openLightbox(index)}
-              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && openLightbox(index)}
-              tabIndex={0}
-              aria-label={`Ver ${image.title || "imagen"} en detalle`}
-            >
-              <img
-                src={image.src}
-                alt={image.alt || image.title || "Imagen de la galería"}
-                className={`${isMasonry ? "w-full h-auto" : "w-full h-full object-cover"} transition-transform duration-500 group-hover:scale-[1.03]`}
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
-                {image.category && <span className="text-xs font-medium text-accent-light mb-1 uppercase tracking-wide">{image.category}</span>}
-                {image.title && <h3 className="text-white font-heading font-semibold text-lg leading-snug">{image.title}</h3>}
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                  <Expand className="w-5 h-5 text-white" aria-hidden="true" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
+          {visibleItems.map((image, index) => {
+            const featured = index === 0 && activeCategory === "Todos";
+            const span = featured ? "lg:col-span-7 lg:row-span-2" : index < 3 ? "lg:col-span-5" : "lg:col-span-4";
+            return (
+              <article
+                key={image.id || index}
+                className={`group relative overflow-hidden rounded-2xl cursor-pointer bg-[#F0EBE4] border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${span}`}
+                role="button"
+                onClick={() => openLightbox(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openLightbox(index);
+                  }
+                }}
+                tabIndex={0}
+                aria-label={`Ver ${image.title || "imagen"} en detalle`}
+              >
+                <div className={`relative ${featured ? "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[34rem]" : "aspect-[4/3]"}`}>
+                  <img
+                    src={image.src}
+                    alt={image.alt || image.title || "Imagen de la galer?a"}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/75 via-primary-dark/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                    {image.category && (
+                      <span className="inline-flex items-center text-[11px] font-semibold text-white/90 mb-2 uppercase tracking-[0.16em]">
+                        {image.category}
+                      </span>
+                    )}
+                    {image.title && <h3 className="text-white font-heading font-semibold text-xl sm:text-2xl leading-tight tracking-tight max-w-[18ch]">{image.title}</h3>}
+                  </div>
+                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Expand className="w-5 h-5" aria-hidden="true" />
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
-        {cta?.text && cta?.href && (
-          <div className="mt-10 text-center">
-            <Button variant="outline" size="lg" href={cta.href} {...(isExternalHref(cta.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-              {cta.text}
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-primary/[0.08] pt-6">
+          <p className="text-sm text-text-muted max-w-xl leading-relaxed">
+            Mostramos ilustraciones de apoyo mientras incorporamos fotograf?a real de aulas y sesiones. La estructura ya est? lista para sustituirlas sin tocar el dise?o.
+          </p>
+          {cta?.text && cta?.href && (
+            <Button asChild variant="outline" size="md" className="self-start sm:self-auto">
+              <a href={cta.href} {...(isExternalHref(cta.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                {cta.text}
+              </a>
             </Button>
-          </div>
-        )}
+          )}
+        </div>
       </Section>
 
       {selectedImage && (
         <div
-          className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-black/95 p-4"
+          className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-[#0E1A2B]/96 p-4"
           role="dialog"
           aria-modal="true"
           aria-label={selectedImage.title || "Imagen ampliada"}
@@ -104,7 +138,7 @@ export function GallerySection({ config }) {
             </button>
           )}
           <div className="relative max-w-5xl max-h-[85vh] w-full flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
-            <img src={selectedImage.src} alt={selectedImage.alt || selectedImage.title || "Imagen ampliada"} className="max-w-full max-h-[85vh] object-contain rounded-lg" />
+            <img src={selectedImage.src} alt={selectedImage.alt || selectedImage.title || "Imagen ampliada"} className="max-w-full max-h-[80vh] object-contain rounded-lg" />
           </div>
           {visibleItems.length > 1 && (
             <button className="absolute right-4 w-12 h-12 rounded-full bg-white/10 items-center justify-center text-white hover:bg-white/20 transition-colors hidden sm:flex" onClick={(e) => { e.stopPropagation(); nextImage(); }} aria-label="Imagen siguiente">
@@ -112,9 +146,9 @@ export function GallerySection({ config }) {
             </button>
           )}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-center text-white max-w-2xl px-4">
-            {selectedImage.category && <span className="text-xs text-accent-light font-medium uppercase tracking-wide">{selectedImage.category}</span>}
+            {selectedImage.category && <span className="text-xs text-accent-light font-medium uppercase tracking-[0.16em]">{selectedImage.category}</span>}
             {selectedImage.title && <h3 className="text-xl font-heading font-semibold mt-1">{selectedImage.title}</h3>}
-            {visibleItems.length > 1 && <p className="text-white/60 text-sm mt-1">{currentIndex + 1} / {visibleItems.length}</p>}
+            {visibleItems.length > 1 && <p className="text-white/60 text-sm mt-1 tabular-nums">{currentIndex + 1} / {visibleItems.length}</p>}
           </div>
         </div>
       )}

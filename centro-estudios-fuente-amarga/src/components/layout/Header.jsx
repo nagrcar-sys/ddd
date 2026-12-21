@@ -67,16 +67,15 @@ const Header = ({
   const headerSolid = isScrolled || isMobileMenuOpen;
   const linkClass = headerSolid
     ? "text-text-muted hover:text-primary"
-    : "text-white/90 hover:text-white";
-  const brandClass = headerSolid ? "text-text" : "text-white";
-  const phoneClass = headerSolid ? "text-text-muted hover:text-primary" : "text-white/90 hover:text-white";
+    : "text-primary/80 hover:text-primary";
+  const phoneClass = headerSolid ? "text-text-muted hover:text-primary" : "text-primary/80 hover:text-primary";
   const iconBtnClass = headerSolid
     ? "text-text hover:bg-gray-100 focus:ring-primary"
-    : "text-white hover:bg-white/10 focus:ring-white/60";
+    : "text-primary hover:bg-primary/5 focus:ring-primary";
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${headerSolid ? "bg-white/96 backdrop-blur-md shadow-sm border-b border-gray-100/80" : "bg-primary/95 backdrop-blur-md shadow-sm border-b border-white/10"}`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${headerSolid ? "bg-white/95 backdrop-blur-md shadow-[0_1px_0_rgba(16,32,58,0.06)]" : "bg-[#FBF6F1]/88 backdrop-blur-md border-b border-primary/[0.06]"}`}
       role="banner"
     >
       <nav className="relative" aria-label="Navegación principal">
@@ -86,7 +85,7 @@ const Header = ({
               {logo ? (
                 <img src={logo} alt={`${businessName} - Logo`} className="h-12 sm:h-14 lg:h-16 w-auto max-w-[180px] sm:max-w-[220px] lg:max-w-[260px] flex-shrink-0 object-contain" />
               ) : (
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${headerSolid ? "bg-primary" : "bg-white/15 backdrop-blur-sm border border-white/20"}`}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-primary shadow-sm">
                   <span className="text-white font-heading font-bold text-xl">{(businessName || "A").charAt(0)}</span>
                 </div>
               )}
@@ -113,7 +112,7 @@ const Header = ({
                   <span className="hidden xl:inline">{phone}</span>
                 </a>
               )}
-              <Button asChild variant={headerSolid ? "primary" : "light"} size="md" className="hidden lg:inline-flex">
+              <Button asChild variant="primary" size="md" className="hidden lg:inline-flex">
                 <a href={ctaHref} {...(isExternalCta ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{ctaText}</a>
               </Button>
             </div>
