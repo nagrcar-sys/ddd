@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#F8F4EC"/>
+  <path d="M0 0h800" stroke="#D98B73" stroke-width="4"/>
+  <g fill="none" stroke="#0F3D4C" stroke-opacity="0.18" stroke-width="2">
+    <path d="M100 400c100-45 200-45 300 0s200 45 300 0"/>
+    <path d="M100 440c100-45 200-45 300 0s200 45 300 0"/>
+    <circle cx="250" cy="230" r="62"/>
+    <circle cx="550" cy="230" r="62"/>
+  </g>
+  <path d="M220 230a180 180 0 0 1 360 0" fill="none" stroke="#86BFAE" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="#5B737B">PATIO E INSTALACIONES · FOTO REAL PENDIENTE</text>
+</svg>

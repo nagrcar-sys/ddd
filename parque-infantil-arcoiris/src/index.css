@@ -1,0 +1,128 @@
+/**
+ * Estilos globales — Parque Infantil Arcoiris
+ * Tailwind v4 + tokens del tema local (src/config/index.js).
+ * Regla crítica: todo contenido renderiza con opacity: 1 desde el primer paint.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* Fallbacks idénticos al tema activo: evitan parpadeo antes de inyectar variables */
+  --color-primary: #0F3D4C;
+  --color-primary-light: #1A586A;
+  --color-primary-dark: #092B36;
+  --color-accent: #C98238;
+  --color-accent-light: #DCA062;
+  --color-accent-dark: #9A5C1F;
+  --color-surface: #F8F4EC;
+  --color-surface-dark: #EFE9DE;
+  --color-background: #FFFDF8;
+  --color-background-dark: #F6F1E8;
+  --color-text: #132E37;
+  --color-text-light: #2A4953;
+  --color-text-muted: #5B737B;
+  --color-text-inverse: #FFFFFF;
+  --color-success: #2F7A5A;
+  --color-warning: #C98238;
+  --color-error: #B44C3E;
+  --color-info: #1A586A;
+  --color-border: #E4DCCF;
+  --color-border-light: #F0EAE0;
+  --color-border-dark: #CFC4B4;
+
+  /* Acentos arcoíris contenidos (detalles de 1px y badges discretos) */
+  --color-rainbow-amber: #DFB46A;
+  --color-rainbow-mint: #86BFAE;
+  --color-rainbow-coral: #D98B73;
+
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --font-size-sm: clamp(0.875rem, 0.825rem + 0.25vw, 1rem);
+  --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-size-lg: clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem);
+  --font-size-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --font-size-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 2rem);
+  --font-size-3xl: clamp(1.875rem, 1.6rem + 1.375vw, 2.5rem);
+  --font-size-4xl: clamp(2.25rem, 1.9rem + 1.75vw, 3rem);
+  --font-size-5xl: clamp(3rem, 2.5rem + 2.5vw, 4rem);
+  --font-size-6xl: clamp(3.75rem, 3rem + 3.75vw, 5rem);
+
+  --radius-default: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility editorial-eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.2em];
+}
+
+@utility rainbow-rule {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-rainbow-amber, #DFB46A) 0%,
+    var(--color-rainbow-mint, #86BFAE) 50%,
+    var(--color-rainbow-coral, #D98B73) 100%
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-text antialiased;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading font-semibold tracking-tight;
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    @apply bg-primary/15 text-primary-dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply absolute -top-12 left-4 z-[100] rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white transition-all;
+  }
+  .skip-link:focus {
+    @apply top-4;
+  }
+
+  /* Fila fina de acento arcoíris: decorativa, nunca cubre texto */
+  .rainbow-hairline {
+    height: 1px;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-rainbow-amber, #DFB46A) 0%,
+      var(--color-rainbow-mint, #86BFAE) 50%,
+      var(--color-rainbow-coral, #D98B73) 100%
+    );
+    opacity: 0.75;
+  }
+}

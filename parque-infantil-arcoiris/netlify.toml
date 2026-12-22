@@ -1,0 +1,115 @@
+# Netlify Configuration for WebProjects Template
+# Copy this to each client project and customize as needed
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Node version (pin for reproducibility)
+  # Default: Netlify's current LTS
+  # environment = { NODE_VERSION = "20" }
+
+[build.environment]
+  # Build-time environment variables
+  # VITE_API_URL = "https://api.example.com"
+  # VITE_GA_ID = "G-XXXXXXXXXX"
+
+[[headers]]
+  # Security headers for all responses
+  for = "/*"
+  [headers.values]
+    # Content Security Policy - adjust for your needs
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+    # Prevent MIME sniffing
+    X-Content-Type-Options = "nosniff"
+    # Prevent clickjacking
+    X-Frame-Options = "DENY"
+    # XSS protection (legacy but harmless)
+    X-XSS-Protection = "1; mode=block"
+    # Referrer policy
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Permissions policy (restrict browser features)
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+[[headers]]
+  # Cache static assets aggressively (hashed filenames from Vite)
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    # Allow CORS for fonts if hosted on CDN
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  # Cache other static files
+  for = "/*.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.webmanifest"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  # No cache for HTML (always check for updates)
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[redirects]]
+  # SPA fallback - serve index.html for all routes
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  # Conditions: exclude API routes and static assets
+  conditions = {Role = ["admin"]}  # placeholder - Netlify doesn't support this syntax directly
+  # Better: use _redirects file for complex rules
+
+[[redirects]]
+  # Redirect www to non-www (or vice versa) - customize domain
+  # from = "https://www.tudominio.com/*"
+  # to = "https://tudominio.com/:splat"
+  # status = 301
+  # force = true
+
+[[redirects]]
+  # Redirect HTTP to HTTPS (handled automatically by Netlify, but explicit)
+  # from = "http://tudominio.com/*"
+  # to = "https://tudominio.com/:splat"
+  # status = 301
+  # force = true
+
+# Netlify Functions (if using serverless functions for forms, etc.)
+# [functions]
+#   directory = "netlify/functions"
+#   node_bundler = "esbuild"
+#   external_node_modules = ["@prisma/client"]
+
+# Edge Functions (for middleware, A/B testing, etc.)
+# [edge_functions]
+#   path = "netlify/edge-functions"
+
+# Build plugins (optional)
+# [[plugins]]
+#   package = "@netlify/plugin-lighthouse"
+# [[plugins]]
+#   package = "netlify-plugin-csp-header"
+
+# Deploy contexts (branch deploys, preview, production)
+# [context.production]
+#   environment = { NODE_ENV = "production" }
+# [context.branch-deploy]
+#   command = "npm run build"
+# [context.deploy-preview]
+#   command = "npm run build"
+
+# Form handling (Netlify Forms)
+# Forms in HTML with `data-netlify="true"` or `netlify` attribute are auto-detected
+# [forms]
+#   name = "contact"
+#   spam_filter = true
+#   honeypot = "bot-field"
