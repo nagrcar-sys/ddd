@@ -1,0 +1,127 @@
+/**
+ * Estilos globales — Centro De Educación Infantil Angélica
+ * Tailwind v4 + tokens del tema local (src/config/index.js).
+ * Regla crítica: todo contenido renderiza con opacity: 1 desde el primer paint.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* Fallbacks alineados al tema activo */
+  --color-primary: #23463F;
+  --color-primary-light: #2F5C53;
+  --color-primary-dark: #17312C;
+  --color-accent: #C89A62;
+  --color-accent-light: #D9B78A;
+  --color-accent-dark: #9C6F3D;
+  --color-surface: #F7F3EA;
+  --color-surface-dark: #EFE8DA;
+  --color-background: #FFFCF7;
+  --color-background-dark: #F6F1E7;
+  --color-text: #1F332F;
+  --color-text-light: #3C524D;
+  --color-text-muted: #667874;
+  --color-text-inverse: #FFFFFF;
+  --color-success: #3C7A62;
+  --color-warning: #C89A62;
+  --color-error: #B85C4F;
+  --color-info: #2F5C53;
+  --color-border: #E4DDD0;
+  --color-border-light: #EEE8DD;
+  --color-border-dark: #CFC5B3;
+
+  /* Acentos suaves contenidos (detalles de 1px y badges) */
+  --color-warm-sage: #8FB3A2;
+  --color-warm-sand: #D9C7A3;
+  --color-warm-terracotta: #D29A84;
+
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --font-size-sm: clamp(0.875rem, 0.825rem + 0.25vw, 1rem);
+  --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-size-lg: clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem);
+  --font-size-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --font-size-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 2rem);
+  --font-size-3xl: clamp(1.875rem, 1.6rem + 1.375vw, 2.5rem);
+  --font-size-4xl: clamp(2.25rem, 1.9rem + 1.75vw, 3rem);
+  --font-size-5xl: clamp(3rem, 2.5rem + 2.5vw, 4rem);
+  --font-size-6xl: clamp(3.75rem, 3rem + 3.75vw, 5rem);
+
+  --radius-default: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility editorial-eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.2em];
+}
+
+@utility hairline-accent {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-warm-sand, #D9C7A3) 0%,
+    var(--color-warm-sage, #8FB3A2) 50%,
+    var(--color-accent, #C89A62) 100%
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-text antialiased;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading font-semibold tracking-tight;
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    @apply bg-primary/15 text-primary-dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .skip-link {
+    @apply absolute -top-12 left-4 z-[100] rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white transition-all;
+  }
+  .skip-link:focus {
+    @apply top-4;
+  }
+
+  .hairline-top {
+    height: 1px;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-warm-sand, #D9C7A3) 0%,
+      var(--color-warm-sage, #8FB3A2) 50%,
+      var(--color-accent, #C89A62) 100%
+    );
+    opacity: 0.75;
+  }
+}

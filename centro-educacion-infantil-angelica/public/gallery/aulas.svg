@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#F7F3EA"/>
+  <path d="M0 0h800" stroke="#C89A62" stroke-width="3"/>
+  <g fill="none" stroke="#23463F" stroke-opacity="0.16" stroke-width="2">
+    <rect x="120" y="150" width="220" height="180" rx="14"/><rect x="460" y="150" width="220" height="180" rx="14"/><path d="M120 390h560"/><path d="M180 390v60m440-60v60"/><circle cx="400" cy="240" r="44"/>
+  </g>
+  <path d="M280 240a120 120 0 0 1 240 0" fill="none" stroke="#8FB3A2" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+  <text x="400" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" letter-spacing="2" fill="#23463F">AULAS · FOTO REAL PENDIENTE</text>
+</svg>
