@@ -1,12 +1,10 @@
 import { Facebook, Instagram, Twitter, Linkedin, Youtube, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Container } from "../ui/Container";
-import BrandLogo from "../ui/BrandLogo";
 import { getTelLink, getMailtoLink, getGoogleMapsUrl, getIcon, isExternalHref } from "../../lib/utils";
 
 const Footer = ({ config }) => {
   const businessConfig = config || {};
   const businessName = businessConfig.identity?.name || "Tu negocio";
-  const logoWordmark = businessConfig.identity?.logoWordmark;
   const tagline = businessConfig.identity?.tagline || "";
   const address = businessConfig.contact?.address || "";
   const phone = businessConfig.contact?.phone || "";
@@ -38,16 +36,9 @@ const Footer = ({ config }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
             <div className="lg:col-span-1">
               <div className="flex items-center gap-3 mb-5">
-                {logoWordmark?.lines?.length ? (
-                  <BrandLogo
-                    wordmark={logoWordmark.lines}
-                    subtitle={logoWordmark.subtitle}
-                    tone="light"
-                    size="lg"
-                  />
-                ) : businessConfig.identity?.logo ? (
-                  <span className="inline-flex items-center justify-center rounded-xl bg-white p-1.5 shadow-sm flex-shrink-0">
-                    <img src={businessConfig.identity.logo} alt={`${businessName} - Logo`} className="h-16 sm:h-[4.75rem] w-auto max-w-[190px] sm:max-w-[220px] flex-shrink-0 object-contain" loading="lazy" decoding="async" />
+                {businessConfig.identity?.logo ? (
+                  <span className="inline-flex items-center justify-center rounded-xl bg-white px-2.5 py-2 ring-1 ring-white/15 flex-shrink-0">
+                    <img src={businessConfig.identity.logo} alt={`${businessName} - Logo`} className="h-14 sm:h-16 w-auto max-w-[190px] sm:max-w-[205px] flex-shrink-0 object-contain" loading="lazy" decoding="async" />
                   </span>
                 ) : (
                   <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">

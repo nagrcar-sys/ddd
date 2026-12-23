@@ -162,7 +162,7 @@ export function HeroSection({ config, layout = 'split' }) {
           <Container>
             <div className="max-w-4xl">
               {badge && <p className="text-accent-light font-medium tracking-[0.18em] uppercase text-sm mb-5">{badge}</p>}
-              <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-7xl font-heading font-bold text-white leading-[1.03] tracking-tight mb-6">
+              <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-7xl font-brand font-bold uppercase text-white leading-[1.03] tracking-tight mb-6">
                 {title}
               </h1>
               <p className="text-lg sm:text-xl text-white/85 max-w-2xl mb-10 leading-relaxed">
@@ -193,7 +193,7 @@ export function HeroSection({ config, layout = 'split' }) {
                   {badge}
                 </span>
               )}
-              <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-text leading-[1.05] tracking-tight mb-6">
+              <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-brand font-bold uppercase text-text leading-[1.05] tracking-tight mb-6">
                 {title}
               </h1>
               <p className="text-lg sm:text-xl text-text-muted max-w-2xl mx-auto mb-10 leading-relaxed">{subtitle}</p>
@@ -248,7 +248,7 @@ export function HeroSection({ config, layout = 'split' }) {
                   <RatingPill stats={stats} />
                 </div>
 
-                <h1 id="hero-title" className="text-[2.5rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-heading font-bold text-primary leading-[1.02] tracking-tight mb-6 max-w-[12ch] sm:max-w-[14ch] lg:max-w-none text-balance">
+                <h1 id="hero-title" className="text-[2.5rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-brand font-bold uppercase text-primary leading-[1.02] tracking-tight mb-6 max-w-[12ch] sm:max-w-[14ch] lg:max-w-none text-balance">
                   {title}
                 </h1>
                 <p className="text-base sm:text-lg lg:text-xl text-text-light max-w-[40rem] mb-9 leading-relaxed">
@@ -351,7 +351,7 @@ export function HeroSection({ config, layout = 'split' }) {
                   {badge}
                 </div>
               )}
-              <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-white leading-[1.05] tracking-tight mb-6">
+              <h1 id="hero-title" className="text-4xl sm:text-5xl lg:text-6xl font-brand font-bold uppercase text-white leading-[1.05] tracking-tight mb-6">
                 {title}
               </h1>
               <p className="text-lg sm:text-xl text-white/88 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">{subtitle}</p>

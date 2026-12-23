@@ -6,12 +6,7 @@ export const businessConfig = {
     name: "Centro de Estudios Fuenteamarga",
     tagline: "Aprende · Comprende · Avanza",
     sector: "academia",
-    // Logotipo tipográfico activo en cabecera y footer (BrandLogo). Edita aquí las líneas y el subtítulo.
-    // Si se deja vacío, se usa el PNG de `logo` como respaldo.
-    logoWordmark: {
-      lines: ["Aprende con", "nosotros"],
-      subtitle: "Academia Fuenteamarga", // p. ej. "Centro de Estudios Fuenteamarga" o "" para ocultarlo
-    },
+    // Logo oficial de Academia Fuenteamarga (el de la fachada), usado en cabecera y footer.
     logo: "/images/logo-fuenteamarga.png",
     favicon: "/favicon.svg",
   },

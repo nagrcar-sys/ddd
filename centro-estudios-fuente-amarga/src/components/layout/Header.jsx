@@ -2,13 +2,11 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Menu, X, Phone, MapPin } from "lucide-react";
 import Button from "../ui/Button";
 import { Container } from "../ui/Container";
-import BrandLogo from "../ui/BrandLogo";
 import { getTelLink, isExternalHref } from "../../lib/utils";
 
 const Header = ({
   businessName = "Tu negocio",
   logo,
-  logoWordmark,
   phone = "",
   address = "",
   navigation = [],
@@ -84,20 +82,12 @@ const Header = ({
         <Container>
           <div className="flex items-center justify-between h-20 lg:h-24 xl:h-[6.75rem] gap-3 sm:gap-4">
             <a href="#inicio" className="flex items-center gap-3 min-w-0 flex-shrink-0" aria-label={`Ir al inicio de ${businessName}`}>
-              {logoWordmark?.lines?.length ? (
-                <BrandLogo
-                  wordmark={logoWordmark.lines}
-                  subtitle={logoWordmark.subtitle}
-                  tone="navy"
-                  size="md"
-                  className="flex-shrink-0"
-                />
-              ) : logo ? (
-                <span className="inline-flex items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-primary/[0.08] flex-shrink-0">
+              {logo ? (
+                <span className="inline-flex items-center justify-center rounded-xl bg-white px-2 py-1.5 ring-1 ring-primary/[0.06] flex-shrink-0">
                   <img
                     src={logo}
                     alt={`${businessName} - Logo`}
-                    className="h-[4.25rem] sm:h-[4.75rem] lg:h-20 xl:h-24 w-auto max-w-[180px] sm:max-w-[200px] lg:max-w-[230px] xl:max-w-[270px] flex-shrink-0 object-contain"
+                    className="h-[3.25rem] sm:h-[3.5rem] lg:h-[4.25rem] xl:h-[4.75rem] w-auto max-w-[150px] sm:max-w-[170px] lg:max-w-[200px] xl:max-w-[225px] flex-shrink-0 object-contain"
                     decoding="async"
                   />
                 </span>

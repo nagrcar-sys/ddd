@@ -81,7 +81,6 @@ function App() {
         <Header
           businessName={cleanText(businessConfig.identity?.name, "Tu negocio")}
           logo={cleanText(businessConfig.identity?.logo, null)}
-          logoWordmark={businessConfig.identity?.logoWordmark}
           phone={cleanText(businessConfig.contact?.phone, "")}
           address={cleanText(businessConfig.contact?.address, "")}
           navigation={businessConfig.navigation}
