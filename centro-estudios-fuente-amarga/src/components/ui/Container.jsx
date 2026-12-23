@@ -68,7 +68,7 @@ export const SectionHeader = ({
         </h2>
       )}
       {subtitle && (
-        <p className="text-base sm:text-lg md:text-[19px] lg:text-xl text-text-muted max-w-[62ch] leading-relaxed">
+        <p className="text-lg sm:text-xl md:text-[21px] lg:text-[22px] text-text-muted max-w-[62ch] leading-relaxed">
           {subtitle}
         </p>
       )}

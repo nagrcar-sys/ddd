@@ -46,7 +46,7 @@ export function GallerySection({ config }) {
             className="mb-0 max-w-2xl"
           />
           {badge && (
-            <div className="flex items-center gap-3 text-sm md:text-[15px] text-text-muted lg:pb-2">
+            <div className="flex items-center gap-3 text-base md:text-[17px] text-text-muted lg:pb-2">
               <span className="inline-flex items-center gap-2 rounded-full bg-white border border-primary/[0.08] px-3 py-1.5">
                 <ImagePlus className="w-4 h-4 text-primary" aria-hidden="true" />
                 {badge}
@@ -64,7 +64,7 @@ export function GallerySection({ config }) {
                 role="tab"
                 aria-selected={activeCategory === cat}
                 onClick={() => changeCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm md:text-[15px] font-medium transition-all duration-200 ${activeCategory === cat ? "bg-primary text-white shadow-sm" : "border border-primary/10 text-text-muted hover:border-primary/25 hover:text-primary bg-white"}`}
+                className={`px-4 py-2 rounded-full text-base md:text-[17px] font-medium transition-all duration-200 ${activeCategory === cat ? "bg-primary text-white shadow-sm" : "border border-primary/10 text-text-muted hover:border-primary/25 hover:text-primary bg-white"}`}
               >
                 {cat}
               </button>
@@ -100,7 +100,7 @@ export function GallerySection({ config }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A234F]/85 via-[#0A234F]/20 to-transparent" aria-hidden="true" />
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   {image.category && (
-                    <span className="inline-flex items-center text-[11px] md:text-xs font-semibold text-white/90 mb-2 uppercase tracking-[0.16em]">
+                    <span className="inline-flex items-center text-xs md:text-[13px] font-semibold text-white/90 mb-2 uppercase tracking-[0.16em]">
                       {image.category}
                     </span>
                   )}
@@ -115,7 +115,7 @@ export function GallerySection({ config }) {
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-primary/[0.08] pt-6">
-          <p className="text-sm md:text-base text-text-muted max-w-xl leading-relaxed">
+          <p className="text-[17px] md:text-lg lg:text-[19px] text-text-muted max-w-xl leading-relaxed">
             {note || "Imágenes reales de nuestras aulas y del centro en Chiclana de la Frontera."}
           </p>
           {cta?.text && cta?.href && (
@@ -153,9 +153,9 @@ export function GallerySection({ config }) {
             </button>
           )}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-center text-white max-w-2xl px-4">
-            {selectedImage.category && <span className="text-xs md:text-sm text-accent-light font-medium uppercase tracking-[0.16em]">{selectedImage.category}</span>}
+            {selectedImage.category && <span className="text-[13px] md:text-[15px] text-accent-light font-medium uppercase tracking-[0.16em]">{selectedImage.category}</span>}
             {selectedImage.title && <h3 className="text-xl md:text-2xl font-heading font-semibold mt-1">{selectedImage.title}</h3>}
-            {visibleItems.length > 1 && <p className="text-white/60 text-sm md:text-base mt-1 tabular-nums">{currentIndex + 1} / {visibleItems.length}</p>}
+            {visibleItems.length > 1 && <p className="text-white/60 text-[15px] md:text-[17px] mt-1 tabular-nums">{currentIndex + 1} / {visibleItems.length}</p>}
           </div>
         </div>
       )}

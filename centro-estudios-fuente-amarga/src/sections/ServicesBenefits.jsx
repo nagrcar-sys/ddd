@@ -130,7 +130,7 @@ export function ServicesSection({ config }) {
                   <h3 className="text-2xl sm:text-[1.7rem] md:text-[1.85rem] font-heading font-bold text-primary mb-3 leading-tight tracking-tight text-balance">
                     {service.title}
                   </h3>
-                  <p className="text-text-muted leading-relaxed text-[15px] sm:text-base md:text-[17px] max-w-[58ch]">
+                  <p className="text-text-muted leading-relaxed text-[18px] sm:text-[19px] md:text-[20px] lg:text-[21px] max-w-[58ch]">
                     {service.description}
                   </p>
                 </div>
@@ -138,7 +138,7 @@ export function ServicesSection({ config }) {
                 {features.length > 0 && (
                   <ul className="mt-6 grid gap-2.5 grid-cols-1 sm:grid-cols-2">
                     {features.map((feature, featureIndex) => (
-                      <li key={`${service.id || index}-f-${featureIndex}`} className="flex items-start gap-2.5 text-sm md:text-[15px] text-text-light">
+                      <li key={`${service.id || index}-f-${featureIndex}`} className="flex items-start gap-2.5 text-[17px] md:text-[18px] text-text-light">
                         <span className="mt-1.5 w-1 h-1 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
                         <span className="leading-relaxed">{feature}</span>
                       </li>
@@ -157,12 +157,12 @@ export function ServicesSection({ config }) {
                         const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
                         document.getElementById('contacto')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
                       }}
-                      className="inline-flex items-center gap-2 text-sm md:text-[15px] font-semibold text-primary hover:text-primary-light transition-colors group/link"
+                      className="inline-flex items-center gap-2 text-base md:text-[17px] font-semibold text-primary hover:text-primary-light transition-colors group/link"
                     >
                       {service.cta?.label || 'Solicitar información'}
                       <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
                     </a>
-                    <span className="text-xs md:text-[13px] text-text-muted whitespace-nowrap">Presencial / online</span>
+                     <span className="text-[15px] md:text-base text-text-muted whitespace-nowrap">Presencial / online</span>
                   </div>
                 </div>
               </article>
@@ -208,7 +208,7 @@ export function EditorialSection({ config }) {
             <h2 id={`${sectionId}-heading`} className="text-3xl sm:text-4xl md:text-[2.5rem] lg:text-[3.25rem] font-heading font-bold text-primary leading-[1.06] tracking-tight mb-6 text-balance">
               {title}
             </h2>
-            <p className="text-base sm:text-lg md:text-xl text-text-muted leading-relaxed max-w-[38rem] mb-8">{lead}</p>
+            <p className="text-lg sm:text-xl md:text-[21px] lg:text-[22px] text-text-muted leading-relaxed max-w-[38rem] mb-8">{lead}</p>
 
             <div className="space-y-4">
               {pillars.map((pillar, index) => {
@@ -220,7 +220,7 @@ export function EditorialSection({ config }) {
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-lg md:text-xl font-heading font-semibold text-text mb-0.5">{pillar.title}</h3>
-                      {pillar.subtitle && <p className="text-text-muted text-sm sm:text-[15px] md:text-base leading-snug">{pillar.subtitle}</p>}
+                      {pillar.subtitle && <p className="text-text-muted text-base sm:text-[17px] md:text-lg leading-snug">{pillar.subtitle}</p>}
                     </div>
                   </div>
                 );
@@ -241,7 +241,7 @@ export function EditorialSection({ config }) {
                   />
                 </div>
                 {image.caption && (
-                  <figcaption className="flex items-center gap-2.5 px-5 py-3.5 text-sm md:text-[15px] text-text-muted bg-white">
+                  <figcaption className="flex items-center gap-2.5 px-5 py-3.5 text-base md:text-[17px] text-text-muted bg-white">
                     <MapPin className="w-4 h-4 text-accent-dark flex-shrink-0" aria-hidden="true" />
                     <span>{image.caption}</span>
                   </figcaption>
@@ -256,7 +256,7 @@ export function EditorialSection({ config }) {
                   <h3 className="text-2xl sm:text-[1.75rem] md:text-[1.9rem] font-heading font-bold text-primary tracking-tight">{offerTitle}</h3>
                 </div>
                 {onlineNote && (
-                  <span className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-xs md:text-[13px] font-semibold border border-accent/20">
+                  <span className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-sm md:text-[15px] font-semibold border border-accent/20">
                     {onlineNote}
                   </span>
                 )}
@@ -268,7 +268,7 @@ export function EditorialSection({ config }) {
                     <p className="text-[11px] md:text-xs font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">{levelsTitle}</p>
                     <div className="flex flex-wrap gap-2">
                       {offerLevels.map((item, index) => (
-                        <span key={`level-${index}`} className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-sm md:text-[15px] font-medium border border-accent/20">
+                        <span key={`level-${index}`} className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-base md:text-[17px] font-medium border border-accent/20">
                           {item}
                         </span>
                       ))}
@@ -280,7 +280,7 @@ export function EditorialSection({ config }) {
                     <p className="text-[11px] md:text-xs font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">{subjectsTitle}</p>
                     <div className="flex flex-wrap gap-2">
                       {subjects.map((subject, index) => (
-                        <span key={`subject-${index}`} className="inline-flex items-center rounded-full bg-surface text-text-light px-3 py-1.5 text-sm md:text-[15px] border border-primary/[0.07]">
+                        <span key={`subject-${index}`} className="inline-flex items-center rounded-full bg-surface text-text-light px-3 py-1.5 text-base md:text-[17px] border border-primary/[0.07]">
                           {subject}
                         </span>
                       ))}
@@ -296,11 +296,11 @@ export function EditorialSection({ config }) {
                 <div>
                   <p className="text-[11px] md:text-xs font-semibold tracking-[0.18em] uppercase text-accent-light/90 mb-2">{pauEyebrow}</p>
                   <h3 className="text-xl sm:text-2xl md:text-[1.6rem] font-heading font-bold text-white tracking-tight mb-1.5">{pauTitle}</h3>
-                  {pauText && <p className="text-white/82 text-sm sm:text-[15px] md:text-base leading-relaxed max-w-[42ch]">{pauText}</p>}
+                  {pauText && <p className="text-white/82 text-base sm:text-[17px] md:text-lg leading-relaxed max-w-[42ch]">{pauText}</p>}
                 </div>
                 <a
                   href={pauCta?.href || "#contacto"}
-                  className="inline-flex items-center gap-2 text-sm md:text-[15px] font-semibold text-accent-light hover:text-white transition-colors whitespace-nowrap self-start sm:self-center"
+                  className="inline-flex items-center gap-2 text-base md:text-[17px] font-semibold text-accent-light hover:text-white transition-colors whitespace-nowrap self-start sm:self-center"
                 >
                   {pauCta?.text || "Consultar preparación"}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -335,7 +335,7 @@ export function BenefitsSection({ config }) {
                   <span className="text-[11px] md:text-xs font-semibold tracking-[0.16em] uppercase text-text-muted/70 tabular-nums">0{index + 1}</span>
                 </div>
                 <h3 className="text-xl md:text-[1.4rem] font-heading font-bold text-text mb-2.5 tracking-tight">{benefit.title}</h3>
-                <p className="text-text-muted leading-relaxed text-[15px] md:text-[17px] max-w-[42ch]">{benefit.description}</p>
+                <p className="text-text-muted leading-relaxed text-[17px] md:text-[19px] max-w-[42ch]">{benefit.description}</p>
               </div>
             );
           })}
@@ -343,7 +343,7 @@ export function BenefitsSection({ config }) {
 
         {location?.label && (
           <div className="mt-12 pt-6 border-t border-primary/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p className="inline-flex items-start sm:items-center gap-2.5 text-sm md:text-[15px] text-text-muted leading-relaxed">
+            <p className="inline-flex items-start sm:items-center gap-2.5 text-base md:text-[17px] text-text-muted leading-relaxed">
               <LocationIcon className="w-4 h-4 text-accent-dark flex-shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
               <span>{location.label}</span>
             </p>
@@ -352,7 +352,7 @@ export function BenefitsSection({ config }) {
                 href={getGoogleMapsUrl(location.address)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm md:text-[15px] font-semibold text-primary hover:text-primary-light transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-base md:text-[17px] font-semibold text-primary hover:text-primary-light transition-colors whitespace-nowrap"
               >
                 Cómo llegar
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -383,8 +383,8 @@ export function TeamSection({ config }) {
                 )}
               </div>
               <h3 className="text-lg font-heading font-bold text-text mb-1">{member.name}</h3>
-              <p className="text-primary font-medium text-sm mb-2">{member.role}</p>
-              <p className="text-text-muted text-sm">{member.specialty}</p>
+              <p className="text-primary font-medium text-base md:text-[17px] mb-2">{member.role}</p>
+              <p className="text-text-muted text-base md:text-[17px]">{member.specialty}</p>
             </article>
           ))}
         </div>
@@ -407,7 +407,7 @@ export function FAQSection({ config }) {
                 <h3 className="text-lg font-heading font-semibold text-text">{faq.question}</h3>
                 <HelpCircle className="w-5 h-5 text-text-muted group-open:text-primary transition-colors flex-shrink-0" aria-hidden="true" />
               </summary>
-              <div className="px-6 pb-6 text-text-muted leading-relaxed"><p>{faq.answer}</p></div>
+              <div className="px-6 pb-6 text-[17px] md:text-[19px] text-text-muted leading-relaxed"><p>{faq.answer}</p></div>
             </details>
           ))}
         </div>

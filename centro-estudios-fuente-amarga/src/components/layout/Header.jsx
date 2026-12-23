@@ -148,7 +148,7 @@ const Header = ({
         <div
           ref={mobileMenuRef}
           id="mobile-menu"
-          className={`lg:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-[calc(100dvh-6.5rem)] sm:max-h-[calc(100dvh-7rem)] overflow-y-auto opacity-100 visible border-t border-gray-100" : "max-h-0 overflow-hidden opacity-0 invisible"}`}
+           className={`lg:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-[calc(100dvh-6.5rem)] sm:max-h-[calc(100dvh-7rem)] overflow-y-auto opacity-100 visible border-t border-gray-100" : "max-h-0 overflow-hidden opacity-0 invisible"}`}
         >
           <div className="bg-white/98 backdrop-blur-md">
             <Container>

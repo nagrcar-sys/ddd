@@ -18,7 +18,7 @@ function StatBar({ stats }) {
         {stats.map((stat, index) => (
           <div key={`${stat.label}-${index}`} className="text-center lg:text-left min-w-0">
             <div className="text-3xl sm:text-4xl font-heading font-bold text-white mb-1 tabular-nums tracking-tight">{stat.value}</div>
-            <div className="text-white/75 text-sm sm:text-base leading-snug">{stat.label}</div>
+            <div className="text-white/75 text-base sm:text-[17px] md:text-lg leading-snug">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -90,7 +90,7 @@ function ContactCard({ contactCard }) {
             {facts.map((fact, index) => {
               const Icon = getIcon(fact.icon, Star);
               return (
-                <li key={`${fact.label}-${index}`} className="flex items-center gap-3 text-[15px] md:text-[17px] text-text">
+                <li key={`${fact.label}-${index}`} className="flex items-center gap-3 text-[17px] md:text-[19px] text-text">
                   <span className="w-8 h-8 rounded-lg bg-primary/[0.06] border border-primary/8 flex items-center justify-center text-primary flex-shrink-0">
                     <Icon className="w-4 h-4" aria-hidden="true" />
                   </span>
@@ -119,7 +119,7 @@ function RatingPill({ stats }) {
       <div className="flex items-center gap-0.5 text-accent" aria-hidden="true">
         {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}
       </div>
-      <p className="text-sm md:text-[15px] text-text">
+      <p className="text-base md:text-[17px] text-text">
         <span className="font-semibold text-primary tabular-nums">{rating.value}</span>
         <span className="text-text-muted"> · {reviews.value} {String(reviews.label).toLowerCase()}</span>
       </p>
@@ -251,7 +251,7 @@ export function HeroSection({ config, layout = 'split' }) {
                 <h1 id="hero-title" className="text-[2.5rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-brand font-bold uppercase text-primary leading-[1.02] tracking-tight mb-6 max-w-[12ch] sm:max-w-[14ch] lg:max-w-none text-balance">
                   {title}
                 </h1>
-                <p className="text-base sm:text-lg md:text-[19px] lg:text-[21px] xl:text-[22px] text-text-light max-w-[42rem] mb-9 leading-relaxed">
+                <p className="text-lg sm:text-xl md:text-[21px] lg:text-[23px] xl:text-2xl text-text-light max-w-[42rem] mb-9 leading-relaxed">
                   {subtitle}
                 </p>
                 <Ctas primaryCTA={primaryCTA} secondaryCTA={secondaryCTA} inverted={false} />
@@ -269,7 +269,7 @@ export function HeroSection({ config, layout = 'split' }) {
                       />
                     </div>
                     {heroImage.caption && (
-                      <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm md:text-[15px] text-text-muted bg-white">
+                      <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-sm sm:text-base md:text-[17px] text-text-muted bg-white">
                         <span className="inline-flex items-center gap-2 font-medium text-primary">
                           <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
                           {heroImage.caption}
@@ -314,7 +314,7 @@ export function HeroSection({ config, layout = 'split' }) {
                     <div className={`${metricValueClass(stat.value)} font-heading font-bold mb-1.5 tracking-tight tabular-nums leading-none text-white`}>
                       {stat.value}
                     </div>
-                    <div className="text-white/72 text-[13px] sm:text-sm md:text-[15px] leading-snug max-w-[14rem]">
+                    <div className="text-white/72 text-[15px] md:text-[17px] leading-snug max-w-[14rem]">
                       {stat.label}
                     </div>
                   </div>

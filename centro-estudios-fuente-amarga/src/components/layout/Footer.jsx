@@ -55,7 +55,7 @@ const Footer = ({ config }) => {
                 )}
                 <span className="sr-only">{businessName}</span>
               </div>
-              {tagline && <p className="text-gray-300 text-base md:text-[17px] mb-6 leading-relaxed">{tagline}</p>}
+              {tagline && <p className="text-gray-300 text-[17px] md:text-lg mb-6 leading-relaxed">{tagline}</p>}
               <div className="flex flex-wrap gap-3">
                 {Object.entries(socialLinks).filter(([, url]) => typeof url === "string" && url.trim()).map(([platform, url]) => {
                   const Icon = getIcon(platform, socialIconFallback[platform.toLowerCase()] || null);
@@ -78,7 +78,7 @@ const Footer = ({ config }) => {
 
             <div>
               <h3 className="font-heading font-semibold text-lg md:text-xl mb-4">Contacto</h3>
-              <address className="not-italic space-y-3 text-gray-300 text-base md:text-[17px]">
+              <address className="not-italic space-y-3 text-gray-300 text-[17px] md:text-lg">
                 {address && (
                   <a href={getGoogleMapsUrl(address)} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-white transition-colors">
                     <MapPin className="w-5 h-5 text-accent-light flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -109,7 +109,7 @@ const Footer = ({ config }) => {
             <div>
               <h3 className="font-heading font-semibold text-lg md:text-xl mb-4">Secciones</h3>
               <nav aria-label="Enlaces del sitio">
-                <ul className="space-y-2.5 text-base md:text-[17px]">
+                <ul className="space-y-2.5 text-[17px] md:text-lg">
                   {navLinks.map((link) => {
                     const external = isExternalHref(link.href);
                     return (
@@ -128,7 +128,7 @@ const Footer = ({ config }) => {
               <h3 className="font-heading font-semibold text-lg md:text-xl mb-4">Información</h3>
               {legalLinks.length > 0 ? (
                 <nav aria-label="Enlaces legales">
-                  <ul className="space-y-3 text-base md:text-[17px]">
+                  <ul className="space-y-3 text-[17px] md:text-lg">
                     {legalLinks.map((link) => {
                       const external = isExternalHref(link.href);
                       return (
@@ -136,22 +136,22 @@ const Footer = ({ config }) => {
                           <a href={link.href} className="text-gray-300 hover:text-white transition-colors" {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                             {link.label}
                           </a>
-                          {link.pending && <span className="block text-xs md:text-[13px] text-gray-300/80 mt-0.5">Pendiente de revisión legal final</span>}
+                          {link.pending && <span className="block text-[13px] md:text-sm text-gray-300/80 mt-0.5">Pendiente de revisión legal final</span>}
                         </li>
                       );
                     })}
                   </ul>
-                  {legalNote && <p className="mt-4 text-xs md:text-[13px] text-gray-300 leading-relaxed">{legalNote}</p>}
+                  {legalNote && <p className="mt-4 text-[13px] md:text-sm text-gray-300 leading-relaxed">{legalNote}</p>}
                 </nav>
               ) : (
-                <p className="text-gray-400 text-sm leading-relaxed">Atención personalizada y profesional en Chiclana de la Frontera. Escríbenos o llámanos y te orientamos sin compromiso.</p>
+                <p className="text-gray-400 text-base md:text-[17px] leading-relaxed">Atención personalizada y profesional en Chiclana de la Frontera. Escríbenos o llámanos y te orientamos sin compromiso.</p>
               )}
             </div>
           </div>
 
           <div className="mt-12 pt-8 border-t border-white/10">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <p className="text-gray-300 text-sm md:text-[15px] text-center sm:text-left">© {currentYear} {businessName}. Todos los derechos reservados.</p>
+              <p className="text-gray-300 text-base md:text-[17px] text-center sm:text-left">© {currentYear} {businessName}. Todos los derechos reservados.</p>
               {tagline && (
                 <p className="inline-flex items-center gap-2.5 text-gray-300">
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-accent/45 bg-white/[0.05] font-brand text-xs font-bold leading-none tracking-tight" aria-hidden="true">
