@@ -230,23 +230,20 @@ export const businessConfig = {
     eyebrow: "Por qué elegirnos",
     title: "Por qué elegirnos",
     subtitle:
-      "Un equipo cercano, flexibilidad y más de 20 años de experiencia acompañando a alumnos de todas las etapas.",
+      "Un equipo cercano en Chiclana de la Frontera, con flexibilidad horaria y más de 20 años de experiencia acompañando a alumnos de todas las etapas.",
     sectionId: "por-que-elegirnos",
-    differentiatorsTitle: "Lo que nos hace diferentes",
-    differentiatorsSubtitle:
-      "Un ambiente cercano en Chiclana donde cada alumno recibe la atención que necesita.",
     items: [
       {
         icon: "HeartHandshake",
         title: "Atención cercana y seguimiento personalizado",
         description:
-          "Conocemos a cada alumno, escuchamos sus necesidades y hacemos un seguimiento cercano de su progreso en cada etapa.",
+          "Conocemos a cada alumno y hacemos un seguimiento cercano de su progreso en cada etapa. Explicamos para que lo entienda y avance con base sólida: aprender para comprender, no solo memorizar.",
       },
       {
         icon: "Clock",
         title: "Flexibilidad horaria",
         description:
-          "Horarios de mañana y tarde para adaptarnos a la rutina de cada familia y facilitar la constancia en el estudio.",
+          "Horarios de mañana y tarde para adaptarnos a la rutina de cada familia y facilitar la asistencia y la constancia en el estudio.",
       },
       {
         icon: "Award",
@@ -258,7 +255,7 @@ export const businessConfig = {
         icon: "TrendingUp",
         title: "Grandes resultados en PAU",
         description:
-          "Más de 20 años preparando la PAU con buenos resultados y alumnos que alcanzan sus objetivos.",
+          "Más de 20 años preparando la PAU con grandes resultados y alumnos que alcanzan sus objetivos.",
       },
       {
         icon: "Users",
@@ -267,32 +264,11 @@ export const businessConfig = {
           "Adaptamos la enseñanza a distintos ritmos y necesidades, con atención personalizada en grupos reducidos e individuales.",
       },
     ],
-    differentiators: [
-      {
-        icon: "Users",
-        title: "Trato cercano y constante",
-        description:
-          "Profesores y maestras implicados, con seguimiento continuo y un ambiente de estudio agradable.",
-      },
-      {
-        icon: "BookOpenCheck",
-        title: "Aprender para comprender",
-        description:
-          "No se trata solo de memorizar: explicamos para que el alumno entienda y avance con base sólida.",
-      },
-      {
-        icon: "Clock",
-        title: "Flexibilidad de horarios",
-        description:
-          "Horarios de mañana y tarde para facilitar la asistencia y la constancia.",
-      },
-      {
-        icon: "MapPin",
-        title: "Centro de Estudios en Chiclana de la Frontera",
-        description:
-          "En C. Costaleros de Chiclana, n° 1, 1° H, con atención directa por WhatsApp y teléfono.",
-      },
-    ],
+    location: {
+      icon: "MapPin",
+      label: "C. Costaleros de Chiclana, 1, 1º H · 11130 Chiclana de la Frontera",
+      address: "C. Costaleros de Chiclana, n° 1, 1° H, 11130 Chiclana de la Frontera, Cádiz",
+    },
   },
   editorial: {
     sectionId: "quienes-somos",

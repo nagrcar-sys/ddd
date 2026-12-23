@@ -2,7 +2,7 @@ import { ArrowRight, Check, Sparkles, Star, UserRound, HelpCircle, Clock, Gradua
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import Card, { CardBody } from "../components/ui/Card";
 import Button from "../components/ui/Button";
-import { getIcon, isExternalHref } from "../lib/utils";
+import { getIcon, getGoogleMapsUrl, isExternalHref } from "../lib/utils";
 
 const FALLBACK_SERVICES = [
   {
@@ -335,62 +335,52 @@ export function EditorialSection({ config }) {
 
 
 export function BenefitsSection({ config }) {
-  const { eyebrow = "Por qué elegirnos", title, subtitle, items = [], differentiators = [], sectionId = "por-que-elegirnos", differentiatorsTitle = "Lo que nos hace diferentes", differentiatorsSubtitle } = config || {};
+  const { eyebrow = "Por qué elegirnos", title, subtitle, items = [], location, sectionId = "por-que-elegirnos" } = config || {};
+  const LocationIcon = getIcon(location?.icon, MapPin);
   return (
-    <>
-      <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-background">
-        <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" />
-        <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-10">
-            {items.map((benefit, index) => {
-              const Icon = getIcon(benefit.icon, Star);
-              return (
-                <div key={`${benefit.title}-${index}`} className="group relative pl-5 border-l border-primary/12 hover:border-accent transition-colors duration-300">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-surface border border-primary/[0.07] flex items-center justify-center text-primary">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-text-muted/70 tabular-nums">0{index + 1}</span>
+    <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-background">
+      <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" />
+      <Container>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-x-8 gap-y-10">
+          {items.map((benefit, index) => {
+            const Icon = getIcon(benefit.icon, Star);
+            const spanClass = index < 3 ? "xl:col-span-2" : "md:col-span-2 xl:col-span-3";
+            return (
+              <div key={`${benefit.title}-${index}`} className={`group relative pl-5 border-l border-primary/12 hover:border-accent transition-colors duration-300 ${spanClass}`}>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-surface border border-primary/[0.07] flex items-center justify-center text-primary">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-heading font-bold text-text mb-2.5 tracking-tight">{benefit.title}</h3>
-                  <p className="text-text-muted leading-relaxed text-[15px] max-w-[34ch]">{benefit.description}</p>
+                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-text-muted/70 tabular-nums">0{index + 1}</span>
                 </div>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
+                <h3 className="text-xl font-heading font-bold text-text mb-2.5 tracking-tight">{benefit.title}</h3>
+                <p className="text-text-muted leading-relaxed text-[15px] max-w-[42ch]">{benefit.description}</p>
+              </div>
+            );
+          })}
+        </div>
 
-      {differentiators.length > 0 && (
-        <Section variant="sm" className="bg-surface border-y border-primary/[0.06]" aria-labelledby="diferenciadores-heading">
-          <Container>
-            <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-              <div className="lg:col-span-4">
-                <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-accent-dark mb-4">Confianza local</p>
-                <h2 id="diferenciadores-heading" className="text-2xl sm:text-3xl font-heading font-bold text-primary tracking-tight leading-tight mb-4">{differentiatorsTitle}</h2>
-                {differentiatorsSubtitle && <p className="text-text-muted leading-relaxed">{differentiatorsSubtitle}</p>}
-              </div>
-              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {differentiators.map((diff, index) => {
-                  const Icon = getIcon(diff.icon, Star);
-                  return (
-                    <div key={`${diff.title}-${index}`} className="flex gap-4 p-5 rounded-xl bg-white/70 border border-primary/[0.06]">
-                      <div className="w-11 h-11 rounded-xl bg-[#FFF3E6] border border-accent/15 flex items-center justify-center text-accent-dark flex-shrink-0">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="text-base font-heading font-semibold text-text mb-1.5">{diff.title}</h3>
-                        <p className="text-text-muted text-sm leading-relaxed">{diff.description}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </Container>
-        </Section>
-      )}
-    </>
+        {location?.label && (
+          <div className="mt-12 pt-6 border-t border-primary/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p className="inline-flex items-start sm:items-center gap-2.5 text-sm text-text-muted leading-relaxed">
+              <LocationIcon className="w-4 h-4 text-accent-dark flex-shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+              <span>{location.label}</span>
+            </p>
+            {location.address && (
+              <a
+                href={getGoogleMapsUrl(location.address)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-light transition-colors whitespace-nowrap"
+              >
+                Cómo llegar
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )}
+      </Container>
+    </Section>
   );
 }
 
