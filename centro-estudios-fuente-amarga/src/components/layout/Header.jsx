@@ -80,14 +80,21 @@ const Header = ({
     >
       <nav className="relative" aria-label="Navegación principal">
         <Container>
-          <div className="flex items-center justify-between h-20 lg:h-24 xl:h-[6.75rem] gap-3 sm:gap-4">
-            <a href="#inicio" className="flex items-center min-w-0 flex-shrink-0" aria-label={`Ir al inicio de ${businessName}`}>
+          <div className="flex items-center justify-between gap-3 h-20 lg:h-24 xl:h-[6.75rem] sm:gap-4">
+            {/* Espaciador móvil/tablet: equilibra el botón de menú para que el logo quede centrado en el ancho real */}
+            <span className="lg:hidden w-11 h-11 flex-shrink-0" aria-hidden="true" />
+
+            <a
+              href="#inicio"
+              className="flex flex-1 lg:flex-none min-w-0 items-center justify-center lg:justify-start"
+              aria-label={`Ir al inicio de ${businessName}`}
+            >
               {logo ? (
-                <span className="flex items-center justify-center flex-shrink-0">
+                <span className="flex items-center justify-center min-w-0 max-w-full">
                   <img
                     src={logo}
                     alt={`${businessName} - Logo`}
-                    className="block h-14 sm:h-[3.75rem] lg:h-[4.5rem] xl:h-[5.25rem] w-auto max-w-[170px] sm:max-w-[190px] lg:max-w-[225px] xl:max-w-[255px] flex-shrink-0 object-contain object-center"
+                    className="block mx-auto max-h-[64px] lg:max-h-[72px] xl:max-h-[84px] w-auto max-w-full object-contain object-center"
                     decoding="async"
                   />
                 </span>
@@ -126,7 +133,7 @@ const Header = ({
 
             <button
               ref={menuButtonRef}
-              className={`lg:hidden p-2.5 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${iconBtnClass}`}
+              className={`lg:hidden shrink-0 p-2.5 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${iconBtnClass}`}
               onClick={() => setIsMobileMenuOpen((v) => !v)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
