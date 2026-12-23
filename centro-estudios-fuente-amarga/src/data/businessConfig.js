@@ -6,8 +6,10 @@ export const businessConfig = {
     name: "Centro de Estudios Fuenteamarga",
     tagline: "Aprende · Comprende · Avanza",
     sector: "academia",
-    // Logo oficial de Academia Fuenteamarga (el de la fachada), usado en cabecera y footer.
+    // Logo oficial de Academia Fuenteamarga (el de la fachada), sin fondo blanco.
+    // `logo` va sobre superficies claras (cabecera) y `logoLight` es la versión clara para el footer azul.
     logo: "/images/logo-fuenteamarga.png",
+    logoLight: "/images/logo-fuenteamarga-light.png",
     favicon: "/favicon.svg",
   },
   headerCTA: {

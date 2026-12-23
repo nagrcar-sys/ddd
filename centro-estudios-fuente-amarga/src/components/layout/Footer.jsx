@@ -5,6 +5,7 @@ import { getTelLink, getMailtoLink, getGoogleMapsUrl, getIcon, isExternalHref } 
 const Footer = ({ config }) => {
   const businessConfig = config || {};
   const businessName = businessConfig.identity?.name || "Tu negocio";
+  const footerLogo = businessConfig.identity?.logoLight || businessConfig.identity?.logo || "";
   const tagline = businessConfig.identity?.tagline || "";
   const address = businessConfig.contact?.address || "";
   const phone = businessConfig.contact?.phone || "";
@@ -35,10 +36,10 @@ const Footer = ({ config }) => {
         <div className="py-14 lg:py-20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
             <div className="lg:col-span-1">
-              <div className="flex items-center gap-3 mb-5">
-                {businessConfig.identity?.logo ? (
-                  <span className="inline-flex items-center justify-center rounded-xl bg-white px-2.5 py-2 ring-1 ring-white/15 flex-shrink-0">
-                    <img src={businessConfig.identity.logo} alt={`${businessName} - Logo`} className="h-14 sm:h-16 w-auto max-w-[190px] sm:max-w-[205px] flex-shrink-0 object-contain" loading="lazy" decoding="async" />
+              <div className="flex items-center justify-start gap-3 mb-5">
+                {footerLogo ? (
+                  <span className="flex items-center justify-center flex-shrink-0">
+                    <img src={footerLogo} alt={`${businessName} - Logo`} className="block h-[4.25rem] sm:h-[4.75rem] w-auto max-w-[210px] sm:max-w-[230px] flex-shrink-0 object-contain object-center" loading="lazy" decoding="async" />
                   </span>
                 ) : (
                   <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">

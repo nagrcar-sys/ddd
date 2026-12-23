@@ -81,13 +81,13 @@ const Header = ({
       <nav className="relative" aria-label="Navegación principal">
         <Container>
           <div className="flex items-center justify-between h-20 lg:h-24 xl:h-[6.75rem] gap-3 sm:gap-4">
-            <a href="#inicio" className="flex items-center gap-3 min-w-0 flex-shrink-0" aria-label={`Ir al inicio de ${businessName}`}>
+            <a href="#inicio" className="flex items-center min-w-0 flex-shrink-0" aria-label={`Ir al inicio de ${businessName}`}>
               {logo ? (
-                <span className="inline-flex items-center justify-center rounded-xl bg-white px-2 py-1.5 ring-1 ring-primary/[0.06] flex-shrink-0">
+                <span className="flex items-center justify-center flex-shrink-0">
                   <img
                     src={logo}
                     alt={`${businessName} - Logo`}
-                    className="h-[3.25rem] sm:h-[3.5rem] lg:h-[4.25rem] xl:h-[4.75rem] w-auto max-w-[150px] sm:max-w-[170px] lg:max-w-[200px] xl:max-w-[225px] flex-shrink-0 object-contain"
+                    className="block h-14 sm:h-[3.75rem] lg:h-[4.5rem] xl:h-[5.25rem] w-auto max-w-[170px] sm:max-w-[190px] lg:max-w-[225px] xl:max-w-[255px] flex-shrink-0 object-contain object-center"
                     decoding="async"
                   />
                 </span>
