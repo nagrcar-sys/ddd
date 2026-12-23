@@ -80,7 +80,7 @@ const Header = ({
     >
       <nav className="relative" aria-label="Navegación principal">
         <Container>
-          <div className="flex items-center justify-between gap-3 h-24 lg:h-28 xl:h-[7.5rem] sm:gap-4">
+          <div className="flex items-center justify-between gap-3 h-[6.5rem] sm:h-28 lg:h-28 xl:h-[7.5rem] sm:gap-4">
             {/* Espaciador móvil/tablet: equilibra el botón de menú para que el logo quede centrado en el ancho real */}
             <span className="lg:hidden w-11 h-11 flex-shrink-0" aria-hidden="true" />
 
@@ -94,7 +94,7 @@ const Header = ({
                   <img
                     src={logo}
                     alt={`${businessName} - Logo`}
-                    className="block mx-auto max-h-[72px] sm:max-h-[76px] lg:max-h-[80px] xl:max-h-[88px] w-auto max-w-full object-contain object-center"
+                    className="block mx-auto max-h-[84px] sm:max-h-[88px] lg:max-h-[80px] xl:max-h-[88px] w-auto max-w-full object-contain object-center"
                     decoding="async"
                   />
                 </span>
@@ -148,7 +148,7 @@ const Header = ({
         <div
           ref={mobileMenuRef}
           id="mobile-menu"
-          className={`lg:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-[calc(100dvh-6rem)] overflow-y-auto opacity-100 visible border-t border-gray-100" : "max-h-0 overflow-hidden opacity-0 invisible"}`}
+          className={`lg:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-[calc(100dvh-6.5rem)] sm:max-h-[calc(100dvh-7rem)] overflow-y-auto opacity-100 visible border-t border-gray-100" : "max-h-0 overflow-hidden opacity-0 invisible"}`}
         >
           <div className="bg-white/98 backdrop-blur-md">
             <Container>
