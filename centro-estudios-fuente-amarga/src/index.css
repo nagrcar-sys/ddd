@@ -201,7 +201,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6.5rem;
+    scroll-padding-top: 7rem;
   }
 
   @media (min-width: 1024px) {

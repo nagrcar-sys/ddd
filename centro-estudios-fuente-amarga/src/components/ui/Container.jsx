@@ -57,18 +57,18 @@ export const SectionHeader = ({
   return (
     <div className={`flex max-w-3xl flex-col gap-4 mb-12 sm:mb-16 ${alignClasses[align] || alignClasses.center} ${className}`}>
       {eyebrow && (
-        <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-accent-dark">{eyebrow}</p>
+        <p className="text-[11px] sm:text-xs md:text-[13px] font-semibold tracking-[0.22em] uppercase text-accent-dark">{eyebrow}</p>
       )}
       {title && (
         <h2
           id={titleId}
-          className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-text tracking-tight leading-[1.06] text-balance"
+          className="text-3xl sm:text-4xl md:text-[2.5rem] lg:text-[3.25rem] font-heading font-bold text-text tracking-tight leading-[1.06] text-balance"
         >
           {title}
         </h2>
       )}
       {subtitle && (
-        <p className="text-base sm:text-lg text-text-muted max-w-[62ch] leading-relaxed">
+        <p className="text-base sm:text-lg md:text-[19px] lg:text-xl text-text-muted max-w-[62ch] leading-relaxed">
           {subtitle}
         </p>
       )}

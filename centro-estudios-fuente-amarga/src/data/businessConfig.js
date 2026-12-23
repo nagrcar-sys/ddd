@@ -61,7 +61,6 @@ export const businessConfig = {
       href: "#servicios",
     },
     badge: "Presencial y online · Chiclana",
-    backgroundImage: "/images/gallery/fachada-fuenteamarga.jpg",
     heroImage: {
       src: "/images/gallery/tutoria-personalizada.jpg",
       alt: "Profesora de Centro de Estudios Fuenteamarga acompañando a dos alumnos durante una tutoría en el aula",
@@ -334,13 +333,14 @@ export const businessConfig = {
   },
 
   // Fotografía real del centro. Todas las imágenes están recortadas a 4:3 y optimizadas en /public/images/gallery.
+  // Cada foto se usa una sola vez en el recorrido: Hero (tutoría), Quiénes somos (fachada) y Galería (aulas y entrada).
   gallery: {
     eyebrow: "Galería",
     title: "El centro en imágenes",
     subtitle:
-      "Nuestras aulas, la atención cercana en las sesiones y la entrada de Centro de Estudios Fuenteamarga en Chiclana de la Frontera.",
+      "Nuestras aulas y la entrada de Centro de Estudios Fuenteamarga en Chiclana de la Frontera.",
     badge: "Fotografías reales del centro",
-    note: "Imágenes reales de nuestras aulas, de una sesión de tutoría y de la entrada del centro.",
+    note: "Imágenes reales de nuestras aulas y de la entrada del centro.",
     cta: {
       text: "Reservar plaza",
       href: "#contacto",
@@ -348,27 +348,20 @@ export const businessConfig = {
     items: [
       {
         id: 1,
-        src: "/images/gallery/tutoria-personalizada.jpg",
-        alt: "Profesora de Centro de Estudios Fuenteamarga acompañando a dos alumnos durante una tutoría en el aula",
-        category: "Aulas",
-        title: "Tutoría y atención cercana",
-      },
-      {
-        id: 2,
         src: "/images/gallery/aula-estudio.jpg",
-        alt: "Aula de estudio con mesa grande, sillas y pizarra blanca para grupos reducidos",
+        alt: "Aula de estudio de Academia Fuenteamarga con mesa grande, pizarra blanca y sillas para grupos reducidos",
         category: "Aulas",
         title: "Aulas para grupos reducidos",
       },
       {
-        id: 3,
-        src: "/images/gallery/fachada-fuenteamarga.jpg",
-        alt: "Fachada del edificio con la rotulación de Academia Fuenteamarga y el lema Aprende con nosotros",
-        category: "Centro",
-        title: "Fachada y rotulación del centro",
+        id: 2,
+        src: "/images/gallery/aula-blanca.jpg",
+        alt: "Aula luminosa de Academia Fuenteamarga con mesa larga, ventana con persiana, estantería y pizarra blanca",
+        category: "Aulas",
+        title: "Aula amplia y luminosa",
       },
       {
-        id: 4,
+        id: 3,
         src: "/images/gallery/entrada-fuenteamarga.jpg",
         alt: "Entrada de Centro de Estudios Fuenteamarga con los carteles informativos en la puerta",
         category: "Centro",

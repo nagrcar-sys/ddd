@@ -121,16 +121,16 @@ export function ServicesSection({ config }) {
                     <div className="w-12 h-12 rounded-xl bg-primary/[0.06] border border-primary/8 flex items-center justify-center text-primary flex-shrink-0">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark">{service.eyebrow}</p>
+                    <p className="text-[11px] md:text-xs font-semibold tracking-[0.18em] uppercase text-accent-dark">{service.eyebrow}</p>
                   </div>
-                  <span className="text-xs font-medium tabular-nums text-text-muted/60 pt-1">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="text-xs md:text-[13px] font-medium tabular-nums text-text-muted/60 pt-1">{String(index + 1).padStart(2, "0")}</span>
                 </div>
 
                 <div>
-                  <h3 className="text-2xl sm:text-[1.7rem] font-heading font-bold text-primary mb-3 leading-tight tracking-tight text-balance">
+                  <h3 className="text-2xl sm:text-[1.7rem] md:text-[1.85rem] font-heading font-bold text-primary mb-3 leading-tight tracking-tight text-balance">
                     {service.title}
                   </h3>
-                  <p className="text-text-muted leading-relaxed text-[15px] sm:text-base max-w-[58ch]">
+                  <p className="text-text-muted leading-relaxed text-[15px] sm:text-base md:text-[17px] max-w-[58ch]">
                     {service.description}
                   </p>
                 </div>
@@ -138,7 +138,7 @@ export function ServicesSection({ config }) {
                 {features.length > 0 && (
                   <ul className="mt-6 grid gap-2.5 grid-cols-1 sm:grid-cols-2">
                     {features.map((feature, featureIndex) => (
-                      <li key={`${service.id || index}-f-${featureIndex}`} className="flex items-start gap-2.5 text-sm text-text-light">
+                      <li key={`${service.id || index}-f-${featureIndex}`} className="flex items-start gap-2.5 text-sm md:text-[15px] text-text-light">
                         <span className="mt-1.5 w-1 h-1 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
                         <span className="leading-relaxed">{feature}</span>
                       </li>
@@ -157,12 +157,12 @@ export function ServicesSection({ config }) {
                         const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
                         document.getElementById('contacto')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
                       }}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-light transition-colors group/link"
+                      className="inline-flex items-center gap-2 text-sm md:text-[15px] font-semibold text-primary hover:text-primary-light transition-colors group/link"
                     >
                       {service.cta?.label || 'Solicitar información'}
                       <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
                     </a>
-                    <span className="text-xs text-text-muted whitespace-nowrap">Presencial / online</span>
+                    <span className="text-xs md:text-[13px] text-text-muted whitespace-nowrap">Presencial / online</span>
                   </div>
                 </div>
               </article>
@@ -201,14 +201,14 @@ export function EditorialSection({ config }) {
       <Container size="2xl">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-32 xl:top-36">
-            <p className="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-accent-dark mb-5">
+            <p className="inline-flex items-center gap-3 text-[11px] sm:text-xs md:text-[13px] font-semibold tracking-[0.22em] uppercase text-accent-dark mb-5">
               <span className="w-8 h-px bg-accent" aria-hidden="true" />
               {eyebrow}
             </p>
-            <h2 id={`${sectionId}-heading`} className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-primary leading-[1.06] tracking-tight mb-6 text-balance">
+            <h2 id={`${sectionId}-heading`} className="text-3xl sm:text-4xl md:text-[2.5rem] lg:text-[3.25rem] font-heading font-bold text-primary leading-[1.06] tracking-tight mb-6 text-balance">
               {title}
             </h2>
-            <p className="text-base sm:text-lg text-text-muted leading-relaxed max-w-[38rem] mb-8">{lead}</p>
+            <p className="text-base sm:text-lg md:text-xl text-text-muted leading-relaxed max-w-[38rem] mb-8">{lead}</p>
 
             <div className="space-y-4">
               {pillars.map((pillar, index) => {
@@ -219,8 +219,8 @@ export function EditorialSection({ config }) {
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-lg font-heading font-semibold text-text mb-0.5">{pillar.title}</h3>
-                      {pillar.subtitle && <p className="text-text-muted text-sm sm:text-[15px] leading-snug">{pillar.subtitle}</p>}
+                      <h3 className="text-lg md:text-xl font-heading font-semibold text-text mb-0.5">{pillar.title}</h3>
+                      {pillar.subtitle && <p className="text-text-muted text-sm sm:text-[15px] md:text-base leading-snug">{pillar.subtitle}</p>}
                     </div>
                   </div>
                 );
@@ -241,7 +241,7 @@ export function EditorialSection({ config }) {
                   />
                 </div>
                 {image.caption && (
-                  <figcaption className="flex items-center gap-2.5 px-5 py-3.5 text-sm text-text-muted bg-white">
+                  <figcaption className="flex items-center gap-2.5 px-5 py-3.5 text-sm md:text-[15px] text-text-muted bg-white">
                     <MapPin className="w-4 h-4 text-accent-dark flex-shrink-0" aria-hidden="true" />
                     <span>{image.caption}</span>
                   </figcaption>
@@ -252,11 +252,11 @@ export function EditorialSection({ config }) {
             <article className="bg-white rounded-2xl border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-2">{offerEyebrow}</p>
-                  <h3 className="text-2xl sm:text-[1.75rem] font-heading font-bold text-primary tracking-tight">{offerTitle}</h3>
+                  <p className="text-[11px] md:text-xs font-semibold tracking-[0.18em] uppercase text-accent-dark mb-2">{offerEyebrow}</p>
+                  <h3 className="text-2xl sm:text-[1.75rem] md:text-[1.9rem] font-heading font-bold text-primary tracking-tight">{offerTitle}</h3>
                 </div>
                 {onlineNote && (
-                  <span className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-xs font-semibold border border-accent/20">
+                  <span className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-xs md:text-[13px] font-semibold border border-accent/20">
                     {onlineNote}
                   </span>
                 )}
@@ -265,10 +265,10 @@ export function EditorialSection({ config }) {
               <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
                 {offerLevels.length > 0 && (
                   <div>
-                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">{levelsTitle}</p>
+                    <p className="text-[11px] md:text-xs font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">{levelsTitle}</p>
                     <div className="flex flex-wrap gap-2">
                       {offerLevels.map((item, index) => (
-                        <span key={`level-${index}`} className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-sm font-medium border border-accent/20">
+                        <span key={`level-${index}`} className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-sm md:text-[15px] font-medium border border-accent/20">
                           {item}
                         </span>
                       ))}
@@ -277,10 +277,10 @@ export function EditorialSection({ config }) {
                 )}
                 {subjects.length > 0 && (
                   <div>
-                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">{subjectsTitle}</p>
+                    <p className="text-[11px] md:text-xs font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">{subjectsTitle}</p>
                     <div className="flex flex-wrap gap-2">
                       {subjects.map((subject, index) => (
-                        <span key={`subject-${index}`} className="inline-flex items-center rounded-full bg-surface text-text-light px-3 py-1.5 text-sm border border-primary/[0.07]">
+                        <span key={`subject-${index}`} className="inline-flex items-center rounded-full bg-surface text-text-light px-3 py-1.5 text-sm md:text-[15px] border border-primary/[0.07]">
                           {subject}
                         </span>
                       ))}
@@ -294,13 +294,13 @@ export function EditorialSection({ config }) {
               <div className="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-accent/15 blur-2xl" aria-hidden="true" />
               <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-light/90 mb-2">{pauEyebrow}</p>
-                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-white tracking-tight mb-1.5">{pauTitle}</h3>
-                  {pauText && <p className="text-white/82 text-sm sm:text-[15px] leading-relaxed max-w-[42ch]">{pauText}</p>}
+                  <p className="text-[11px] md:text-xs font-semibold tracking-[0.18em] uppercase text-accent-light/90 mb-2">{pauEyebrow}</p>
+                  <h3 className="text-xl sm:text-2xl md:text-[1.6rem] font-heading font-bold text-white tracking-tight mb-1.5">{pauTitle}</h3>
+                  {pauText && <p className="text-white/82 text-sm sm:text-[15px] md:text-base leading-relaxed max-w-[42ch]">{pauText}</p>}
                 </div>
                 <a
                   href={pauCta?.href || "#contacto"}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-accent-light hover:text-white transition-colors whitespace-nowrap self-start sm:self-center"
+                  className="inline-flex items-center gap-2 text-sm md:text-[15px] font-semibold text-accent-light hover:text-white transition-colors whitespace-nowrap self-start sm:self-center"
                 >
                   {pauCta?.text || "Consultar preparación"}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -332,10 +332,10 @@ export function BenefitsSection({ config }) {
                   <div className="w-10 h-10 rounded-lg bg-surface border border-primary/[0.07] flex items-center justify-center text-primary">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-text-muted/70 tabular-nums">0{index + 1}</span>
+                  <span className="text-[11px] md:text-xs font-semibold tracking-[0.16em] uppercase text-text-muted/70 tabular-nums">0{index + 1}</span>
                 </div>
-                <h3 className="text-xl font-heading font-bold text-text mb-2.5 tracking-tight">{benefit.title}</h3>
-                <p className="text-text-muted leading-relaxed text-[15px] max-w-[42ch]">{benefit.description}</p>
+                <h3 className="text-xl md:text-[1.4rem] font-heading font-bold text-text mb-2.5 tracking-tight">{benefit.title}</h3>
+                <p className="text-text-muted leading-relaxed text-[15px] md:text-[17px] max-w-[42ch]">{benefit.description}</p>
               </div>
             );
           })}
@@ -343,7 +343,7 @@ export function BenefitsSection({ config }) {
 
         {location?.label && (
           <div className="mt-12 pt-6 border-t border-primary/[0.08] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p className="inline-flex items-start sm:items-center gap-2.5 text-sm text-text-muted leading-relaxed">
+            <p className="inline-flex items-start sm:items-center gap-2.5 text-sm md:text-[15px] text-text-muted leading-relaxed">
               <LocationIcon className="w-4 h-4 text-accent-dark flex-shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
               <span>{location.label}</span>
             </p>
@@ -352,7 +352,7 @@ export function BenefitsSection({ config }) {
                 href={getGoogleMapsUrl(location.address)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-light transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-sm md:text-[15px] font-semibold text-primary hover:text-primary-light transition-colors whitespace-nowrap"
               >
                 Cómo llegar
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

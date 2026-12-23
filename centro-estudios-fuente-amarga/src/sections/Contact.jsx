@@ -118,8 +118,8 @@ export function ContactSection({ config }) {
                       <Icon className="w-6 h-6" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="font-medium text-text">{item.label}</h3>
-                      <p className="text-text-muted break-words">{item.value}</p>
+                      <h3 className="font-medium text-text md:text-[17px]">{item.label}</h3>
+                      <p className="text-text-muted break-words md:text-[17px]">{item.value}</p>
                     </div>
                   </>
                 );
@@ -178,8 +178,8 @@ export function ContactSection({ config }) {
                 <div className="flex items-start gap-3 p-4 rounded-xl bg-green-50 border border-green-200" role="alert">
                   <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="flex-1">
-                    <p className="font-medium text-green-800">Mensaje enviado correctamente</p>
-                    <p className="text-sm text-green-700">{successMessage}</p>
+                    <p className="font-medium text-green-800 md:text-[17px]">Mensaje enviado correctamente</p>
+                    <p className="text-sm md:text-[15px] text-green-700">{successMessage}</p>
                   </div>
                   <button type="button" onClick={resetStatus} className="text-green-700 hover:text-green-900" aria-label="Cerrar mensaje">
                     <AlertCircle className="w-5 h-5" />
@@ -191,8 +191,8 @@ export function ContactSection({ config }) {
                 <div className="flex items-start gap-3 p-4 rounded-xl bg-red-50 border border-red-200" role="alert">
                   <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="flex-1">
-                    <p className="font-medium text-red-800">No se pudo enviar el mensaje</p>
-                    <p className="text-sm text-red-700">Inténtalo de nuevo o contáctanos por teléfono.</p>
+                    <p className="font-medium text-red-800 md:text-[17px]">No se pudo enviar el mensaje</p>
+                    <p className="text-sm md:text-[15px] text-red-700">Inténtalo de nuevo o contáctanos por teléfono.</p>
                   </div>
                   <button type="button" onClick={resetStatus} className="text-red-700 hover:text-red-900" aria-label="Cerrar mensaje">
                     <AlertCircle className="w-5 h-5" />
@@ -257,7 +257,7 @@ export function ContactSection({ config }) {
                 {submitStatus === "submitting" ? "Enviando..." : submitLabel}
               </Button>
 
-              <p className="text-xs text-text-muted text-center leading-relaxed">
+              <p className="text-xs md:text-[13px] text-text-muted text-center leading-relaxed">
                 {privacyNote}{" "}
                 <a href={privacyHref} className="text-primary hover:underline">Más información</a>.
               </p>

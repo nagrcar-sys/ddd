@@ -80,7 +80,7 @@ const Header = ({
     >
       <nav className="relative" aria-label="Navegación principal">
         <Container>
-          <div className="flex items-center justify-between gap-3 h-20 lg:h-24 xl:h-[6.75rem] sm:gap-4">
+          <div className="flex items-center justify-between gap-3 h-24 lg:h-28 xl:h-[7.5rem] sm:gap-4">
             {/* Espaciador móvil/tablet: equilibra el botón de menú para que el logo quede centrado en el ancho real */}
             <span className="lg:hidden w-11 h-11 flex-shrink-0" aria-hidden="true" />
 
@@ -94,7 +94,7 @@ const Header = ({
                   <img
                     src={logo}
                     alt={`${businessName} - Logo`}
-                    className="block mx-auto max-h-[64px] lg:max-h-[72px] xl:max-h-[84px] w-auto max-w-full object-contain object-center"
+                    className="block mx-auto max-h-[72px] sm:max-h-[76px] lg:max-h-[80px] xl:max-h-[88px] w-auto max-w-full object-contain object-center"
                     decoding="async"
                   />
                 </span>
@@ -113,7 +113,7 @@ const Header = ({
                   <a
                     key={`${link.href}-${link.label}`}
                     href={link.href}
-                    className={`${linkClass} transition-colors font-medium text-[13px] xl:text-sm whitespace-nowrap`}
+                    className={`${linkClass} transition-colors font-medium text-[13px] xl:text-[15px] whitespace-nowrap`}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
                     {link.label}
@@ -121,7 +121,7 @@ const Header = ({
                 );
               })}
               {phone && (
-                <a href={getTelLink(phone)} aria-label={`Llamar al ${phone}`} title={phone} className={`hidden xl:flex items-center gap-2 text-sm transition-colors whitespace-nowrap ${phoneClass}`}>
+                <a href={getTelLink(phone)} aria-label={`Llamar al ${phone}`} title={phone} className={`hidden xl:flex items-center gap-2 text-sm xl:text-[15px] transition-colors whitespace-nowrap ${phoneClass}`}>
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden 2xl:inline">{phone}</span>
                 </a>
@@ -148,7 +148,7 @@ const Header = ({
         <div
           ref={mobileMenuRef}
           id="mobile-menu"
-          className={`lg:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-[calc(100dvh-5rem)] overflow-y-auto opacity-100 visible border-t border-gray-100" : "max-h-0 overflow-hidden opacity-0 invisible"}`}
+          className={`lg:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-[calc(100dvh-6rem)] overflow-y-auto opacity-100 visible border-t border-gray-100" : "max-h-0 overflow-hidden opacity-0 invisible"}`}
         >
           <div className="bg-white/98 backdrop-blur-md">
             <Container>
@@ -159,7 +159,7 @@ const Header = ({
                     <a
                       key={`m-${link.href}-${link.label}`}
                       href={link.href}
-                      className="px-4 py-3 text-text hover:text-primary hover:bg-gray-50 rounded-lg transition-colors font-medium"
+                      className="px-4 py-3 text-[17px] text-text hover:text-primary hover:bg-gray-50 rounded-lg transition-colors font-medium"
                       onClick={closeMobileMenu}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
@@ -170,7 +170,7 @@ const Header = ({
                 {(phone || address) && (
                   <div className="mt-2 pt-3 border-t border-gray-100 flex flex-col gap-1">
                     {phone && (
-                      <a href={getTelLink(phone)} className="flex items-center gap-3 px-4 py-3 text-text hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" onClick={closeMobileMenu}>
+                      <a href={getTelLink(phone)} className="flex items-center gap-3 px-4 py-3 text-[17px] text-text hover:text-primary hover:bg-gray-50 rounded-lg transition-colors" onClick={closeMobileMenu}>
                         <Phone className="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true" />
                         <span>{phone}</span>
                       </a>
@@ -178,7 +178,7 @@ const Header = ({
                     {address && (
                       <div className="flex items-start gap-3 px-4 py-3 text-text-muted">
                         <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
-                        <span className="text-sm leading-snug">{address}</span>
+                        <span className="text-[15px] leading-snug md:text-base">{address}</span>
                       </div>
                     )}
                   </div>

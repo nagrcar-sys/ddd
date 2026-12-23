@@ -77,12 +77,12 @@ function ContactCard({ contactCard }) {
   return (
     <aside className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-[0_20px_50px_-20px_rgba(16,32,58,0.28)] border border-white/70 ring-1 ring-primary/5 p-6 sm:p-7 text-text max-w-[30rem] w-full lg:ml-auto">
       <div className="absolute -top-3 left-6 sm:left-7">
-        <span className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1 text-[11px] font-semibold tracking-[0.12em] uppercase border border-accent/25 shadow-sm">
+        <span className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1 text-[11px] md:text-xs font-semibold tracking-[0.12em] uppercase border border-accent/25 shadow-sm">
           {contactCard.eyebrow || 'Atención personalizada'}
         </span>
       </div>
       <div className="pt-3">
-        <h3 className="text-xl sm:text-2xl font-heading font-bold text-primary mb-4 leading-tight tracking-tight">
+        <h3 className="text-xl sm:text-2xl md:text-[1.6rem] font-heading font-bold text-primary mb-4 leading-tight tracking-tight">
           {contactCard.title || 'Clases a tu medida'}
         </h3>
         {facts.length > 0 && (
@@ -90,7 +90,7 @@ function ContactCard({ contactCard }) {
             {facts.map((fact, index) => {
               const Icon = getIcon(fact.icon, Star);
               return (
-                <li key={`${fact.label}-${index}`} className="flex items-center gap-3 text-[15px] text-text">
+                <li key={`${fact.label}-${index}`} className="flex items-center gap-3 text-[15px] md:text-[17px] text-text">
                   <span className="w-8 h-8 rounded-lg bg-primary/[0.06] border border-primary/8 flex items-center justify-center text-primary flex-shrink-0">
                     <Icon className="w-4 h-4" aria-hidden="true" />
                   </span>
@@ -119,7 +119,7 @@ function RatingPill({ stats }) {
       <div className="flex items-center gap-0.5 text-accent" aria-hidden="true">
         {[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}
       </div>
-      <p className="text-sm text-text">
+      <p className="text-sm md:text-[15px] text-text">
         <span className="font-semibold text-primary tabular-nums">{rating.value}</span>
         <span className="text-text-muted"> · {reviews.value} {String(reviews.label).toLowerCase()}</span>
       </p>
@@ -234,13 +234,13 @@ export function HeroSection({ config, layout = 'split' }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-[#F6F1EA]" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-primary/10" aria-hidden="true" />
 
-        <div className="relative pt-28 pb-10 sm:pt-32 lg:pt-36 xl:pt-40 sm:pb-14">
+        <div className="relative pt-32 pb-10 sm:pt-36 lg:pt-40 xl:pt-44 sm:pb-14">
           <Container size="2xl">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-start">
               <div className="lg:col-span-7 xl:col-span-7">
                 <div className="flex flex-wrap items-center gap-3 mb-7">
                   {badge && (
-                    <p className="inline-flex items-center rounded-full bg-primary/[0.06] px-4 py-2 text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-primary border border-primary/10">
+                    <p className="inline-flex items-center rounded-full bg-primary/[0.06] px-4 py-2 text-[11px] sm:text-xs md:text-[13px] font-semibold tracking-[0.16em] uppercase text-primary border border-primary/10">
                       <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                       {badge}
                     </p>
@@ -251,7 +251,7 @@ export function HeroSection({ config, layout = 'split' }) {
                 <h1 id="hero-title" className="text-[2.5rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-brand font-bold uppercase text-primary leading-[1.02] tracking-tight mb-6 max-w-[12ch] sm:max-w-[14ch] lg:max-w-none text-balance">
                   {title}
                 </h1>
-                <p className="text-base sm:text-lg lg:text-xl text-text-light max-w-[40rem] mb-9 leading-relaxed">
+                <p className="text-base sm:text-lg md:text-[19px] lg:text-[21px] xl:text-[22px] text-text-light max-w-[42rem] mb-9 leading-relaxed">
                   {subtitle}
                 </p>
                 <Ctas primaryCTA={primaryCTA} secondaryCTA={secondaryCTA} inverted={false} />
@@ -269,7 +269,7 @@ export function HeroSection({ config, layout = 'split' }) {
                       />
                     </div>
                     {heroImage.caption && (
-                      <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm text-text-muted bg-white">
+                      <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm md:text-[15px] text-text-muted bg-white">
                         <span className="inline-flex items-center gap-2 font-medium text-primary">
                           <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
                           {heroImage.caption}
@@ -314,7 +314,7 @@ export function HeroSection({ config, layout = 'split' }) {
                     <div className={`${metricValueClass(stat.value)} font-heading font-bold mb-1.5 tracking-tight tabular-nums leading-none text-white`}>
                       {stat.value}
                     </div>
-                    <div className="text-white/72 text-[13px] sm:text-sm leading-snug max-w-[14rem]">
+                    <div className="text-white/72 text-[13px] sm:text-sm md:text-[15px] leading-snug max-w-[14rem]">
                       {stat.label}
                     </div>
                   </div>

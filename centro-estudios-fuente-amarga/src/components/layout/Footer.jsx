@@ -31,15 +31,22 @@ const Footer = ({ config }) => {
   const socialIconFallback = { facebook: Facebook, instagram: Instagram, twitter: Twitter, linkedin: Linkedin, youtube: Youtube };
 
   return (
-    <footer className="bg-[#0A234F] text-white" role="contentinfo">
-      <Container>
+    <footer className="relative overflow-hidden bg-[#0A234F] text-white" role="contentinfo">
+      {/* Marca de agua muy suave de cierre, solo decorativa */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -bottom-8 right-2 hidden md:block font-brand text-[11rem] lg:text-[15rem] font-bold uppercase leading-none tracking-tighter text-white/[0.035]"
+      >
+        FA
+      </div>
+      <Container className="relative">
         <div className="py-14 lg:py-20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
             <div className="lg:col-span-1">
               <div className="flex items-center justify-start gap-3 mb-5">
                 {footerLogo ? (
-                  <span className="flex items-center justify-center flex-shrink-0">
-                    <img src={footerLogo} alt={`${businessName} - Logo`} className="block h-[4.25rem] sm:h-[4.75rem] w-auto max-w-[210px] sm:max-w-[230px] flex-shrink-0 object-contain object-center" loading="lazy" decoding="async" />
+                  <span className="flex items-center justify-center flex-shrink-0 max-w-full">
+                    <img src={footerLogo} alt={`${businessName} - Logo`} className="block h-auto max-h-[80px] sm:max-h-[92px] w-auto max-w-full flex-shrink-0 object-contain object-center" loading="lazy" decoding="async" />
                   </span>
                 ) : (
                   <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
@@ -48,7 +55,7 @@ const Footer = ({ config }) => {
                 )}
                 <span className="sr-only">{businessName}</span>
               </div>
-              {tagline && <p className="text-gray-300 text-base mb-6 leading-relaxed">{tagline}</p>}
+              {tagline && <p className="text-gray-300 text-base md:text-[17px] mb-6 leading-relaxed">{tagline}</p>}
               <div className="flex flex-wrap gap-3">
                 {Object.entries(socialLinks).filter(([, url]) => typeof url === "string" && url.trim()).map(([platform, url]) => {
                   const Icon = getIcon(platform, socialIconFallback[platform.toLowerCase()] || null);
@@ -70,8 +77,8 @@ const Footer = ({ config }) => {
             </div>
 
             <div>
-              <h3 className="font-heading font-semibold text-lg mb-4">Contacto</h3>
-              <address className="not-italic space-y-3 text-gray-300">
+              <h3 className="font-heading font-semibold text-lg md:text-xl mb-4">Contacto</h3>
+              <address className="not-italic space-y-3 text-gray-300 text-base md:text-[17px]">
                 {address && (
                   <a href={getGoogleMapsUrl(address)} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-white transition-colors">
                     <MapPin className="w-5 h-5 text-accent-light flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -100,9 +107,9 @@ const Footer = ({ config }) => {
             </div>
 
             <div>
-              <h3 className="font-heading font-semibold text-lg mb-4">Secciones</h3>
+              <h3 className="font-heading font-semibold text-lg md:text-xl mb-4">Secciones</h3>
               <nav aria-label="Enlaces del sitio">
-                <ul className="space-y-2.5">
+                <ul className="space-y-2.5 text-base md:text-[17px]">
                   {navLinks.map((link) => {
                     const external = isExternalHref(link.href);
                     return (
@@ -118,10 +125,10 @@ const Footer = ({ config }) => {
             </div>
 
             <div>
-              <h3 className="font-heading font-semibold text-lg mb-4">Información</h3>
+              <h3 className="font-heading font-semibold text-lg md:text-xl mb-4">Información</h3>
               {legalLinks.length > 0 ? (
                 <nav aria-label="Enlaces legales">
-                  <ul className="space-y-3">
+                  <ul className="space-y-3 text-base md:text-[17px]">
                     {legalLinks.map((link) => {
                       const external = isExternalHref(link.href);
                       return (
@@ -129,12 +136,12 @@ const Footer = ({ config }) => {
                           <a href={link.href} className="text-gray-300 hover:text-white transition-colors" {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                             {link.label}
                           </a>
-                          {link.pending && <span className="block text-xs text-gray-300/80 mt-0.5">Pendiente de revisión legal final</span>}
+                          {link.pending && <span className="block text-xs md:text-[13px] text-gray-300/80 mt-0.5">Pendiente de revisión legal final</span>}
                         </li>
                       );
                     })}
                   </ul>
-                  {legalNote && <p className="mt-4 text-xs text-gray-300 leading-relaxed">{legalNote}</p>}
+                  {legalNote && <p className="mt-4 text-xs md:text-[13px] text-gray-300 leading-relaxed">{legalNote}</p>}
                 </nav>
               ) : (
                 <p className="text-gray-400 text-sm leading-relaxed">Atención personalizada y profesional en Chiclana de la Frontera. Escríbenos o llámanos y te orientamos sin compromiso.</p>
@@ -144,8 +151,15 @@ const Footer = ({ config }) => {
 
           <div className="mt-12 pt-8 border-t border-white/10">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <p className="text-gray-400 text-sm text-center sm:text-left">© {currentYear} {businessName}. Todos los derechos reservados.</p>
-              <p className="text-gray-400 text-sm">{tagline}</p>
+              <p className="text-gray-300 text-sm md:text-[15px] text-center sm:text-left">© {currentYear} {businessName}. Todos los derechos reservados.</p>
+              {tagline && (
+                <p className="inline-flex items-center gap-2.5 text-gray-300">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-accent/45 bg-white/[0.05] font-brand text-xs font-bold leading-none tracking-tight" aria-hidden="true">
+                    <span className="text-white">F</span><span className="text-accent-light">A</span>
+                  </span>
+                  <span className="uppercase tracking-[0.14em] text-[11px] md:text-xs text-gray-300/90">{tagline}</span>
+                </p>
+              )}
             </div>
           </div>
         </div>

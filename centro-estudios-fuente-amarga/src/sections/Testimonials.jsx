@@ -34,9 +34,9 @@ function TestimonialCard({ t }) {
         <div className="flex items-center gap-3 min-w-0">
           <Avatar item={t} />
           <div className="min-w-0">
-            <h4 className="font-semibold text-text leading-tight whitespace-normal break-words [overflow-wrap:anywhere]">{t.name}</h4>
+            <h4 className="font-semibold md:text-[17px] text-text leading-tight whitespace-normal break-words [overflow-wrap:anywhere]">{t.name}</h4>
             {(t.role || t.location || t.date) && (
-              <p className="text-xs sm:text-sm text-text-muted mt-0.5 whitespace-normal break-words [overflow-wrap:anywhere]">{[t.role, t.location, t.date].filter(Boolean).join(" · ")}</p>
+              <p className="text-xs sm:text-sm md:text-[15px] text-text-muted mt-0.5 whitespace-normal break-words [overflow-wrap:anywhere]">{[t.role, t.location, t.date].filter(Boolean).join(" · ")}</p>
             )}
           </div>
         </div>
@@ -44,9 +44,9 @@ function TestimonialCard({ t }) {
       </div>
       <Stars rating={t.rating ?? 5} />
       <blockquote className="mt-4 flex-1 min-w-0">
-        <p className="text-text-muted leading-relaxed text-[15px] whitespace-normal break-words [overflow-wrap:anywhere]">“{t.text}”</p>
+        <p className="text-text-muted leading-relaxed text-[15px] md:text-[17px] whitespace-normal break-words [overflow-wrap:anywhere]">“{t.text}”</p>
       </blockquote>
-      <div className="pt-4 mt-5 border-t border-primary/[0.07] flex items-center justify-between gap-3 text-xs sm:text-sm min-w-0">
+      <div className="pt-4 mt-5 border-t border-primary/[0.07] flex items-center justify-between gap-3 text-xs sm:text-sm md:text-[15px] min-w-0">
         <span className="text-text-muted whitespace-normal break-words [overflow-wrap:anywhere]">{t.project || "Alumno/Familia"}</span>
         <span className="inline-flex items-center gap-1.5 text-primary font-medium whitespace-nowrap">
           <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -123,11 +123,11 @@ export function TestimonialsSection({ config }) {
                     <Star key={i} className="w-4 h-4 text-accent fill-current" />
                   ))}
                 </div>
-                <p className="text-base font-semibold text-primary tabular-nums">
-                  {summary.ratingLabel || "5,0"} <span className="text-text-muted font-medium text-sm">· {summary.countLabel || "41 reseñas en Google Maps"}</span>
+                <p className="text-base md:text-lg font-semibold text-primary tabular-nums">
+                  {summary.ratingLabel || "5,0"} <span className="text-text-muted font-medium text-sm md:text-[15px]">· {summary.countLabel || "41 reseñas en Google Maps"}</span>
                 </p>
               </div>
-              {summary.note && <p className="text-xs text-text-muted max-w-[28rem]">{summary.note}</p>}
+              {summary.note && <p className="text-xs md:text-[13px] text-text-muted max-w-[28rem]">{summary.note}</p>}
             </div>
           </div>
         )}
@@ -137,7 +137,7 @@ export function TestimonialsSection({ config }) {
         {safeList.length > 0 && (
           <div>
             <div className="mb-5 flex items-center justify-between gap-4">
-              <p className="text-sm text-text-muted">Desliza para leer más experiencias.</p>
+              <p className="text-sm md:text-[15px] text-text-muted">Desliza para leer más experiencias.</p>
               <div className="hidden md:flex items-center gap-2">
                 <button
                   type="button"
@@ -187,9 +187,9 @@ export function TestimonialsSection({ config }) {
         {(googleReviewsUrl || (cta?.text && cta?.href)) && (
           <div className="mt-10 pt-8 border-t border-primary/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <div>
-              {cta?.label && <p className="text-text-muted mb-1">{cta.label}</p>}
+              {cta?.label && <p className="text-text-muted md:text-[17px] mb-1">{cta.label}</p>}
               {cta?.text && cta?.href && (
-                <a href={cta.href} {...(ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-light transition-colors">
+                <a href={cta.href} {...(ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="inline-flex items-center gap-2 text-primary md:text-[17px] font-semibold hover:text-primary-light transition-colors">
                   {cta.text}
                   <ArrowRightMini />
                 </a>

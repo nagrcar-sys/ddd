@@ -30,8 +30,8 @@ const Button = forwardRef((
   }), []);
 
   const sizes = useMemo(() => ({
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
+    sm: 'px-4 py-2 text-sm md:text-[15px]',
+    md: 'px-6 py-3 text-base md:text-[17px]',
     lg: 'px-7 py-3.5 text-base sm:text-lg',
   }), []);
 
