@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles, Star, UserRound, HelpCircle, Clock, GraduationCap, BookOpen, Users, Target, MapPin } from "lucide-react";
+import { ArrowRight, Sparkles, Star, UserRound, HelpCircle, MapPin } from "lucide-react";
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import Card, { CardBody } from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -88,12 +88,11 @@ function selectService(value) {
 }
 
 export function ServicesSection({ config }) {
-  const { eyebrow = "Servicios", title, subtitle, variant = "grid", items = [], sectionId = "servicios", note } = config || {};
+  const { eyebrow = "Servicios", title, subtitle, variant = "grid", items = [], sectionId = "servicios" } = config || {};
   const rawItems = Array.isArray(items) ? items : [];
   const safeItems = rawItems.length
     ? rawItems.map((item, index) => resolveService(item, index))
     : FALLBACK_SERVICES.map((item, index) => resolveService(item, index));
-  const NoteIcon = note?.icon ? getIcon(note.icon, Clock) : null;
 
   return (
     <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-background">
@@ -106,20 +105,6 @@ export function ServicesSection({ config }) {
         className="max-w-3xl"
       />
       <Container>
-        {note && (
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-accent/25 bg-[#FFF7EE] px-5 py-4 sm:px-6 sm:py-5">
-            {NoteIcon && (
-              <span className="w-11 h-11 rounded-xl bg-white border border-accent/20 flex items-center justify-center text-accent-dark flex-shrink-0">
-                <NoteIcon className="w-5 h-5" aria-hidden="true" />
-              </span>
-            )}
-            <div className="min-w-0">
-              {note.title && <p className="font-heading font-semibold text-primary text-lg leading-snug">{note.title}</p>}
-              {note.text && <p className="text-text-muted text-sm sm:text-[15px] leading-relaxed mt-0.5">{note.text}</p>}
-            </div>
-          </div>
-        )}
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {safeItems.map((service, index) => {
             const Icon = getIcon(service.icon, Sparkles);

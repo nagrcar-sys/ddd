@@ -102,11 +102,6 @@ export const businessConfig = {
     sectionId: "servicios",
     variant: "grid",
     eyebrow: "Servicios",
-    note: {
-      icon: "Clock",
-      title: "Horarios de mañana y tarde",
-      text: "Flexibilidad horaria para compaginar el estudio con el instituto, el trabajo u otras actividades. Consulta la disponibilidad por WhatsApp o teléfono.",
-    },
     items: [
       {
         id: "servicio-1",
