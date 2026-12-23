@@ -38,6 +38,7 @@ const themeOverrides = {
   fonts: {
     sans: "'DM Sans', system-ui, -apple-system, sans-serif",
     heading: "'Fraunces', Georgia, serif",
+    brand: "'Fredoka', 'Nunito', 'Poppins', system-ui, sans-serif",
     mono: "'JetBrains Mono', monospace",
   },
   borderRadius: {

@@ -2,11 +2,13 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Menu, X, Phone, MapPin } from "lucide-react";
 import Button from "../ui/Button";
 import { Container } from "../ui/Container";
+import BrandLogo from "../ui/BrandLogo";
 import { getTelLink, isExternalHref } from "../../lib/utils";
 
 const Header = ({
   businessName = "Tu negocio",
   logo,
+  logoWordmark,
   phone = "",
   address = "",
   navigation = [],
@@ -82,7 +84,15 @@ const Header = ({
         <Container>
           <div className="flex items-center justify-between h-20 lg:h-24 xl:h-[6.75rem] gap-3 sm:gap-4">
             <a href="#inicio" className="flex items-center gap-3 min-w-0 flex-shrink-0" aria-label={`Ir al inicio de ${businessName}`}>
-              {logo ? (
+              {logoWordmark?.lines?.length ? (
+                <BrandLogo
+                  wordmark={logoWordmark.lines}
+                  subtitle={logoWordmark.subtitle}
+                  tone="navy"
+                  size="md"
+                  className="flex-shrink-0"
+                />
+              ) : logo ? (
                 <span className="inline-flex items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-primary/[0.08] flex-shrink-0">
                   <img
                     src={logo}
