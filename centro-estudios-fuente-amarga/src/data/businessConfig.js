@@ -48,7 +48,7 @@ export const businessConfig = {
   hero: {
     title: "Aprende con nosotros",
     subtitle:
-      "Bienvenida a Centro de Estudios Fuenteamarga donde impartimos clases particulares adaptadas a las necesidades de cada alumno. Desde educación primaria hasta universidad. Atención personalizada, presencial y online, con un plan adaptado a cada objetivo.",
+      "Clases particulares adaptadas a cada alumno, desde educación primaria hasta universidad. Atención personalizada, presencial y online, con un plan hecho a tu medida.",
     primaryCTA: {
       text: "Escribir por WhatsApp",
       href: "https://wa.me/34610793619",
@@ -66,12 +66,17 @@ export const businessConfig = {
     },
     contactCard: {
       eyebrow: "Atención personalizada",
-      title: "Reserva tu orientación personalizada",
-      text: "Cuéntanos el curso, la materia o la prueba que quieres preparar y te orientamos sobre la mejor opción y el horario disponible.",
-      whatsappText: "Escribir por WhatsApp",
-      phoneText: "Llamar ahora",
-      href: "#contacto",
-      linkText: "O solicita información desde el formulario",
+      title: "Clases a tu medida",
+      facts: [
+        { icon: "GraduationCap", label: "De Primaria a Universidad" },
+        { icon: "Users", label: "Grupos reducidos e individuales" },
+        { icon: "Clock", label: "Horarios de mañana y tarde" },
+        { icon: "Laptop", label: "Presencial y online" },
+      ],
+      cta: {
+        text: "Pedir información",
+        href: "#contacto",
+      },
     },
     stats: [
       { value: "5,0 ★", label: "Valoración en Google" },
@@ -275,7 +280,7 @@ export const businessConfig = {
     eyebrow: "Quiénes somos",
     title: "Un proyecto educativo liderado por Lorena",
     lead:
-      "Centro de Estudios Fuenteamarga está liderado por Lorena, con más de 20 años de experiencia en la enseñanza, vocación y acompañamiento a cada alumno. Formamos un equipo multidisciplinar de maestros, graduados y licenciados especializados en distintas etapas y áreas.",
+      "Liderado por Lorena, con más de 20 años de experiencia, y un equipo multidisciplinar de maestros, graduados y licenciados.",
     image: {
       src: "/images/gallery/fachada-fuenteamarga.jpg",
       alt: "Fachada de Academia Fuenteamarga con la rotulación del centro y el lema Aprende con nosotros en Chiclana de la Frontera",
@@ -285,53 +290,49 @@ export const businessConfig = {
       {
         icon: "HeartHandshake",
         title: "Atención cercana y seguimiento personalizado",
-        description:
-          "Realizamos un seguimiento personalizado de cada alumno, con una atención cercana que permite detectar dificultades, reforzar contenidos y acompañar su progreso en cada etapa.",
+        subtitle: "Seguimiento cercano en cada etapa",
       },
       {
         icon: "Users",
         title: "Equipo multidisciplinar",
-        description:
-          "Maestros, graduados y licenciados especializados en distintas etapas y áreas, coordinados para dar respuesta a las necesidades de cada alumno.",
+        subtitle: "Maestros, graduados y licenciados especializados",
       },
       {
         icon: "Clock",
         title: "Flexibilidad y adaptación a cada familia",
-        description:
-          "Nos adaptamos a las necesidades de cada familia para facilitar la conciliación y la constancia en el estudio.",
-        bullets: [
-          "Horario de mañana y tarde",
-          "Flexibilidad en la organización",
-          "Formación de grupos adaptados",
-        ],
+        subtitle: "Horarios de mañana y tarde",
       },
     ],
+    offerEyebrow: "Formación",
     offerTitle: "Nuestra oferta educativa",
-    onlineNote: "Clases online",
+    onlineNote: "También online",
+    levelsTitle: "Niveles",
     offerLevels: [
-      "Educación primaria",
-      "Educación secundaria (ESO)",
+      "Primaria",
+      "ESO",
       "Bachillerato",
-      "Preparación de pruebas de acceso",
+      "Pruebas de acceso",
       "Escuela de Adultos",
-      "Preparación para la PAU",
-      "Estudios universitarios",
+      "PAU",
+      "Universidad",
     ],
     subjectsTitle: "Asignaturas",
     subjects: [
       "Matemáticas",
-      "Biología",
-      "Ciencias generales",
       "Física",
       "Química",
+      "Biología",
       "Lengua",
+      "Ciencias",
       "Otras materias",
     ],
+    pauEyebrow: "Objetivo PAU",
     pauTitle: "Preparación para la PAU",
-    pauText:
-      "Contamos con más de 20 años de experiencia preparando a alumnos para superar la PAU con seguridad y grandes resultados.",
-    pauClosing:
-      "Tu futuro empieza con una buena preparación. ¡Aprende con nosotros y trabaja por tus sueños!",
+    pauText: "Más de 20 años preparando la PAU con grandes resultados.",
+    pauCta: {
+      text: "Consultar preparación",
+      href: "#contacto",
+    },
   },
 
   // Fotografía real del centro. Todas las imágenes están recortadas a 4:3 y optimizadas en /public/images/gallery.

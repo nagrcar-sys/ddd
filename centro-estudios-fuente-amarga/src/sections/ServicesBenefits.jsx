@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Sparkles, Star, UserRound, HelpCircle, Clock, GraduationCap, BookOpen, Users, Target, MapPin } from "lucide-react";
+import { ArrowRight, Sparkles, Star, UserRound, HelpCircle, Clock, GraduationCap, BookOpen, Users, Target, MapPin } from "lucide-react";
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import Card, { CardBody } from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -192,20 +192,23 @@ export function ServicesSection({ config }) {
 
 export function EditorialSection({ config }) {
   const {
-    sectionId = "lo-que-nos-hace-diferentes",
+    sectionId = "quienes-somos",
     eyebrow = "Quiénes somos",
     title = "Un proyecto educativo liderado por Lorena",
     lead = "",
     image,
     pillars = [],
+    offerEyebrow = "Formación",
     offerTitle = "Nuestra oferta educativa",
     onlineNote = "",
+    levelsTitle = "Niveles",
     offerLevels = [],
     subjectsTitle = "Asignaturas",
     subjects = [],
+    pauEyebrow = "Objetivo PAU",
     pauTitle = "Preparación para la PAU",
     pauText = "",
-    pauClosing = "",
+    pauCta,
   } = config || {};
 
   return (
@@ -222,30 +225,17 @@ export function EditorialSection({ config }) {
             </h2>
             <p className="text-base sm:text-lg text-text-muted leading-relaxed max-w-[38rem] mb-8">{lead}</p>
 
-            <div className="space-y-5">
+            <div className="space-y-4">
               {pillars.map((pillar, index) => {
                 const Icon = getIcon(pillar.icon, Sparkles);
-                const bullets = Array.isArray(pillar.bullets) ? pillar.bullets : [];
                 return (
-                  <div key={`${pillar.title}-${index}`} className="border-t border-primary/10 pt-5">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-white border border-primary/8 flex items-center justify-center text-primary flex-shrink-0">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-heading font-semibold text-text mb-2">{pillar.title}</h3>
-                        <p className="text-text-muted leading-relaxed text-[15px]">{pillar.description}</p>
-                        {bullets.length > 0 && (
-                          <ul className="mt-4 space-y-2.5">
-                            {bullets.map((bullet, bIndex) => (
-                              <li key={`${pillar.title}-b-${bIndex}`} className="flex items-start gap-2.5 text-sm text-text-light">
-                                <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
-                                <span className="leading-relaxed">{bullet}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
+                  <div key={`${pillar.title}-${index}`} className="flex items-start gap-4 border-t border-primary/10 pt-4">
+                    <div className="w-10 h-10 rounded-lg bg-white border border-primary/8 flex items-center justify-center text-primary flex-shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-heading font-semibold text-text mb-0.5">{pillar.title}</h3>
+                      {pillar.subtitle && <p className="text-text-muted text-sm sm:text-[15px] leading-snug">{pillar.subtitle}</p>}
                     </div>
                   </div>
                 );
@@ -253,7 +243,7 @@ export function EditorialSection({ config }) {
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5">
             {image?.src && (
               <figure className="overflow-hidden rounded-2xl border border-primary/[0.08] bg-white shadow-[0_1px_2px_rgba(16,32,58,0.03)]">
                 <div className="aspect-[4/3] w-full overflow-hidden bg-[#F0EBE4]">
@@ -274,11 +264,11 @@ export function EditorialSection({ config }) {
               </figure>
             )}
 
-            <article className="bg-white rounded-2xl border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] p-6 sm:p-8 lg:p-9">
-              <div className="flex flex-wrap items-start justify-between gap-4 mb-7">
+            <article className="bg-white rounded-2xl border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] p-6 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">Formación</p>
-                  <h3 className="text-2xl sm:text-3xl font-heading font-bold text-primary tracking-tight">{offerTitle}</h3>
+                  <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-2">{offerEyebrow}</p>
+                  <h3 className="text-2xl sm:text-[1.75rem] font-heading font-bold text-primary tracking-tight">{offerTitle}</h3>
                 </div>
                 {onlineNote && (
                   <span className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-xs font-semibold border border-accent/20">
@@ -287,43 +277,49 @@ export function EditorialSection({ config }) {
                 )}
               </div>
 
-              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
-                {offerLevels.map((item, index) => (
-                  <li key={`level-${index}`} className="flex items-start gap-3 text-text-light py-2 border-b border-primary/[0.06] last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0">
-                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
-                    <span className="leading-relaxed text-[15px]">{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 pt-7 border-t border-primary/[0.08]">
-                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-4">{subjectsTitle}</p>
-                <div className="flex flex-wrap gap-2">
-                  {subjects.map((subject, index) => (
-                    <span key={`subject-${index}`} className="inline-flex items-center rounded-full bg-surface text-text-light px-3.5 py-1.5 text-sm border border-primary/[0.07]">
-                      {subject}
-                    </span>
-                  ))}
-                </div>
+              <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
+                {offerLevels.length > 0 && (
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">{levelsTitle}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {offerLevels.map((item, index) => (
+                        <span key={`level-${index}`} className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1.5 text-sm font-medium border border-accent/20">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {subjects.length > 0 && (
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark mb-3">{subjectsTitle}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {subjects.map((subject, index) => (
+                        <span key={`subject-${index}`} className="inline-flex items-center rounded-full bg-surface text-text-light px-3 py-1.5 text-sm border border-primary/[0.07]">
+                          {subject}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </article>
 
-            <article className="bg-primary text-white rounded-2xl p-6 sm:p-8 lg:p-9 relative overflow-hidden">
-              <div className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-accent/15 blur-2xl" aria-hidden="true" />
-              <div className="pointer-events-none absolute left-0 bottom-0 w-40 h-40 rounded-full bg-white/5 blur-2xl" aria-hidden="true" />
-              <div className="relative">
-                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-light/90 mb-3">Objetivo PAU</p>
-                <h3 className="text-2xl sm:text-3xl font-heading font-bold text-white mb-4 tracking-tight">{pauTitle}</h3>
-                <p className="text-white/82 text-base sm:text-lg leading-relaxed max-w-[46rem] mb-8">{pauText}</p>
-                <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 pt-6 border-t border-white/12">
-                  <p className="text-xl sm:text-2xl font-heading font-semibold text-white leading-snug max-w-[28rem]">
-                    {pauClosing}
-                  </p>
-                  <a href="#contacto" className="inline-flex items-center gap-2 text-sm font-semibold text-accent-light hover:text-white transition-colors whitespace-nowrap">
-                    Consultar preparación
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
+            <article className="bg-primary text-white rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+              <div className="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-accent/15 blur-2xl" aria-hidden="true" />
+              <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-light/90 mb-2">{pauEyebrow}</p>
+                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-white tracking-tight mb-1.5">{pauTitle}</h3>
+                  {pauText && <p className="text-white/82 text-sm sm:text-[15px] leading-relaxed max-w-[42ch]">{pauText}</p>}
                 </div>
+                <a
+                  href={pauCta?.href || "#contacto"}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-accent-light hover:text-white transition-colors whitespace-nowrap self-start sm:self-center"
+                >
+                  {pauCta?.text || "Consultar preparación"}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
               </div>
             </article>
           </div>

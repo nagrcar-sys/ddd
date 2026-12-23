@@ -1,7 +1,7 @@
-import { ArrowRight, Star, Phone, MessageCircle } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 import Button from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
-import { getIcon, getTelLink, isExternalHref } from '../lib/utils';
+import { getIcon, isExternalHref } from '../lib/utils';
 
 function metricValueClass(value) {
   const length = String(value || '').length;
@@ -68,52 +68,45 @@ function Ctas({ primaryCTA, secondaryCTA, align = 'left', inverted = true }) {
   );
 }
 
-function ContactCard({ contactCard, contactInfo }) {
+function ContactCard({ contactCard }) {
   if (!contactCard) return null;
-  const phone = contactInfo?.phone;
-  const telHref = phone ? getTelLink(phone) : null;
-  const whatsapp = contactInfo?.whatsappUrl;
+  const facts = Array.isArray(contactCard.facts) ? contactCard.facts : [];
+  const ctaHref = contactCard.cta?.href || contactCard.href || '#contacto';
+  const ctaText = contactCard.cta?.text || contactCard.linkText || 'Pedir información';
+  const ctaExternal = isExternalHref(ctaHref);
   return (
-    <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-[0_20px_50px_-20px_rgba(16,32,58,0.28)] border border-white/70 ring-1 ring-primary/5 p-6 sm:p-8 text-text max-w-[30rem] w-full ml-auto">
-      <div className="absolute -top-3 left-6 sm:left-8">
+    <aside className="relative bg-white/95 backdrop-blur-sm rounded-2xl shadow-[0_20px_50px_-20px_rgba(16,32,58,0.28)] border border-white/70 ring-1 ring-primary/5 p-6 sm:p-7 text-text max-w-[30rem] w-full lg:ml-auto">
+      <div className="absolute -top-3 left-6 sm:left-7">
         <span className="inline-flex items-center rounded-full bg-[#FFF3E6] text-primary px-3 py-1 text-[11px] font-semibold tracking-[0.12em] uppercase border border-accent/25 shadow-sm">
           {contactCard.eyebrow || 'Atención personalizada'}
         </span>
       </div>
       <div className="pt-3">
-        <p className="text-sm font-medium text-text-muted mb-2">Orientación sin compromiso</p>
-        <h3 className="text-2xl sm:text-[1.7rem] font-heading font-bold text-primary mb-3 leading-tight tracking-tight">
-          {contactCard.title || 'Solicita información'}
+        <h3 className="text-xl sm:text-2xl font-heading font-bold text-primary mb-4 leading-tight tracking-tight">
+          {contactCard.title || 'Clases a tu medida'}
         </h3>
-        <p className="text-text-muted mb-7 leading-relaxed text-[15px] sm:text-base">
-          {contactCard.text || 'Cuéntanos qué necesitas y te responderemos con la mejor opción.'}
-        </p>
-        <div className="flex flex-col gap-3">
-          {whatsapp && (
-            <Button asChild variant="primary" size="md" className="justify-center">
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                {contactCard.whatsappText || 'Hablar por WhatsApp'}
-              </a>
-            </Button>
-          )}
-          {telHref && (
-            <a href={telHref} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-[var(--radius-default)] border border-primary/15 text-primary font-medium hover:bg-primary/[0.04] transition-colors">
-              <Phone className="w-4 h-4" aria-hidden="true" />
-              {contactCard.phoneText || `Llamar al ${phone}`}
-            </a>
-          )}
-        </div>
-        <div className="mt-5 pt-5 border-t border-gray-100 flex items-center justify-between gap-4">
-          {contactCard.href && (
-            <a href={contactCard.href} className="text-sm text-text-muted hover:text-primary font-medium transition-colors underline decoration-primary/20 underline-offset-4">
-              {contactCard.linkText || 'O escríbenos desde el formulario'}
-            </a>
-          )}
-          <span className="text-xs text-text-muted/80 tabular-nums whitespace-nowrap">Respuesta cercana</span>
-        </div>
+        {facts.length > 0 && (
+          <ul className="space-y-2.5 mb-6">
+            {facts.map((fact, index) => {
+              const Icon = getIcon(fact.icon, Star);
+              return (
+                <li key={`${fact.label}-${index}`} className="flex items-center gap-3 text-[15px] text-text">
+                  <span className="w-8 h-8 rounded-lg bg-primary/[0.06] border border-primary/8 flex items-center justify-center text-primary flex-shrink-0">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span className="leading-snug">{fact.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        <Button asChild variant="primary" size="md" className="w-full justify-center">
+          <a href={ctaHref} {...(ctaExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            {ctaText} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </Button>
       </div>
-    </div>
+    </aside>
   );
 }
 
@@ -134,7 +127,7 @@ function RatingPill({ stats }) {
   );
 }
 
-export function HeroSection({ config, layout = 'split', contactInfo }) {
+export function HeroSection({ config, layout = 'split' }) {
   const {
     title = 'Un servicio profesional pensado para ti',
     subtitle = 'Atención cercana, soluciones claras y una experiencia cuidada de principio a fin.',
@@ -262,12 +255,6 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
                   {subtitle}
                 </p>
                 <Ctas primaryCTA={primaryCTA} secondaryCTA={secondaryCTA} inverted={false} />
-
-                <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-text-muted">
-                  <span className="inline-flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />Chiclana de la Frontera</span>
-                  <span className="inline-flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />Presencial y online</span>
-                  <span className="inline-flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />De Primaria a Universidad</span>
-                </div>
               </div>
 
               <div className="lg:col-span-5 xl:col-span-5 flex flex-col gap-5 lg:justify-end min-w-0">
@@ -293,7 +280,7 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
                   </figure>
                 )}
                 {contactCard ? (
-                  <ContactCard contactCard={contactCard} contactInfo={contactInfo} />
+                  <ContactCard contactCard={contactCard} />
                 ) : (
                   <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-primary/8 shadow-[0_20px_50px_-20px_rgba(16,32,58,0.2)] max-w-[30rem] w-full ml-auto">
                     <p className="text-[11px] font-semibold text-accent-dark uppercase tracking-[0.18em] mb-5">Por qué elegirnos</p>
@@ -371,7 +358,7 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
               <Ctas primaryCTA={primaryCTA} secondaryCTA={secondaryCTA} inverted />
             </div>
             <div className="relative">
-              {contactCard ? <ContactCard contactCard={contactCard} contactInfo={contactInfo} /> : <TrustCards trustIndicators={trustIndicators} />}
+              {contactCard ? <ContactCard contactCard={contactCard} /> : <TrustCards trustIndicators={trustIndicators} />}
             </div>
           </div>
           <StatBar stats={stats} />

@@ -89,7 +89,7 @@ function App() {
         />
 
         <main id="main-content" role="main">
-          <HeroSection config={heroConfig} layout={heroLayout} contactInfo={businessConfig.contact} />
+          <HeroSection config={heroConfig} layout={heroLayout} />
 
           {businessConfig.editorial && <EditorialSection config={businessConfig.editorial} />}
 
