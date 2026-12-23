@@ -1,9 +1,9 @@
-// Business data configuration - Academia Fuenteamarga
-// Contenido real basado en cartel oficial y datos facilitados por la clienta.
+// Business data configuration - Centro de Estudios Fuenteamarga
+// Contenido actualizado a partir del brief de Lorena (PDF y fotografías reales del centro).
 
 export const businessConfig = {
   identity: {
-    name: "Academia Fuenteamarga",
+    name: "Centro de Estudios Fuenteamarga",
     tagline: "Aprende · Comprende · Avanza",
     sector: "academia",
     logo: "/images/logo-fuenteamarga.png",
@@ -27,9 +27,9 @@ export const businessConfig = {
   },
   navigation: [
     { label: "Inicio", href: "#inicio" },
+    { label: "Quiénes somos", href: "#quienes-somos" },
     { label: "Servicios", href: "#servicios" },
-    { label: "Beneficios", href: "#beneficios" },
-    { label: "Diferenciales", href: "#lo-que-nos-hace-diferentes" },
+    { label: "Por qué elegirnos", href: "#por-que-elegirnos" },
     { label: "Galería", href: "#galeria" },
     { label: "Opiniones", href: "#testimonios" },
     { label: "Contacto", href: "#contacto" },
@@ -46,9 +46,9 @@ export const businessConfig = {
     { label: "Política de cookies", href: "#cookies" },
   ],
   hero: {
-    title: "Tu éxito empieza aquí",
+    title: "Aprende con nosotros",
     subtitle:
-      "Clases particulares en Chiclana de la Frontera para aprender, entender y avanzar con seguridad. Atención personalizada, presencial y online, con un plan adaptado a cada objetivo.",
+      "Bienvenida a Centro de Estudios Fuenteamarga donde impartimos clases particulares adaptadas a las necesidades de cada alumno. Desde educación primaria hasta universidad. Atención personalizada, presencial y online, con un plan adaptado a cada objetivo.",
     primaryCTA: {
       text: "Escribir por WhatsApp",
       href: "https://wa.me/34610793619",
@@ -57,11 +57,16 @@ export const businessConfig = {
       text: "Ver servicios",
       href: "#servicios",
     },
-    badge: "Plazo de matrícula abierto · Plazas limitadas",
-    backgroundImage: "/images/hero-estudio.jpg",
+    badge: "Presencial y online · Chiclana",
+    backgroundImage: "/images/gallery/fachada-fuenteamarga.jpg",
+    heroImage: {
+      src: "/images/gallery/tutoria-personalizada.jpg",
+      alt: "Profesora de Centro de Estudios Fuenteamarga acompañando a dos alumnos durante una tutoría en el aula",
+      caption: "Tutoría y atención cercana",
+    },
     contactCard: {
-      eyebrow: "Plazas limitadas",
-      title: "Reserva orientación personalizada",
+      eyebrow: "Atención personalizada",
+      title: "Reserva tu orientación personalizada",
       text: "Cuéntanos el curso, la materia o la prueba que quieres preparar y te orientamos sobre la mejor opción y el horario disponible.",
       whatsappText: "Escribir por WhatsApp",
       phoneText: "Llamar ahora",
@@ -78,9 +83,9 @@ export const businessConfig = {
       { value: "Online", label: "También en modalidad online" },
     ],
     trustIndicators: [
-      { icon: "GraduationCap", label: "Profesores cualificados" },
-      { icon: "Users", label: "Grupos reducidos" },
-      { icon: "Target", label: "Resultados reales" },
+      { icon: "GraduationCap", label: "De Primaria a Universidad" },
+      { icon: "Users", label: "Grupos reducidos e individuales" },
+      { icon: "Target", label: "Resultados en PAU" },
       { icon: "Clock", label: "Horarios de mañana y tarde" },
     ],
   },
@@ -88,126 +93,178 @@ export const businessConfig = {
   services: {
     title: "Clases y preparación adaptadas a ti",
     subtitle:
-      "Aprende, comprende y avanza con un apoyo académico cercano en Chiclana de la Frontera. Más que clases, formamos futuro.",
+      "Refuerzo escolar, preparación de exámenes y acompañamiento académico para cada etapa: desde educación primaria hasta universidad.",
     sectionId: "servicios",
     variant: "grid",
+    eyebrow: "Servicios",
+    note: {
+      icon: "Clock",
+      title: "Horarios de mañana y tarde",
+      text: "Flexibilidad horaria para compaginar el estudio con el instituto, el trabajo u otras actividades. Consulta la disponibilidad por WhatsApp o teléfono.",
+    },
     items: [
       {
         id: "servicio-1",
-        icon: "Users",
-        eyebrow: "Atención cercana",
-        title: "Grupos reducidos e individuales",
+        icon: "BookOpen",
+        eyebrow: "Refuerzo escolar",
+        title: "Refuerzo escolar en todos los niveles y asignaturas",
         description:
-          "El objetivo es conseguir que el alumno aproveche al máximo la clase con una atención individualizada según sus necesidades.",
+          "Apoyo continuo en todas las materias y etapas, desde educación primaria hasta universidad, adaptado al ritmo y a las necesidades de cada alumno.",
         features: [
-          "Grupos reducidos",
-          "Atención individualizada",
-          "Ambiente de estudio cercano",
-          "Seguimiento personal",
+          "Todas las asignaturas",
+          "Primaria, ESO, Bachillerato y Universidad",
+          "Explicaciones claras y adaptadas",
+          "Seguimiento del curso",
         ],
-        cta: { label: "Reservar plaza", value: "grupos-individual" },
+        cta: { label: "Pedir información", value: "refuerzo-escolar" },
       },
       {
         id: "servicio-2",
-        icon: "BookOpen",
-        eyebrow: "Apoyo integral",
-        title: "Todas las asignaturas",
+        icon: "GraduationCap",
+        eyebrow: "Pruebas y acceso",
+        title: "Preparación de pruebas de acceso, escuelas de adultos y PAU",
         description:
-          "Contamos con un equipo de profesionales titulados y especializados en las distintas áreas de conocimiento capacitados para resolver las dudas de los alumnos y ofrecerles apoyo en todas las materias y niveles educativos.",
+          "Preparamos las pruebas de acceso, la Escuela de Adultos y la PAU (Selectividad), con un plan de estudio centrado en los contenidos clave.",
         features: [
-          "Todas las asignaturas",
-          "Adaptado al ritmo del alumno",
-          "Pruebas de acceso y Escuela de Adultos",
-          "Seguimiento continuo",
+          "Pruebas de acceso",
+          "Escuela de Adultos",
+          "Asignaturas específicas de la PAU",
+          "Enfoque en la nota objetivo",
         ],
-        cta: { label: "Pedir información", value: "pruebas-acceso-adultos" },
+        cta: { label: "Preparar mi prueba", value: "pruebas-acceso-pau" },
       },
       {
         id: "servicio-3",
-        icon: "GraduationCap",
-        eyebrow: "Etapas educativas",
-        title: "Primaria · ESO · Bachillerato",
+        icon: "Users",
+        eyebrow: "Presencial",
+        title: "Clases presenciales en grupos reducidos e individuales",
         description:
-          "Nuestro equipo de maestros, graduados y licenciados especializados en las distintas etapas educativas, ofrecen un acompañamiento académico personalizado desde primaria hasta bachillerato. Nuestro objetivo es proporcionar explicaciones claras, resolver las dudas del alumnado y ofrecer un apoyo constante y adaptado a las necesidades de cada curso.",
+          "Clases presenciales en nuestro centro de Chiclana, en grupos reducidos o individuales, con atención cercana y participación constante.",
         features: [
-          "Primaria",
-          "ESO",
-          "Bachillerato",
-          "Apoyo adaptado a cada etapa",
+          "Grupos reducidos",
+          "Clases individuales",
+          "Atención personalizada",
+          "Ambiente de estudio cercano",
         ],
-        cta: { label: "Ver opciones", value: "primaria-eso-bachillerato" },
+        cta: { label: "Reservar plaza", value: "presencial" },
       },
       {
         id: "servicio-4",
-        icon: "Target",
-        eyebrow: "Objetivo nota",
-        title: "Asignaturas específicas de la PAU",
+        icon: "Laptop",
+        eyebrow: "Online",
+        title: "Clases online",
         description:
-          "Preparación de asignaturas específicas de la PAU (Selectividad) para reforzar lo importante y alcanzar la nota objetivo.",
+          "Atención personalizada también en modalidad online, para aprender desde casa con explicaciones claras y seguimiento.",
         features: [
-          "Asignaturas específicas de la PAU",
-          "Refuerzo de contenidos clave",
-          "Resolución de dudas",
-          "Enfoque en la nota objetivo",
+          "Modalidad online",
+          "Atención personalizada",
+          "Flexibilidad de horario",
+          "Seguimiento del alumno",
         ],
-        cta: { label: "Preparar la PAU", value: "pau" },
+        cta: { label: "Consultar clases online", value: "online" },
       },
       {
         id: "servicio-5",
-        icon: "Clock",
-        eyebrow: "Flexibilidad real",
-        title: "Horarios de mañana y tarde",
+        icon: "Lightbulb",
+        eyebrow: "Aprender a estudiar",
+        title: "Técnicas de estudio",
         description:
-          "Flexibilidad horaria para compatibilizar el estudio con el instituto, el trabajo u otras actividades. Consulta la disponibilidad.",
+          "Enseñamos a organizar el estudio, resumir, sintetizar y planificar el tiempo para estudiar de forma más eficaz y autónoma.",
         features: [
-          "Turnos de mañana y tarde",
-          "Clases online",
-          "Flexibilidad según disponibilidad",
-          "Compatibilidad con tu rutina",
-          "Consulta tramos por WhatsApp o teléfono",
+          "Organización y planificación",
+          "Resúmenes y esquemas",
+          "Métodos de memorización",
+          "Autonomía en el estudio",
         ],
-        cta: { label: "Consultar horarios", value: "horario" },
+        cta: { label: "Mejorar el estudio", value: "tecnicas-estudio" },
+      },
+      {
+        id: "servicio-6",
+        icon: "ClipboardCheck",
+        eyebrow: "Acompañamiento",
+        title: "Seguimiento académico",
+        description:
+          "Seguimos de cerca la evolución de cada alumno para detectar dificultades a tiempo y reforzar lo que necesita en cada momento.",
+        features: [
+          "Revisión del progreso",
+          "Detección de dificultades",
+          "Comunicación con las familias",
+          "Refuerzo continuo",
+        ],
+        cta: { label: "Pedir seguimiento", value: "seguimiento-academico" },
+      },
+      {
+        id: "servicio-7",
+        icon: "Target",
+        eyebrow: "Orientación",
+        title: "Orientación educativa",
+        description:
+          "Orientamos a alumnos y familias sobre itinerarios académicos, elección de asignaturas y decisiones de futuro.",
+        features: [
+          "Orientación académica",
+          "Itinerarios y asignaturas",
+          "Acompañamiento a familias",
+          "Decisiones de futuro",
+        ],
+        cta: { label: "Solicitar orientación", value: "orientacion-educativa" },
+      },
+      {
+        id: "servicio-8",
+        icon: "BookOpenCheck",
+        eyebrow: "Exámenes",
+        title: "Preparación de exámenes",
+        description:
+          "Planificamos el repaso y practicamos con ejercicios y simulacros para llegar a los exámenes con seguridad y confianza.",
+        features: [
+          "Planificación del repaso",
+          "Ejercicios y simulacros",
+          "Resolución de dudas",
+          "Control del tiempo",
+        ],
+        cta: { label: "Preparar mis exámenes", value: "preparacion-examenes" },
       },
     ],
   },
 
   benefits: {
-    title: "Más que clases, formamos futuro",
+    eyebrow: "Por qué elegirnos",
+    title: "Por qué elegirnos",
     subtitle:
-      "Un equipo docente cercano que acompaña a cada alumno para aprender de verdad, ganar confianza y alcanzar sus objetivos.",
+      "Un equipo cercano, flexibilidad y más de 20 años de experiencia acompañando a alumnos de todas las etapas.",
+    sectionId: "por-que-elegirnos",
     differentiatorsTitle: "Lo que nos hace diferentes",
     differentiatorsSubtitle:
       "Un ambiente cercano en Chiclana donde cada alumno recibe la atención que necesita.",
     items: [
       {
-        icon: "GraduationCap",
-        title: "Profesores cualificados",
+        icon: "HeartHandshake",
+        title: "Atención cercana y seguimiento personalizado",
         description:
-          "Un equipo docente preparado para explicar con claridad y adaptarse a cada nivel y asignatura.",
+          "Conocemos a cada alumno, escuchamos sus necesidades y hacemos un seguimiento cercano de su progreso en cada etapa.",
       },
       {
-        icon: "HeartHandshake",
-        title: "Atención personalizada y resultados reales",
+        icon: "Clock",
+        title: "Flexibilidad horaria",
         description:
-          "Escuchamos las necesidades de cada alumno y trabajamos con un plan cercano para lograr avances reales.",
+          "Horarios de mañana y tarde para adaptarnos a la rutina de cada familia y facilitar la constancia en el estudio.",
+      },
+      {
+        icon: "Award",
+        title: "+20 años de experiencia",
+        description:
+          "Más de dos décadas de experiencia en la enseñanza, con vocación y acompañamiento constante a cada alumno.",
       },
       {
         icon: "TrendingUp",
-        title: "Mejora tu rendimiento",
+        title: "Grandes resultados en PAU",
         description:
-          "Refuerzo y seguimiento para entender mejor las materias, organizar el estudio y subir el rendimiento académico.",
+          "Más de 20 años preparando la PAU con buenos resultados y alumnos que alcanzan sus objetivos.",
       },
       {
-        icon: "Sparkles",
-        title: "Gana confianza y autonomía",
+        icon: "Users",
+        title: "Educación inclusiva adaptada a distintos ritmos",
         description:
-          "Acompañamos al alumno para que gane seguridad, resuelva dudas y aprenda a estudiar por sí mismo.",
-      },
-      {
-        icon: "Target",
-        title: "Alcanza tus objetivos",
-        description:
-          "Desde aprobar una asignatura hasta preparar la PAU o una prueba de acceso: trabajamos contigo hasta la meta.",
+          "Adaptamos la enseñanza a distintos ritmos y necesidades, con atención personalizada en grupos reducidos e individuales.",
       },
     ],
     differentiators: [
@@ -231,24 +288,35 @@ export const businessConfig = {
       },
       {
         icon: "MapPin",
-        title: "Academia en Chiclana de la Frontera",
+        title: "Centro de Estudios en Chiclana de la Frontera",
         description:
           "En C. Costaleros de Chiclana, n° 1, 1° H, con atención directa por WhatsApp y teléfono.",
       },
     ],
   },
   editorial: {
-    sectionId: "lo-que-nos-hace-diferentes",
-    eyebrow: "Lo que nos hace diferente",
+    sectionId: "quienes-somos",
+    eyebrow: "Quiénes somos",
     title: "Un proyecto educativo liderado por Lorena",
     lead:
-      "Nuestro centro está liderado por Lorena, profesora con más de 20 años de experiencia en el ámbito de la enseñanza y una gran vocación por la educación. Su compromiso es ofrecer una formación de calidad, acompañando a cada alumno en su aprendizaje y ayudándole a desarrollar todo su potencial.",
+      "Centro de Estudios Fuenteamarga está liderado por Lorena, con más de 20 años de experiencia en la enseñanza, vocación y acompañamiento a cada alumno. Formamos un equipo multidisciplinar de maestros, graduados y licenciados especializados en distintas etapas y áreas.",
+    image: {
+      src: "/images/gallery/fachada-fuenteamarga.jpg",
+      alt: "Fachada de Academia Fuenteamarga con la rotulación del centro y el lema Aprende con nosotros en Chiclana de la Frontera",
+      caption: "Centro de Estudios Fuenteamarga · Chiclana de la Frontera",
+    },
     pillars: [
       {
         icon: "HeartHandshake",
         title: "Atención cercana y seguimiento personalizado",
         description:
           "Realizamos un seguimiento personalizado de cada alumno, con una atención cercana que permite detectar dificultades, reforzar contenidos y acompañar su progreso en cada etapa.",
+      },
+      {
+        icon: "Users",
+        title: "Equipo multidisciplinar",
+        description:
+          "Maestros, graduados y licenciados especializados en distintas etapas y áreas, coordinados para dar respuesta a las necesidades de cada alumno.",
       },
       {
         icon: "Clock",
@@ -265,12 +333,13 @@ export const businessConfig = {
     offerTitle: "Nuestra oferta educativa",
     onlineNote: "Clases online",
     offerLevels: [
-      "Educación infantil y primaria",
-      "Educación secundaria",
+      "Educación primaria",
+      "Educación secundaria (ESO)",
       "Bachillerato",
       "Preparación de pruebas de acceso",
+      "Escuela de Adultos",
       "Preparación para la PAU",
-      "Apoyo para estudios universitarios",
+      "Estudios universitarios",
     ],
     subjectsTitle: "Asignaturas",
     subjects: [
@@ -284,17 +353,19 @@ export const businessConfig = {
     ],
     pauTitle: "Preparación para la PAU",
     pauText:
-      "Contamos con más de 20 años de experiencia preparando a alumnos para superar la PAU con seguridad y buenos resultados.",
+      "Contamos con más de 20 años de experiencia preparando a alumnos para superar la PAU con seguridad y grandes resultados.",
     pauClosing:
       "Tu futuro empieza con una buena preparación. ¡Aprende con nosotros y trabaja por tus sueños!",
   },
 
-  // Slots de fotografía real: sustituye `src` por /images/gallery/<slug>.jpg manteniendo `category`, `title` y `alt`.
-  // `photoSlot` documenta el hueco editorial (aulas, equipo, centro); los filtros de la galería siguen usando solo `category`.
+  // Fotografía real del centro. Todas las imágenes están recortadas a 4:3 y optimizadas en /public/images/gallery.
   gallery: {
-    title: "Aprende en un entorno cercano",
+    eyebrow: "Galería",
+    title: "El centro en imágenes",
     subtitle:
-      "Un vistazo a los niveles, el acompañamiento y el ambiente de estudio de Academia Fuenteamarga en Chiclana.",
+      "Nuestras aulas, la atención cercana en las sesiones y la entrada de Centro de Estudios Fuenteamarga en Chiclana de la Frontera.",
+    badge: "Fotografías reales del centro",
+    note: "Imágenes reales de nuestras aulas, de una sesión de tutoría y de la entrada del centro.",
     cta: {
       text: "Reservar plaza",
       href: "#contacto",
@@ -302,48 +373,31 @@ export const businessConfig = {
     items: [
       {
         id: 1,
-        photoSlot: "aulas",
-        src: "/gallery/eso.svg",
-        alt: "Ilustración de refuerzo escolar para Primaria, ESO y Bachillerato",
-        category: "Niveles",
-        title: "Primaria, ESO y Bachillerato",
+        src: "/images/gallery/tutoria-personalizada.jpg",
+        alt: "Profesora de Centro de Estudios Fuenteamarga acompañando a dos alumnos durante una tutoría en el aula",
+        category: "Aulas",
+        title: "Tutoría y atención cercana",
       },
       {
         id: 2,
-        src: "/gallery/fisica.svg",
-        alt: "Ilustración de preparación de asignaturas específicas y PAU",
-        category: "PAU",
-        title: "PAU y asignaturas específicas",
+        src: "/images/gallery/aula-estudio.jpg",
+        alt: "Aula de estudio con mesa grande, sillas y pizarra blanca para grupos reducidos",
+        category: "Aulas",
+        title: "Aulas para grupos reducidos",
       },
       {
         id: 3,
-        src: "/gallery/refuerzo.svg",
-        alt: "Ilustración de pruebas de acceso y Escuela de Adultos",
-        category: "Acceso",
-        title: "Pruebas de acceso y Escuela de Adultos",
+        src: "/images/gallery/fachada-fuenteamarga.jpg",
+        alt: "Fachada del edificio con la rotulación de Academia Fuenteamarga y el lema Aprende con nosotros",
+        category: "Centro",
+        title: "Fachada y rotulación del centro",
       },
       {
         id: 4,
-        src: "/gallery/aprendizaje.svg",
-        alt: "Ilustración de atención personalizada y técnicas de aprendizaje",
-        category: "Aprendizaje",
-        title: "Atención personalizada",
-      },
-      {
-        id: 5,
-        photoSlot: "equipo",
-        src: "/gallery/equipo.svg",
-        alt: "Ilustración de profesores cualificados y grupos reducidos",
-        category: "Equipo",
-        title: "Profesores cualificados",
-      },
-      {
-        id: 6,
-        photoSlot: "centro",
-        src: "/gallery/centro.svg",
-        alt: "Ilustración de Academia Fuenteamarga en Chiclana de la Frontera",
+        src: "/images/gallery/entrada-fuenteamarga.jpg",
+        alt: "Entrada de Centro de Estudios Fuenteamarga con los carteles informativos en la puerta",
         category: "Centro",
-        title: "Academia en Chiclana",
+        title: "Entrada en Chiclana",
       },
     ],
   },
@@ -463,7 +517,8 @@ export const businessConfig = {
       text: "Escribir por WhatsApp",
       href: "https://wa.me/34610793619",
     },
-  },  contactForm: {
+  },
+  contactForm: {
     title: "Reserva tu plaza o pide información",
     subtitle:
       "Cuéntanos el curso, la asignatura o la prueba que quieres preparar y te responderemos con la mejor opción. También puedes escribirnos por WhatsApp o llamarnos.",
@@ -510,10 +565,14 @@ export const businessConfig = {
         required: false,
         options: [
           { value: "", label: "Selecciona una opción" },
-          { value: "primaria-eso-bachillerato", label: "Primaria, ESO y Bachillerato" },
-          { value: "pruebas-acceso-adultos", label: "Pruebas de acceso y Escuela de Adultos" },
-          { value: "pau", label: "PAU / Asignaturas específicas" },
-          { value: "grupos-individual", label: "Grupos reducidos o clase individual" },
+          { value: "refuerzo-escolar", label: "Refuerzo escolar (todos los niveles y asignaturas)" },
+          { value: "pruebas-acceso-pau", label: "Pruebas de acceso, Escuela de Adultos y PAU" },
+          { value: "presencial", label: "Clases presenciales (grupos reducidos o individuales)" },
+          { value: "online", label: "Clases online" },
+          { value: "tecnicas-estudio", label: "Técnicas de estudio" },
+          { value: "seguimiento-academico", label: "Seguimiento académico" },
+          { value: "orientacion-educativa", label: "Orientación educativa" },
+          { value: "preparacion-examenes", label: "Preparación de exámenes" },
           { value: "horario", label: "Consultar horarios (mañana o tarde)" },
           { value: "otro", label: "Otro / Asesoramiento" },
         ],
@@ -535,9 +594,9 @@ export const businessConfig = {
   ],
   legalNote: "Aviso legal, privacidad y cookies pendientes de revisión legal final.",
   seo: {
-    title: "Academia Fuenteamarga | Clases particulares en Chiclana de la Frontera",
+    title: "Centro de Estudios Fuenteamarga | Clases particulares en Chiclana de la Frontera",
     description:
-      "Academia Fuenteamarga en Chiclana de la Frontera (Cádiz). Clases particulares de Primaria, ESO, Bachillerato, PAU, pruebas de acceso y Escuela de Adultos. Grupos reducidos o individuales, horarios de mañana y tarde. WhatsApp y teléfono 610 793 619.",
+      "Centro de Estudios Fuenteamarga en Chiclana de la Frontera (Cádiz). Clases particulares adaptadas a cada alumno desde educación primaria hasta universidad: refuerzo escolar, pruebas de acceso, Escuela de Adultos, PAU, técnicas de estudio y seguimiento académico. Presencial y online, horarios de mañana y tarde. WhatsApp y teléfono 610 79 36 19.",
     ogImage: "/og-image.svg",
     themeColor: "#0B2D71",
     twitterCard: "summary_large_image",

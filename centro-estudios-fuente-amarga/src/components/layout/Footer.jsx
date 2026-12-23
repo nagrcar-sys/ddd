@@ -35,9 +35,11 @@ const Footer = ({ config }) => {
         <div className="py-14 lg:py-20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
             <div className="lg:col-span-1">
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-3 mb-5">
                 {businessConfig.identity?.logo ? (
-                  <img src={businessConfig.identity.logo} alt={`${businessName} - Logo`} className="h-14 sm:h-16 w-auto max-w-[220px] flex-shrink-0 object-contain bg-white rounded-lg p-2" />
+                  <span className="inline-flex items-center justify-center rounded-xl bg-white p-1.5 shadow-sm flex-shrink-0">
+                    <img src={businessConfig.identity.logo} alt={`${businessName} - Logo`} className="h-16 sm:h-[4.75rem] w-auto max-w-[190px] sm:max-w-[220px] flex-shrink-0 object-contain" loading="lazy" decoding="async" />
+                  </span>
                 ) : (
                   <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
                     <span className="text-white font-heading font-bold text-xl">{(businessName || "A").charAt(0)}</span>

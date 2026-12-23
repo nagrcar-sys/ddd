@@ -80,26 +80,33 @@ const Header = ({
     >
       <nav className="relative" aria-label="Navegación principal">
         <Container>
-          <div className="flex items-center justify-between h-16 lg:h-20 gap-4">
-            <a href="#inicio" className="flex items-center gap-3 min-w-0" aria-label={`Ir al inicio de ${businessName}`}>
+          <div className="flex items-center justify-between h-20 lg:h-24 xl:h-[6.75rem] gap-3 sm:gap-4">
+            <a href="#inicio" className="flex items-center gap-3 min-w-0 flex-shrink-0" aria-label={`Ir al inicio de ${businessName}`}>
               {logo ? (
-                <img src={logo} alt={`${businessName} - Logo`} className="h-12 sm:h-14 lg:h-16 w-auto max-w-[180px] sm:max-w-[220px] lg:max-w-[260px] flex-shrink-0 object-contain" />
+                <span className="inline-flex items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-primary/[0.08] flex-shrink-0">
+                  <img
+                    src={logo}
+                    alt={`${businessName} - Logo`}
+                    className="h-[4.25rem] sm:h-[4.75rem] lg:h-20 xl:h-24 w-auto max-w-[180px] sm:max-w-[200px] lg:max-w-[230px] xl:max-w-[270px] flex-shrink-0 object-contain"
+                    decoding="async"
+                  />
+                </span>
               ) : (
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-primary shadow-sm">
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-primary shadow-sm">
                   <span className="text-white font-heading font-bold text-xl">{(businessName || "A").charAt(0)}</span>
                 </div>
               )}
               <span className="sr-only">{businessName}</span>
             </a>
 
-            <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+            <div className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-8">
               {navLinks.map((link) => {
                 const external = isExternalHref(link.href);
                 return (
                   <a
                     key={`${link.href}-${link.label}`}
                     href={link.href}
-                    className={`${linkClass} transition-colors font-medium text-sm`}
+                    className={`${linkClass} transition-colors font-medium text-[13px] xl:text-sm whitespace-nowrap`}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
                     {link.label}
@@ -107,9 +114,9 @@ const Header = ({
                 );
               })}
               {phone && (
-                <a href={getTelLink(phone)} className={`flex items-center gap-2 text-sm transition-colors ${phoneClass}`}>
+                <a href={getTelLink(phone)} aria-label={`Llamar al ${phone}`} title={phone} className={`hidden xl:flex items-center gap-2 text-sm transition-colors whitespace-nowrap ${phoneClass}`}>
                   <Phone className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden xl:inline">{phone}</span>
+                  <span className="hidden 2xl:inline">{phone}</span>
                 </a>
               )}
               <Button asChild variant="primary" size="md" className="hidden lg:inline-flex">
@@ -134,7 +141,7 @@ const Header = ({
         <div
           ref={mobileMenuRef}
           id="mobile-menu"
-          className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-[32rem] opacity-100 visible border-t border-gray-100" : "max-h-0 opacity-0 invisible"}`}
+          className={`lg:hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? "max-h-[calc(100dvh-5rem)] overflow-y-auto opacity-100 visible border-t border-gray-100" : "max-h-0 overflow-hidden opacity-0 invisible"}`}
         >
           <div className="bg-white/98 backdrop-blur-md">
             <Container>

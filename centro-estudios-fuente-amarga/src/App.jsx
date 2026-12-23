@@ -91,11 +91,11 @@ function App() {
         <main id="main-content" role="main">
           <HeroSection config={heroConfig} layout={heroLayout} contactInfo={businessConfig.contact} />
 
+          {businessConfig.editorial && <EditorialSection config={businessConfig.editorial} />}
+
           <ServicesSection config={servicesConfig} />
 
           <BenefitsSection config={{ ...businessConfig.benefits, variant: resolveLayout("benefits", businessConfig.benefits?.variant) }} />
-
-          {businessConfig.editorial && <EditorialSection config={businessConfig.editorial} />}
 
           {businessConfig.team?.members?.length > 0 && <TeamSection config={businessConfig.team} />}
 

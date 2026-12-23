@@ -7,9 +7,11 @@ export { themePresets, createTheme, generateCSSVariables };
 // Active theme preset - CHANGE THIS to switch visual identity.
 const ACTIVE_PRESET = 'academia';
 
-// Identidad oficial Academia Fuenteamarga: azul profundo + naranja corporativo.
+// Identidad oficial Centro de Estudios Fuenteamarga: azul profundo + naranja corporativo.
 // Sistema 2026: superficies cálidas estratificadas, editorial humano, contraste alto y ritmo amplio.
-export const theme = createTheme(ACTIVE_PRESET, {
+const baseTheme = createTheme(ACTIVE_PRESET);
+
+const themeOverrides = {
   colors: {
     primary: '#0B2D71',
     primaryLight: '#1A4594',
@@ -56,7 +58,19 @@ export const theme = createTheme(ACTIVE_PRESET, {
     xl: '0 28px 60px -24px rgb(16 32 58 / 0.20)',
     none: 'none',
   },
-});
+};
+
+// createTheme() solo aplica el preset; fusionamos aquí los overrides del proyecto
+// para que colores, tipografías (Fraunces + DM Sans), radios y sombras sean los definitivos.
+export const theme = {
+  ...baseTheme,
+  ...themeOverrides,
+  layout: baseTheme.layout,
+  colors: { ...baseTheme.colors, ...themeOverrides.colors },
+  fonts: { ...baseTheme.fonts, ...themeOverrides.fonts },
+  borderRadius: { ...baseTheme.borderRadius, ...themeOverrides.borderRadius },
+  shadows: { ...baseTheme.shadows, ...themeOverrides.shadows },
+};
 
 export const cssVariables = generateCSSVariables(theme);
 

@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Sparkles, Star, UserRound, HelpCircle, Clock, GraduationCap, BookOpen, Users, Target } from "lucide-react";
+import { ArrowRight, Check, Sparkles, Star, UserRound, HelpCircle, Clock, GraduationCap, BookOpen, Users, Target, MapPin } from "lucide-react";
 import { Container, Section, SectionHeader } from "../components/ui/Container";
 import Card, { CardBody } from "../components/ui/Card";
 import Button from "../components/ui/Button";
@@ -88,14 +88,17 @@ function selectService(value) {
 }
 
 export function ServicesSection({ config }) {
-  const { title, subtitle, variant = "grid", items = [], sectionId = "servicios" } = config || {};
+  const { eyebrow = "Servicios", title, subtitle, variant = "grid", items = [], sectionId = "servicios", note } = config || {};
   const rawItems = Array.isArray(items) ? items : [];
-  const safeItems = Array.from({ length: 5 }, (_, index) => resolveService(rawItems[index], index));
+  const safeItems = rawItems.length
+    ? rawItems.map((item, index) => resolveService(item, index))
+    : FALLBACK_SERVICES.map((item, index) => resolveService(item, index));
+  const NoteIcon = note?.icon ? getIcon(note.icon, Clock) : null;
 
   return (
     <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-background">
       <SectionHeader
-        eyebrow="Programas y apoyo"
+        eyebrow={eyebrow}
         title={title}
         subtitle={subtitle}
         titleId={`${sectionId}-heading`}
@@ -103,18 +106,30 @@ export function ServicesSection({ config }) {
         className="max-w-3xl"
       />
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-5 lg:gap-6">
+        {note && (
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-accent/25 bg-[#FFF7EE] px-5 py-4 sm:px-6 sm:py-5">
+            {NoteIcon && (
+              <span className="w-11 h-11 rounded-xl bg-white border border-accent/20 flex items-center justify-center text-accent-dark flex-shrink-0">
+                <NoteIcon className="w-5 h-5" aria-hidden="true" />
+              </span>
+            )}
+            <div className="min-w-0">
+              {note.title && <p className="font-heading font-semibold text-primary text-lg leading-snug">{note.title}</p>}
+              {note.text && <p className="text-text-muted text-sm sm:text-[15px] leading-relaxed mt-0.5">{note.text}</p>}
+            </div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {safeItems.map((service, index) => {
             const Icon = getIcon(service.icon, Sparkles);
             const features = Array.isArray(service.features) ? service.features : [];
-            const isFeature = index === 2;
-            const span = isFeature ? 'xl:col-span-7' : index < 2 ? 'xl:col-span-6' : index === 3 ? 'xl:col-span-5' : 'xl:col-span-6';
             const tone = index % 2 === 0 ? 'bg-white' : 'bg-[#FBF8F4]';
             return (
               <article
                 key={service.id || index}
                 data-testid="service-card"
-                className={`group relative rounded-2xl border border-primary/[0.08] ${tone} p-6 sm:p-7 lg:p-8 shadow-[0_1px_2px_rgba(16,32,58,0.03)] hover:shadow-[0_18px_40px_-24px_rgba(16,32,58,0.22)] hover:border-primary/15 transition-all duration-300 ${span}`}
+                className={`group relative flex flex-col rounded-2xl border border-primary/[0.08] ${tone} p-6 sm:p-7 lg:p-8 shadow-[0_1px_2px_rgba(16,32,58,0.03)] hover:shadow-[0_18px_40px_-24px_rgba(16,32,58,0.22)] hover:border-primary/15 transition-all duration-300`}
               >
                 <div className="flex items-start justify-between gap-4 mb-6">
                   <div className="flex items-center gap-4 min-w-0">
@@ -123,10 +138,10 @@ export function ServicesSection({ config }) {
                     </div>
                     <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-dark">{service.eyebrow}</p>
                   </div>
-                  <span className="text-xs font-medium tabular-nums text-text-muted/60 pt-1">0{index + 1}</span>
+                  <span className="text-xs font-medium tabular-nums text-text-muted/60 pt-1">{String(index + 1).padStart(2, "0")}</span>
                 </div>
 
-                <div className={`${isFeature ? 'lg:max-w-xl' : ''}`}>
+                <div>
                   <h3 className="text-2xl sm:text-[1.7rem] font-heading font-bold text-primary mb-3 leading-tight tracking-tight text-balance">
                     {service.title}
                   </h3>
@@ -136,7 +151,7 @@ export function ServicesSection({ config }) {
                 </div>
 
                 {features.length > 0 && (
-                  <ul className={`mt-6 grid gap-2.5 ${isFeature ? 'sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-1'}`}>
+                  <ul className="mt-6 grid gap-2.5 grid-cols-1 sm:grid-cols-2">
                     {features.map((feature, featureIndex) => (
                       <li key={`${service.id || index}-f-${featureIndex}`} className="flex items-start gap-2.5 text-sm text-text-light">
                         <span className="mt-1.5 w-1 h-1 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
@@ -146,22 +161,24 @@ export function ServicesSection({ config }) {
                   </ul>
                 )}
 
-                <div className="mt-7 pt-5 border-t border-primary/[0.07] flex items-center justify-between gap-4">
-                  <a
-                    href="#contacto"
-                    onClick={(e) => {
-                      if (!service.cta?.value) return;
-                      e.preventDefault();
-                      selectService(service.cta.value);
-                      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-                      document.getElementById('contacto')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-                    }}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-light transition-colors group/link"
-                  >
-                    {service.cta?.label || 'Solicitar información'}
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
-                  </a>
-                  <span className="text-xs text-text-muted">Presencial / online</span>
+                <div className="mt-auto pt-7">
+                  <div className="pt-5 border-t border-primary/[0.07] flex items-center justify-between gap-4">
+                    <a
+                      href="#contacto"
+                      onClick={(e) => {
+                        if (!service.cta?.value) return;
+                        e.preventDefault();
+                        selectService(service.cta.value);
+                        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+                        document.getElementById('contacto')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+                      }}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-light transition-colors group/link"
+                    >
+                      {service.cta?.label || 'Solicitar información'}
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
+                    </a>
+                    <span className="text-xs text-text-muted whitespace-nowrap">Presencial / online</span>
+                  </div>
                 </div>
               </article>
             );
@@ -176,9 +193,10 @@ export function ServicesSection({ config }) {
 export function EditorialSection({ config }) {
   const {
     sectionId = "lo-que-nos-hace-diferentes",
-    eyebrow = "Lo que nos hace diferente",
+    eyebrow = "Quiénes somos",
     title = "Un proyecto educativo liderado por Lorena",
     lead = "",
+    image,
     pillars = [],
     offerTitle = "Nuestra oferta educativa",
     onlineNote = "",
@@ -194,7 +212,7 @@ export function EditorialSection({ config }) {
     <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-[#F7F4EF] overflow-x-clip">
       <Container size="2xl">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <div className="lg:col-span-5 lg:sticky lg:top-32 xl:top-36">
             <p className="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-accent-dark mb-5">
               <span className="w-8 h-px bg-accent" aria-hidden="true" />
               {eyebrow}
@@ -236,6 +254,26 @@ export function EditorialSection({ config }) {
           </div>
 
           <div className="lg:col-span-7 space-y-6">
+            {image?.src && (
+              <figure className="overflow-hidden rounded-2xl border border-primary/[0.08] bg-white shadow-[0_1px_2px_rgba(16,32,58,0.03)]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#F0EBE4]">
+                  <img
+                    src={image.src}
+                    alt={image.alt || "Centro de Estudios Fuenteamarga"}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                {image.caption && (
+                  <figcaption className="flex items-center gap-2.5 px-5 py-3.5 text-sm text-text-muted bg-white">
+                    <MapPin className="w-4 h-4 text-accent-dark flex-shrink-0" aria-hidden="true" />
+                    <span>{image.caption}</span>
+                  </figcaption>
+                )}
+              </figure>
+            )}
+
             <article className="bg-white rounded-2xl border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] p-6 sm:p-8 lg:p-9">
               <div className="flex flex-wrap items-start justify-between gap-4 mb-7">
                 <div>
@@ -297,11 +335,11 @@ export function EditorialSection({ config }) {
 
 
 export function BenefitsSection({ config }) {
-  const { title, subtitle, items = [], differentiators = [], sectionId = "beneficios", differentiatorsTitle = "Lo que nos hace diferentes", differentiatorsSubtitle } = config || {};
+  const { eyebrow = "Por qué elegirnos", title, subtitle, items = [], differentiators = [], sectionId = "por-que-elegirnos", differentiatorsTitle = "Lo que nos hace diferentes", differentiatorsSubtitle } = config || {};
   return (
     <>
       <Section id={sectionId} aria-labelledby={`${sectionId}-heading`} className="bg-background">
-        <SectionHeader eyebrow="Método y acompañamiento" title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" />
+        <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" />
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-10">
             {items.map((benefit, index) => {

@@ -144,6 +144,7 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
     stats = [],
     trustIndicators = [],
     backgroundImage,
+    heroImage,
     contactCard,
     className = '',
   } = config || {};
@@ -240,9 +241,9 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-[#F6F1EA]" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-primary/10" aria-hidden="true" />
 
-        <div className="relative pt-28 pb-10 sm:pt-32 lg:pt-36 sm:pb-14">
+        <div className="relative pt-28 pb-10 sm:pt-32 lg:pt-36 xl:pt-40 sm:pb-14">
           <Container size="2xl">
-            <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-end">
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-start">
               <div className="lg:col-span-7 xl:col-span-7">
                 <div className="flex flex-wrap items-center gap-3 mb-7">
                   {badge && (
@@ -265,11 +266,32 @@ export function HeroSection({ config, layout = 'split', contactInfo }) {
                 <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-text-muted">
                   <span className="inline-flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />Chiclana de la Frontera</span>
                   <span className="inline-flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />Presencial y online</span>
-                  <span className="inline-flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />Primaria a PAU</span>
+                  <span className="inline-flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />De Primaria a Universidad</span>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 xl:col-span-5 flex lg:justify-end">
+              <div className="lg:col-span-5 xl:col-span-5 flex flex-col gap-5 lg:justify-end min-w-0">
+                {heroImage?.src && (
+                  <figure className="relative overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_24px_60px_-28px_rgba(16,32,58,0.35)] w-full max-w-[30rem] lg:ml-auto">
+                    <div className="aspect-[4/3] w-full overflow-hidden">
+                      <img
+                        src={heroImage.src}
+                        alt={heroImage.alt || 'Atención personalizada en Centro de Estudios Fuenteamarga'}
+                        className="w-full h-full object-cover"
+                        decoding="async"
+                      />
+                    </div>
+                    {heroImage.caption && (
+                      <figcaption className="flex items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm text-text-muted bg-white">
+                        <span className="inline-flex items-center gap-2 font-medium text-primary">
+                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
+                          {heroImage.caption}
+                        </span>
+                        <span className="hidden sm:inline text-text-muted/80 whitespace-nowrap">Chiclana</span>
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
                 {contactCard ? (
                   <ContactCard contactCard={contactCard} contactInfo={contactInfo} />
                 ) : (

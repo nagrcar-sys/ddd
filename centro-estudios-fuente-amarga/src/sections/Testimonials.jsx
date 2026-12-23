@@ -168,7 +168,7 @@ export function TestimonialsSection({ config }) {
               onScroll={updateScrollState}
               className="reviews-scroll flex items-stretch snap-x snap-mandatory gap-4 sm:gap-5 overflow-x-auto scroll-smooth pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
               role="region"
-              aria-label="Reseñas de Google Maps de Academia Fuenteamarga"
+              aria-label="Reseñas de Google Maps de Centro de Estudios Fuenteamarga"
               tabIndex={0}
             >
               {safeList.map((t, i) => (

@@ -5,7 +5,7 @@ import Button from "../components/ui/Button";
 import { isExternalHref } from "../lib/utils";
 
 export function GallerySection({ config }) {
-  const { title, subtitle, items = [], className = "", sectionId = "galeria", cta, layout = "grid" } = config || {};
+  const { eyebrow = "Galería", title, subtitle, badge, note, items = [], className = "", sectionId = "galeria", cta, layout = "grid" } = config || {};
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState("Todos");
@@ -38,19 +38,21 @@ export function GallerySection({ config }) {
       <Section id={sectionId} className={`bg-[#FBF9F6] ${className}`} aria-labelledby={`${sectionId}-heading`}>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 sm:mb-12">
           <SectionHeader
-            eyebrow="El centro y su método"
+            eyebrow={eyebrow}
             title={title}
             subtitle={subtitle}
             titleId={`${sectionId}-heading`}
             align="left"
             className="mb-0 max-w-2xl"
           />
-          <div className="flex items-center gap-3 text-sm text-text-muted lg:pb-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white border border-primary/[0.08] px-3 py-1.5">
-              <ImagePlus className="w-4 h-4 text-primary" aria-hidden="true" />
-              Preparado para fotos reales del centro
-            </span>
-          </div>
+          {badge && (
+            <div className="flex items-center gap-3 text-sm text-text-muted lg:pb-2">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-primary/[0.08] px-3 py-1.5">
+                <ImagePlus className="w-4 h-4 text-primary" aria-hidden="true" />
+                {badge}
+              </span>
+            </div>
+          )}
         </div>
 
         {categories.length > 1 && (
@@ -70,54 +72,51 @@ export function GallerySection({ config }) {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
-          {visibleItems.map((image, index) => {
-            const featured = index === 0 && activeCategory === "Todos";
-            const span = featured ? "lg:col-span-7 lg:row-span-2" : index < 3 ? "lg:col-span-5" : "lg:col-span-4";
-            return (
-              <article
-                key={image.id || index}
-                className={`group relative overflow-hidden rounded-2xl cursor-pointer bg-[#F0EBE4] border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${span}`}
-                role="button"
-                data-photo-slot={image.photoSlot || undefined}
-                onClick={() => openLightbox(index)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openLightbox(index);
-                  }
-                }}
-                tabIndex={0}
-                aria-label={`Ver ${image.title || "imagen"} en detalle`}
-              >
-                <div className={`relative ${featured ? "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[34rem]" : "aspect-[4/3]"}`}>
-                  <img
-                    src={image.src}
-                    alt={image.alt || image.title || "Imagen de la galería"}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A234F]/85 via-[#0A234F]/20 to-transparent" aria-hidden="true" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    {image.category && (
-                      <span className="inline-flex items-center text-[11px] font-semibold text-white/90 mb-2 uppercase tracking-[0.16em]">
-                        {image.category}
-                      </span>
-                    )}
-                    {image.title && <h3 className="text-white font-heading font-semibold text-xl sm:text-2xl leading-tight tracking-tight max-w-[18ch]">{image.title}</h3>}
-                  </div>
-                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0A234F]/75 border border-white/35 flex items-center justify-center text-white shadow-sm transition-colors duration-200 group-hover:bg-[#0A234F] group-focus-visible:bg-[#0A234F] group-focus-visible:ring-2 group-focus-visible:ring-white" aria-hidden="true">
-                    <Expand className="w-5 h-5" aria-hidden="true" />
-                  </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
+          {visibleItems.map((image, index) => (
+            <article
+              key={image.id || index}
+              className="group relative overflow-hidden rounded-2xl cursor-pointer bg-[#F0EBE4] border border-primary/[0.08] shadow-[0_1px_2px_rgba(16,32,58,0.03)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              role="button"
+              data-photo-slot={image.photoSlot || undefined}
+              onClick={() => openLightbox(index)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openLightbox(index);
+                }
+              }}
+              tabIndex={0}
+              aria-label={`Ver ${image.title || "imagen"} en detalle`}
+            >
+              <div className="relative aspect-[4/3] w-full">
+                <img
+                  src={image.src}
+                  alt={image.alt || image.title || "Imagen de la galería"}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A234F]/85 via-[#0A234F]/20 to-transparent" aria-hidden="true" />
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  {image.category && (
+                    <span className="inline-flex items-center text-[11px] font-semibold text-white/90 mb-2 uppercase tracking-[0.16em]">
+                      {image.category}
+                    </span>
+                  )}
+                  {image.title && <h3 className="text-white font-heading font-semibold text-xl sm:text-2xl leading-tight tracking-tight max-w-[22ch]">{image.title}</h3>}
                 </div>
-              </article>
-            );
-          })}
+                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0A234F]/75 border border-white/35 flex items-center justify-center text-white shadow-sm transition-colors duration-200 group-hover:bg-[#0A234F] group-focus-visible:bg-[#0A234F] group-focus-visible:ring-2 group-focus-visible:ring-white" aria-hidden="true">
+                  <Expand className="w-5 h-5" aria-hidden="true" />
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-primary/[0.08] pt-6">
           <p className="text-sm text-text-muted max-w-xl leading-relaxed">
-            Mostramos ilustraciones de apoyo mientras incorporamos fotografía real de aulas y sesiones. La estructura ya está lista para sustituirlas sin tocar el diseño.
+            {note || "Imágenes reales de nuestras aulas y del centro en Chiclana de la Frontera."}
           </p>
           {cta?.text && cta?.href && (
             <Button asChild variant="outline" size="md" className="self-start sm:self-auto">
