@@ -19,8 +19,23 @@ export const businessConfig = {
   navigation: [
     { label: "Etapas", href: "#etapas" },
     { label: "El centro", href: "#centro" },
+    { label: "Galería", href: "#galeria" },
     { label: "Horario", href: "#horario" },
     { label: "Ubicación", href: "#ubicacion" },
+  ],
+  // Galería preparada para crecer:
+  // añade las próximas fotos en public/images/ y suma aquí objetos como:
+  // { src: "/images/3.jpg", alt: "Fachada del centro", caption: "Nuestra entrada en Bailén" }
+  // La foto 1.jpg se mantiene como referencia del aula y no se repite en Gallery
+  // cuando existan fotos nuevas.
+  galleryImages: [
+    {
+      src: "/images/1.jpg",
+      alt: "Aula del Centro de Estudios ACEC con pizarra y pupitres",
+      caption: "Aula ACEC",
+    },
+    // { src: "/images/3.jpg", alt: "Fachada del Centro de Estudios ACEC", caption: "Nuestro centro en Bailén" },
+    // { src: "/images/4.jpg", alt: "Zona común del centro", caption: "Un espacio para estudiar" },
   ],
   hero: {
     eyebrow: "Centro de estudios · Bailén",

@@ -1,230 +1,45 @@
-import { useState } from "react";
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle } from "lucide-react";
-import { Container, Section, SectionHeader } from "../components/ui/Container";
-import { Input, Textarea, Select } from "../components/ui/Input";
-import Button from "../components/ui/Button";
-import { getGoogleMapsUrl, getMailtoLink, getTelLink } from "../lib/utils";
+import { useEffect, useState } from "react";
+import { ChevronDown, MessageCircle } from "lucide-react";
 
-export function ContactSection({ config }) {
-  const {
-    title = "Hablemos",
-    subtitle = "Cuéntanos qué necesitas y te responderemos lo antes posible.",
-    contactInfo = {},
-    formFields = [],
-    submitEndpoint = "/api/contact",
-    className = "",
-    mapEmbedUrl = "",
-    sectionId = "contacto",
-    submitLabel = "Enviar consulta",
-    successMessage = "Hemos recibido tu mensaje. Te contactaremos lo antes posible.",
-    privacyNote = "Al enviar este formulario aceptas nuestra política de privacidad.",
-    privacyHref = "#privacidad",
-  } = config || {};
+export function ContactSection({ config, selectedStage }) {
+  const [recipient, setRecipient] = useState(config.contact.people[0].digits);
+  const [sent, setSent] = useState(false);
+  const [stageValue, setStageValue] = useState(selectedStage || "Bachillerato");
+  useEffect(() => {
+    if (selectedStage) setStageValue(selectedStage);
+  }, [selectedStage]);
 
-  const [formData, setFormData] = useState({});
-  const [errors, setErrors] = useState({});
-  const [submitStatus, setSubmitStatus] = useState("idle");
-  const [touched, setTouched] = useState({});
-
-  const validateField = (name, value) => {
-    const field = formFields.find((f) => f.name === name);
-    if (!field) return null;
-    if (field.required && (!value || String(value).trim() === "")) return `${field.label} es obligatorio`;
-    if (field.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "Introduce un email válido";
-    if (field.type === "tel" && value && !/^[+]?[\d\s\-()]{9,}$/.test(value)) return "Introduce un teléfono válido";
-    return null;
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (touched[name]) setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
-  };
-
-  const handleBlur = (e) => {
-    const { name, value } = e.target;
-    setTouched((prev) => ({ ...prev, [name]: true }));
-    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const newErrors = {};
-    let hasErrors = false;
-    formFields.forEach((field) => {
-      const error = validateField(field.name, formData[field.name]);
-      if (error) { newErrors[field.name] = error; hasErrors = true; }
-    });
-    setErrors(newErrors);
-    setTouched(formFields.reduce((acc, f) => ({ ...acc, [f.name]: true }), {}));
-    if (hasErrors) return;
-
-    setSubmitStatus("submitting");
-    try {
-      const response = await fetch(submitEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      if (response.ok) {
-        setSubmitStatus("success");
-        setFormData({});
-        setTouched({});
-      } else {
-        setSubmitStatus("error");
-      }
-    } catch {
-      // Si no hay backend configurado, mostramos error para no simular env?os reales.
-      setSubmitStatus("error");
-    }
-  };
-
-  const resetStatus = () => setSubmitStatus("idle");
-
-  const contactItems = [
-    { icon: MapPin, label: "Dirección", value: contactInfo.address, href: contactInfo.address ? getGoogleMapsUrl(contactInfo.address) : null, external: true },
-    { icon: Phone, label: "Teléfono", value: contactInfo.phone, href: contactInfo.phone ? getTelLink(contactInfo.phone) : null, external: false },
-    { icon: Mail, label: "Email", value: contactInfo.email, href: contactInfo.email ? getMailtoLink(contactInfo.email) : null, external: false },
-    { icon: Clock, label: "Horario", value: contactInfo.hours, href: null, external: false },
-  ].filter((item) => item.value);
+  function handleSubmit(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const selected = config.contact.people.find((person) => person.digits === recipient) || config.contact.people[0];
+    const name = String(form.get("name") || "").trim();
+    const stage = String(form.get("stage") || "").trim();
+    const question = String(form.get("question") || "").trim();
+    const text = [`Hola, soy ${name}.`, `Etapa educativa: ${stage}.`, `Consulta: ${question}`].join("\n");
+    window.open(`https://wa.me/${selected.digits}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    setSent(true);
+  }
 
   return (
-    <Section id={sectionId} className={`bg-surface ${className}`} aria-labelledby={`${sectionId}-heading`}>
-      <Container>
-        <SectionHeader title={title} subtitle={subtitle} titleId={`${sectionId}-heading`} align="left" />
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          <div>
-            <div className="space-y-4 mb-8">
-              {contactItems.map((item) => {
-                const Icon = item.icon;
-                const content = (
-                  <>
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                      <Icon className="w-6 h-6" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-text">{item.label}</h3>
-                      <p className="text-text-muted break-words">{item.value}</p>
-                    </div>
-                  </>
-                );
-                const classNameCard = "flex items-start gap-4 p-4 rounded-xl bg-white border border-gray-100 hover:border-primary/30 hover:shadow-md transition-all duration-300";
-                return item.href ? (
-                  <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} className={classNameCard}>
-                    {content}
-                  </a>
-                ) : (
-                  <div key={item.label} className={classNameCard}>{content}</div>
-                );
-              })}
-            </div>
-
-            {mapEmbedUrl && (
-              <div className="rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
-                <iframe
-                  src={mapEmbedUrl}
-                  width="100%"
-                  height={320}
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Ubicación en Google Maps"
-                />
-              </div>
-            )}
-          </div>
-
-          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-sm">
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-              {submitStatus === "success" && (
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-green-50 border border-green-200" role="alert">
-                  <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="flex-1">
-                    <p className="font-medium text-green-800">Mensaje enviado correctamente</p>
-                    <p className="text-sm text-green-700">{successMessage}</p>
-                  </div>
-                  <button type="button" onClick={resetStatus} className="text-green-700 hover:text-green-900" aria-label="Cerrar mensaje">
-                    <AlertCircle className="w-5 h-5" />
-                  </button>
-                </div>
-              )}
-
-              {submitStatus === "error" && (
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-red-50 border border-red-200" role="alert">
-                  <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="flex-1">
-                    <p className="font-medium text-red-800">No se pudo enviar el mensaje</p>
-                    <p className="text-sm text-red-700">Inténtalo de nuevo o contáctanos por teléfono.</p>
-                  </div>
-                  <button type="button" onClick={resetStatus} className="text-red-700 hover:text-red-900" aria-label="Cerrar mensaje">
-                    <AlertCircle className="w-5 h-5" />
-                  </button>
-                </div>
-              )}
-
-              <div className="grid sm:grid-cols-2 gap-5">
-                {formFields.filter((f) => f.type !== "textarea").map((field) => (
-                  <div key={field.name} className={field.fullWidth ? "sm:col-span-2" : ""}>
-                    {field.type === "select" ? (
-                      <Select
-                        label={field.label}
-                        name={field.name}
-                        value={formData[field.name] || ""}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        error={touched[field.name] ? errors[field.name] : undefined}
-                        options={field.options}
-                        required={field.required}
-                      />
-                    ) : (
-                      <Input
-                        label={field.label}
-                        name={field.name}
-                        type={field.type}
-                        value={formData[field.name] || ""}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        error={touched[field.name] ? errors[field.name] : undefined}
-                        placeholder={field.placeholder}
-                        required={field.required}
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {formFields.filter((f) => f.type === "textarea").map((field) => (
-                <Textarea
-                  key={field.name}
-                  label={field.label}
-                  name={field.name}
-                  value={formData[field.name] || ""}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  error={touched[field.name] ? errors[field.name] : undefined}
-                  placeholder={field.placeholder}
-                  required={field.required}
-                  rows={field.rows || 5}
-                />
-              ))}
-
-              {formFields.length === 0 && (
-                <p className="text-text-muted text-sm">Configura los campos del formulario en la configuración del negocio.</p>
-              )}
-
-              <Button type="submit" variant="primary" size="lg" className="w-full" isLoading={submitStatus === "submitting"} leftIcon={submitStatus !== "submitting" ? <Send className="w-5 h-5" aria-hidden="true" /> : undefined}>
-                {submitStatus === "submitting" ? "Enviando..." : submitLabel}
-              </Button>
-
-              <p className="text-xs text-text-muted text-center leading-relaxed">
-                {privacyNote}{" "}
-                <a href={privacyHref} className="text-primary hover:underline">Más información</a>.
-              </p>
-            </form>
-          </div>
+    <section id="contacto" className="contact-section section-shell">
+      <div className="contact-heading"><p className="eyebrow"><span /> Hablemos</p><h2>Tu próximo paso empieza con una <em>pregunta.</em></h2><p>Cuéntanos qué necesitas y elige con quién quieres hablar directamente.</p></div>
+      <form className="contact-form" onSubmit={handleSubmit}>
+        <div className="form-grid">
+          <label htmlFor="contact-name">Tu nombre<input id="contact-name" name="name" required placeholder="Nombre y apellidos" /></label>
+          <label htmlFor="contact-stage">Etapa educativa
+            <span className="select-wrap"><select id="contact-stage" name="stage" value={stageValue} onChange={(event) => setStageValue(event.target.value)} required>{config.stages.map((stage) => <option key={stage.name} value={stage.name}>{stage.name}</option>)}</select><ChevronDown className="select-icon" size={17} aria-hidden="true" /></span>
+          </label>
         </div>
-      </Container>
-    </Section>
+        <label htmlFor="contact-question">¿En qué podemos ayudarte?<textarea id="contact-question" name="question" required rows="3" placeholder="Escribe aquí tu duda..." /></label>
+        <div className="form-bottom">
+          <fieldset><legend>Enviar a</legend><div className="people-options">
+            {config.contact.people.map((person) => <label className={`person-option ${recipient === person.digits ? "selected" : ""}`} key={person.digits}><input type="radio" name="recipient" value={person.digits} checked={recipient === person.digits} onChange={(event) => setRecipient(event.target.value)} /><span className="radio-mark" aria-hidden="true" /><span>{person.name}</span><small>{person.phone}</small></label>)}
+          </div></fieldset>
+          <button className="button button-whatsapp submit-button" type="submit"><MessageCircle size={18} /> Abrir WhatsApp</button>
+        </div>
+        {sent && <p className="sent-message" role="status">Se ha preparado tu mensaje en WhatsApp.</p>}
+      </form>
+    </section>
   );
 }
