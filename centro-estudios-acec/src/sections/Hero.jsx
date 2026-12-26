@@ -13,6 +13,9 @@ export function HeroSection({ config }) {
           <a className="button button-outline" href="#etapas">Ver etapas <MoveRight size={17} /></a>
         </div>
         <div className="hero-note"><span className="note-line" /><em>“{config.identity.tagline}”</em></div>
+        <div className="hero-highlights" aria-label="Puntos destacados">
+          {config.hero.highlights.map((highlight) => <span key={highlight}><i />{highlight}</span>)}
+        </div>
       </div>
       <div className="hero-media">
         <div className="media-label">Aula ACEC</div>

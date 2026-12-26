@@ -40,6 +40,12 @@ export function GallerySection({ images = [], embedded = false }) {
           </button>
         ))}
       </div>
+      {galleryImages.length === 1 && (
+        <div className="gallery-coming-soon">
+          <span className="caption-dot" />
+          <span><strong>Próximamente más fotografías del centro</strong><small>La fachada, las aulas y las zonas comunes se incorporarán aquí.</small></span>
+        </div>
+      )}
 
       {activeImage && (
         <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la galería" onClick={() => setActiveIndex(null)}>

@@ -27,6 +27,7 @@ export function Footer({ config }) {
       <div><Logo config={config} compact /><p>{config.identity.tagline}</p></div>
       <div className="footer-contact"><strong>Contacto directo</strong>{config.contact.people.map((person) => <a key={person.digits} href={person.whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={15} /> {person.name} · {person.phone}</a>)}</div>
       <div className="footer-links"><strong>Información</strong><button onClick={() => setLegal("aviso")}>Aviso Legal</button><button onClick={() => setLegal("privacidad")}>Privacidad</button></div>
+      <div className="footer-location"><strong>Visítanos</strong><span>{config.contact.address}</span><span>{config.contact.hours}</span><a href="#ubicacion">Cómo llegar <span aria-hidden="true">↗</span></a></div>
     </div>
     <div className="section-shell footer-bottom"><span>© {new Date().getFullYear()} Centro de Estudios ACEC</span><span>Bailén, Jaén</span></div>
     {legal && <LegalModal type={legal} onClose={() => setLegal(null)} />}

@@ -32,7 +32,7 @@ export const businessConfig = {
     {
       src: "/images/1.jpg",
       alt: "Aula del Centro de Estudios ACEC con pizarra y pupitres",
-      caption: "Aula ACEC",
+      caption: "Aula principal · C. María Bellido, 35",
     },
     // { src: "/images/3.jpg", alt: "Fachada del Centro de Estudios ACEC", caption: "Nuestro centro en Bailén" },
     // { src: "/images/4.jpg", alt: "Zona común del centro", caption: "Un espacio para estudiar" },
@@ -42,6 +42,7 @@ export const businessConfig = {
     title: "Especialistas en Bachillerato y PAU",
     description: "Apoyo académico claro, cercano y enfocado en avanzar con seguridad.",
     stages: "Primaria · ESO · Bachillerato · Universidad",
+    highlights: ["Grupos reducidos", "Atención directa"],
   },
   stages: [
     { number: "01", name: "Primaria", description: "Refuerzo escolar y técnicas de estudio.", icon: "book" },
