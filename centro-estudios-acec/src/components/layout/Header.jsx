@@ -4,7 +4,7 @@ import { Menu, MessageCircle, X } from "lucide-react";
 export function Logo({ config, compact = false }) {
   return (
     <a className="brand" href="#inicio" aria-label="Centro de Estudios ACEC, inicio">
-      <span className="brand-mark"><img src={config.identity.logo} alt="" /></span>
+      <span className="brand-mark"><img className="brand-logo h-11 md:h-12" src={config.identity.logo} alt="" /></span>
       {!compact && <span className="brand-copy"><strong>Centro de Estudios</strong><b>ACEC</b></span>}
     </a>
   );

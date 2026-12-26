@@ -3,7 +3,7 @@ export const businessConfig = {
     name: "Centro de Estudios ACEC",
     shortName: "ACEC",
     tagline: "Tu esfuerzo de hoy, es el éxito de mañana",
-    logo: "/images/2.jpg",
+    logo: "/images/logo-acec.jpg",
   },
   contact: {
     address: "C. María Bellido, 35, 23710 Bailén, Jaén",
